@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>H2O Brand Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="How H2O looks, sounds and moves: logo, colour, type, voice, icons, motion and examples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<!-- Preview address: keep this page out of search results. Theme and language use the same saved keys as the landing page, so a choice made there carries over. -->
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('h2o-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+try{var l=localStorage.getItem('h2o-lang');if(l!=='en'&&l!=='fr')l=/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l}catch(e){}</script>
+<style>
+/* Layout: a long scroll of rounded plates, like the app's cards. Each section opens with a two-tone headline; specimens sit on plates.
+   Colours are the app's Semantic tokens (handoff file 2026_H20_APP_Dev), Light and Dark. One typeface: Inter. */
+:root{
+  --ground:#f7f7f6; --base:#ffffff; --card:#ffffff;
+  --ink:#22201d; --ink2:#6c675f; --ink3:#8a857d; --toc:#5e5952;
+  --act:#22201d; --on-act:#ffffff; --line:#e4dfd7; --inactive:#d4cec5;
+  --rose:#e5dcda; --mist:#dce2e6; --lilac:#dedbe4; --sage:#c9d6bc; --butter:#ecddb2; --mint:#cce3e3;
+  --rec:#d9786a; --neg:#b5523f; --verified:#5a8fc4;
+  --bezel:#1a1917; --focus:#3f74aa;
+  /* artwork keeps its own colours in both themes: it shows files that look the same everywhere */
+  --art-ink:#22201d; --art-ink2:#6c675f; --art-white:#ffffff; --art-paper:#f7f7f6;
+  --art-rose:#e5dcda; --art-mist:#dce2e6; --art-lilac:#dedbe4; --art-sage:#c9d6bc; --art-butter:#ecddb2; --art-mint:#cce3e3;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#1e1d1b; --base:#161514; --card:#282623;
+    --ink:#f2f0ec; --ink2:#b5b0a8; --ink3:#8f8a82; --toc:#b5b0a8;
+    --act:#f2f0ec; --on-act:#1a1917; --line:#3a3733; --inactive:#4a4641;
+    --rose:#4a3f3c; --mist:#3a4247; --lilac:#403d49; --sage:#3c4636; --butter:#4a4330; --mint:#33474a;
+    --rec:#e08878; --neg:#f0958a; --verified:#7faedd;
+    --bezel:#3a3733; --focus:#7faedd;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#1e1d1b; --base:#161514; --card:#282623;
+  --ink:#f2f0ec; --ink2:#b5b0a8; --ink3:#8f8a82; --toc:#b5b0a8;
+  --act:#f2f0ec; --on-act:#1a1917; --line:#3a3733; --inactive:#4a4641;
+  --rose:#4a3f3c; --mist:#3a4247; --lilac:#403d49; --sage:#3c4636; --butter:#4a4330; --mint:#33474a;
+  --rec:#e08878; --neg:#f0958a; --verified:#7faedd;
+  --bezel:#3a3733; --focus:#7faedd;
+  color-scheme:dark;
+}
+
+/* ───────── Base ───────── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--ground)}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img,svg{display:block}
+img{max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1272px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--act);color:var(--on-act);padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.tn{font-variant-numeric:tabular-nums}
+
+/* ───────── Header: a floating bar ───────── */
+.bar{position:sticky;top:max(12px,env(safe-area-inset-top,0px));z-index:40;margin-top:12px}
+.bar-in{max-width:1240px;height:64px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:8px 8px 8px 24px;border-radius:22px;
+  background:color-mix(in srgb,color-mix(in srgb,var(--ink) 9%,var(--ground)) 74%,transparent);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:51px;height:25px}
+.brand span{font-size:15px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.nav{display:flex;gap:4px;margin:0 auto;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:12px;white-space:nowrap}
+.nav a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.bar-end{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.seg{display:inline-flex;background:var(--base);border-radius:14px;padding:3px;gap:2px}
+.seg button{font-size:13px;font-weight:600;line-height:18px;color:var(--ink2);background:none;border:0;border-radius:11px;min-width:40px;height:34px;padding:0 10px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
+.seg svg{width:18px;height:18px;margin:0 auto}
+
+/* ───────── Type ───────── */
+.h2{font-size:clamp(36px,5.2vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
+.h2 span{display:block}
+html[lang="fr"] .h2{font-size:clamp(32px,4.5vw,60px)}
+.dim{color:var(--ink2)}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--toc);max-width:34em;text-wrap:pretty}
+.h3{font-size:22px;line-height:28px;letter-spacing:-.02em;font-weight:500}
+.h4{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em}
+.small{font-size:14px;line-height:20px;color:var(--toc)}
+.note{font-size:14px;line-height:20px;color:var(--ink2)}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--butter);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--sage)}
+.tag.plain{background:var(--base)}
+
+/* ───────── Sections ───────── */
+main{padding-bottom:48px}
+.sec{margin-top:clamp(96px,12vw,160px);display:grid;gap:40px}
+.sec-hd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.sec-hd .lead{justify-self:start}
+.plate{border-radius:40px;background:var(--base);padding:clamp(24px,4vw,56px)}
+.plate.tint{background:var(--mist)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border-radius:28px;background:var(--base);padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p{font-size:15px;line-height:22px;color:var(--toc)}
+
+/* ───────── Hero: the splash screen at page scale ───────── */
+.hero{position:relative;overflow:hidden;isolation:isolate;margin-top:24px;border-radius:40px;background:var(--base);padding:clamp(40px,7vw,104px) clamp(24px,6vw,88px) clamp(36px,5vw,72px);display:grid;gap:clamp(28px,4vw,48px)}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0%,color-mix(in srgb,var(--c) 50%,transparent) 45%,transparent 100%);animation:drift var(--t,22s) ease-in-out infinite alternate}
+.hero-bg i:nth-child(1){--c:var(--mist);width:70%;left:-18%;top:-50%;--dx:8%;--dy:12%}
+.hero-bg i:nth-child(2){--c:var(--mint);width:58%;right:-12%;top:18%;--dx:-8%;--dy:-9%;--t:27s}
+.hero-bg i:nth-child(3){--c:var(--mist);width:50%;left:22%;bottom:-64%;--dx:7%;--dy:-8%;--t:31s}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy)) scale(1.08)}}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
+.hero .tag.plain{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.hero-wm{width:min(100%,560px);height:auto;aspect-ratio:51/25;color:var(--ink)}
+.hero-low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.hero-tag{font-size:clamp(34px,4.4vw,60px);line-height:1.02;letter-spacing:-.04em;font-weight:500}
+.hero-tag span{display:block}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.toc a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent);text-decoration:none;font-size:15px;font-weight:500}
+.toc a:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+
+/* ───────── Brand ───────── */
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.word{border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:260px}
+.word:nth-child(1){background:var(--mist)}
+.word:nth-child(2){background:var(--butter)}
+.word:nth-child(3){background:var(--lilac)}
+.word b{font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.04em;font-weight:500}
+.word p{font-size:16px;line-height:24px;color:var(--toc)}
+.word q{margin-top:auto;font-size:16px;line-height:22px;font-weight:500;quotes:"“" "”"}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+
+/* ───────── Logo ───────── */
+.logo-stage{position:relative;display:grid;place-items:center;min-height:clamp(360px,40vw,500px);border-radius:40px;background:var(--base);padding-bottom:56px}
+.logo-stage .big{position:relative;width:min(46%,360px)}
+.logo-stage .big svg{width:100%;height:auto;color:var(--ink)}
+.logo-stage .big{isolation:isolate}
+.cs{position:absolute;pointer-events:none;opacity:0;transition:opacity .2s;z-index:-1}
+.cs.out{top:-44.4%;bottom:-40.2%;left:-21.4%;right:-21.4%;border:1.5px dashed var(--ink3);background:color-mix(in srgb,var(--verified) 16%,transparent);border-radius:4px}
+.cs.in{top:0;bottom:4.2%;left:.4%;right:1.1%;background:var(--base);outline:1px solid color-mix(in srgb,var(--verified) 55%,transparent)}
+.cs.two{top:51.2%;bottom:4.2%;right:-21.4%;width:21.4%;background:color-mix(in srgb,var(--verified) 34%,transparent);z-index:1}
+.show-cs .cs{opacity:1}
+.stage-tools{position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--act);color:var(--on-act);font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.sec{background:var(--ground);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.use{border-radius:28px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;min-width:0}
+.use svg.wm{width:42%;height:auto}
+.use figcaption,.dont figcaption{position:absolute;left:18px;bottom:16px;right:18px;font-size:14px;line-height:20px;font-weight:500}
+.use.a{background:var(--art-paper);color:var(--art-ink);border:1px solid var(--line)}
+.use.b{background:var(--art-ink);color:var(--art-white)}
+.use.c{background:var(--art-mist);color:var(--art-ink)}
+.use.d{background:#2c3a36;color:var(--art-white)}
+.use.d::before{content:"";position:absolute;inset:0;border-radius:28px;background:radial-gradient(circle at 30% 30%,#5f7a6f,transparent 60%),radial-gradient(circle at 80% 70%,#a7b59c,transparent 55%);opacity:.9}
+.use.d::after{content:"";position:absolute;inset:0;border-radius:28px;background:rgba(34,32,29,.4)}
+.use.d>*{position:relative;z-index:1}
+.use.d figcaption{position:absolute}
+.dont{border-radius:28px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;background:var(--art-white);color:var(--art-ink);overflow:hidden;min-width:0}
+.dont svg.wm{width:42%;height:auto}
+.dont .x{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--art-ink);color:var(--art-white);display:grid;place-items:center}
+.dont .x svg{width:14px;height:14px}
+.dont figcaption{color:var(--art-ink)}
+.d-stretch svg.wm{transform:scaleX(1.55)}
+.d-colour svg.wm{color:#9bb7c4}
+.d-shadow svg.wm{filter:drop-shadow(3px 4px 0 #b9c8cf);color:var(--art-ink)}
+.d-rotate svg.wm{transform:rotate(-12deg)}
+.d-type span{font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-.02em;font-family:Georgia,"Times New Roman",serif}
+.d-busy{background:repeating-linear-gradient(45deg,#cce3e3 0 14px,#ecddb2 14px 28px,#e5dcda 28px 42px)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rule{border-radius:28px;background:var(--base);padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rule .viz{height:96px;display:flex;align-items:center;gap:20px;color:var(--ink)}
+.ruler{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ruler i{display:block;height:2px;background:var(--ink3);width:48px;position:relative}
+.ruler i::before,.ruler i::after{content:"";position:absolute;top:-4px;width:1.5px;height:10px;background:var(--ink3)}
+.ruler i::before{left:0}.ruler i::after{right:0}
+.ruler small{font-size:12px;color:var(--ink2)}
+.inline-name{font-size:28px;font-weight:500;letter-spacing:-.02em}
+.inline-name s{color:var(--ink3);text-decoration-thickness:2px}
+.icons-row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end}
+.appicon{display:flex;flex-direction:column;gap:10px;align-items:center}
+.appicon .ic{display:grid;place-items:center;overflow:hidden;position:relative}
+.appicon .ic svg{width:58%;height:auto;position:relative}
+.ic.ink{background:var(--art-ink);color:var(--art-white)}
+.ic.water{background:radial-gradient(circle at 18% 22%,var(--art-mist) 0%,transparent 62%),radial-gradient(circle at 88% 70%,var(--art-mint) 0%,transparent 60%),radial-gradient(circle at 40% 110%,var(--art-mist) 0%,transparent 55%),var(--art-white);color:var(--art-ink)}
+.s120{width:120px;height:120px;border-radius:27px}
+.s60{width:60px;height:60px;border-radius:14px}
+.s60 svg,.c72 svg{width:60%!important}
+.c72{width:72px;height:72px;border-radius:50%}
+.appicon small{font-size:12px;color:var(--ink2)}
+.icon-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.icon-card{border-radius:28px;background:var(--base);padding:28px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.icon-card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+
+/* ───────── Colour ───────── */
+.core{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.sw{border-radius:28px;overflow:hidden;background:var(--base);display:flex;flex-direction:column;min-width:0;text-align:left;border:0;padding:0;cursor:pointer}
+.sw .chip{min-height:160px;background:var(--c);display:flex;align-items:flex-end;padding:18px;color:var(--on)}
+.sw .chip b{font-size:15px;font-weight:600}
+.core .sw .chip{min-height:220px}
+.sw .meta{padding:16px 18px 18px;display:grid;gap:4px}
+.sw .meta strong{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.sw .meta span{font-size:14px;line-height:20px;color:var(--toc)}
+.sw .hex{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-top:6px}
+.sw .hex em{font-style:normal;color:var(--ink)}
+.sw:hover .chip{filter:brightness(.98)}
+.sw.edge .chip{box-shadow:inset 0 0 0 1px var(--line)}
+.pastels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pastels .sw .chip{min-height:150px}
+.greys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.greys .sw .chip{min-height:96px}
+.signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.signals .sw .chip{min-height:72px}
+.mixbar{display:flex;height:72px;border-radius:24px;overflow:hidden;gap:3px;background:var(--ground)}
+.mixbar i{display:block;height:100%}
+.color-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sub-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+
+/* ───────── Type ───────── */
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.aa{border-radius:40px;background:var(--base);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:420px}
+.aa .glyph{font-size:clamp(120px,16vw,220px);line-height:.9;letter-spacing:-.05em;font-weight:500}
+.weights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.weights div{display:grid;gap:4px}
+.weights b{font-size:30px;line-height:1;letter-spacing:-.02em}
+.weights span{font-size:13px;line-height:18px;color:var(--ink2)}
+.twotone{border-radius:40px;background:var(--lilac);padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:28px}
+.twotone .ex{font-size:clamp(30px,3.4vw,46px);line-height:1.04;letter-spacing:-.035em;font-weight:500}
+.twotone .ex span{display:block}
+.twotone .ex .dim{color:var(--toc)}
+.scale{border-radius:28px;background:var(--base);overflow-x:auto}
+.scale table{width:100%;border-collapse:collapse;min-width:640px}
+.scale th,.scale td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:baseline}
+.scale tr:last-child td{border-bottom:0}
+.scale th{font-size:13px;font-weight:600;color:var(--ink2)}
+.scale td.role{font-size:14px;color:var(--toc);white-space:nowrap}
+.scale td.val{font-size:13px;color:var(--ink2);white-space:nowrap}
+.scale .grp td{font-size:13px;font-weight:600;color:var(--ink);background:var(--ground)}
+
+/* ───────── Voice ───────── */
+.traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trait{border-radius:28px;background:var(--base);padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.say{display:grid;gap:10px}
+.say div{border-radius:18px;padding:12px 14px 13px;font-size:15px;line-height:21px}
+.say .yes{background:var(--sage)}
+.say .no{background:var(--ground);color:var(--toc)}
+.say small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-bottom:4px;color:var(--ink)}
+.say small svg{width:14px;height:14px}
+.lines{border-radius:40px;background:var(--base);padding:clamp(20px,3vw,40px)}
+.lines ul{display:grid}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.lines li:last-child{border-bottom:0}
+.lines .en{font-size:19px;line-height:26px;font-weight:500;letter-spacing:-.015em}
+.lines .fr{font-size:17px;line-height:25px;color:var(--toc)}
+.lines .hd{padding-top:0;font-size:13px;font-weight:600;color:var(--ink2)}
+
+/* ───────── Icons ───────── */
+.iconset{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.iconset li{border-radius:22px;background:var(--base);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;min-width:0}
+.iconset svg{width:28px;height:28px;color:var(--ink)}
+.iconset span{font-size:12px;line-height:16px;color:var(--ink2);text-align:center}
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid24{position:relative;width:192px;height:192px;border-radius:20px;background:var(--ground);flex:none}
+.grid24 svg.gl{position:absolute;inset:0;width:100%;height:100%}
+.grid24 svg.ico{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
+.tabbar{display:flex;align-items:center;height:64px;border-radius:999px;background:var(--card);border:1px solid var(--line);padding:0 4px;max-width:360px}
+.tabbar span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:12px;font-weight:500;color:var(--ink2)}
+.tabbar span svg{width:20px;height:20px;color:var(--ink3)}
+.tabbar span.on{color:var(--ink);font-weight:600}
+.tabbar span.on svg{color:var(--ink)}
+
+/* ───────── Motion ───────── */
+.motion{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
+.splash{position:relative;width:260px;height:578px;border-radius:40px;overflow:hidden;background:var(--base);isolation:isolate;flex:none;border:8px solid var(--bezel)}
+.splash .b{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--c) 0%,color-mix(in srgb,var(--c) 50%,transparent) 45%,transparent 100%)}
+.splash .b1{--c:var(--mist);width:433px;height:433px;left:43px;top:130px;animation:b1 6s ease-in-out infinite}
+.splash .b2{--c:var(--mint);width:404px;height:404px;left:231px;top:376px;animation:b2 6s ease-in-out infinite}
+.splash .b3{--c:var(--mist);width:347px;height:347px;left:101px;top:549px;animation:b3 6s ease-in-out infinite}
+/* the paths of the Lottie file, scaled from 360 × 800 to this frame (× 0.722) */
+@keyframes b1{0%,100%{left:43px;top:130px}33.33%{left:108px;top:188px}66.67%{left:65px;top:238px}}
+@keyframes b2{0%,100%{left:231px;top:376px;transform:translate(-50%,-50%) scale(1)}33.33%{left:181px;top:332px}50%{transform:translate(-50%,-50%) scale(1.12)}66.67%{left:217px;top:289px}}
+@keyframes b3{0%,100%{left:101px;top:549px}33.33%{left:159px;top:505px}66.67%{left:79px;top:477px}}
+.splash .wm{position:absolute;left:50%;top:50%;width:104px;transform:translate(-50%,-50%);color:var(--ink);z-index:1}
+.splash .wm svg{width:100%;height:auto}
+.timings{border-radius:28px;background:var(--base);overflow-x:auto}
+.timings table{width:100%;border-collapse:collapse;min-width:560px}
+.timings th,.timings td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
+.timings tr:last-child td{border-bottom:0}
+.timings th{font-size:13px;font-weight:600;color:var(--ink2)}
+.timings td{font-size:15px;line-height:21px}
+.timings td.v{font-size:13px;color:var(--ink2);white-space:nowrap}
+.timings svg.curve{width:56px;height:40px;color:var(--ink)}
+.mo-side{display:grid;gap:16px;align-content:start;min-width:0}
+.demo{border-radius:28px;background:var(--base);padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.mini{position:relative;width:180px;height:240px;border-radius:28px;background:var(--ground);overflow:hidden;flex:none}
+.mini .cards{position:absolute;left:0;right:0;top:42px;height:96px}
+.mini .cards i{position:absolute;top:0;width:84px;height:96px;border-radius:18px;transition:left .36s cubic-bezier(.25,.8,.25,1),transform .36s cubic-bezier(.25,.8,.25,1)}
+.mini .sheet{position:absolute;left:0;right:0;bottom:0;height:128px;border-radius:22px 22px 0 0;background:var(--card);transform:translateY(100%);transition:transform .22s ease-in;padding:14px}
+.mini .sheet.up{transform:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.mini .sheet::before{content:"";display:block;width:28px;height:4px;border-radius:2px;background:var(--inactive);margin:0 auto 12px}
+.mini .sheet b{display:block;height:10px;border-radius:5px;background:var(--line);margin-bottom:8px}
+.mini .sheet b:nth-child(2){width:70%}
+.mini .scrim{position:absolute;inset:0;background:rgba(34,32,29,.4);opacity:0;transition:opacity .22s}
+.mini .scrim.up{opacity:1;transition:opacity .2s}
+.demo-btns{display:flex;flex-wrap:wrap;gap:8px}
+.mo-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+
+/* ───────── In use ───────── */
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.store{border-radius:28px;aspect-ratio:1206/2622;position:relative;overflow:hidden;container-type:inline-size}
+.store .cap{position:absolute;left:8%;right:8%;top:6.5%;font-size:9.2cqw;line-height:1.04;letter-spacing:-.035em;font-weight:500;color:var(--art-ink)}
+.store .cap span{display:block}
+.store .cap .dim{color:var(--art-ink2)}
+.store .ph{position:absolute;left:9%;width:82%;top:27%;aspect-ratio:380/820;border-radius:12cqw;background:#1a1917;padding:2.4cqw}
+.store .ph img{width:100%;height:100%;border-radius:10cqw;object-fit:cover}
+.fig{display:grid;gap:10px}
+.fig figcaption{font-size:14px;line-height:20px;color:var(--toc)}
+.more-uses{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px;align-items:start}
+.post{border-radius:28px;aspect-ratio:4/5;background:var(--art-lilac);position:relative;overflow:hidden;container-type:inline-size;color:var(--art-ink)}
+.post .t{position:absolute;left:9%;right:9%;top:9%;font-size:10.5cqw;line-height:1.03;letter-spacing:-.04em;font-weight:500}
+.post .t span{display:block}
+.post .t .dim{color:var(--art-ink2)}
+.post .lock{position:absolute;left:9%;right:9%;bottom:16%;height:20%;border-radius:7cqw;background:var(--art-white);display:flex;align-items:center;gap:4cqw;padding:0 5cqw}
+.post .lock i{width:11cqw;height:11cqw;border-radius:50%;background:var(--art-ink);display:grid;place-items:center;color:var(--art-white);flex:none}
+.post .lock i svg{width:45%;height:45%}
+.post .lock b{display:block;font-size:4.6cqw;font-weight:600}
+.post .lock small{display:block;font-size:3.6cqw;color:var(--art-ink2)}
+.post .foot{position:absolute;left:9%;bottom:6%;width:12cqw}
+.post .foot svg{width:100%;height:auto}
+.endcard{border-radius:28px;aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--art-white);container-type:inline-size;color:var(--art-ink);isolation:isolate}
+.endcard::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 14% 10%,var(--art-mist),transparent 46%),radial-gradient(circle at 88% 56%,var(--art-mint),transparent 40%),radial-gradient(circle at 36% 104%,var(--art-mist),transparent 40%)}
+.endcard .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;text-align:center}
+.endcard .in svg{width:19cqw;height:auto}
+.endcard .t{font-size:4.2cqw;font-weight:500;letter-spacing:-.04em}
+.endcard .t .dim{color:var(--art-ink2)}
+.endcard .s{font-size:2.1cqw;color:#5e5952}
+
+/* ───────── Status ───────── */
+.status{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.status .card{padding:28px;gap:16px}
+.status li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:22px}
+.status li:first-child{border-top:0}
+.status li svg{width:20px;height:20px;margin-top:1px}
+.status li span b{font-weight:600}
+.foot{margin-top:96px;padding-top:32px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot svg{width:51px;height:25px;color:var(--ink)}
+.foot p{font-size:14px;color:var(--ink2)}
+.foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.foot-end a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;padding:6px 0;white-space:nowrap}
+.foot-end a:hover{text-decoration:underline;text-underline-offset:3px}
+
+.toast{position:fixed;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 16px));z-index:60;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-size:14px;font-weight:500;padding:11px 18px;border-radius:999px;transition:opacity .2s,transform .2s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ───────── Narrow screens ───────── */
+@media (max-width:1000px){.nav{display:none}}
+/* The French section names are longer: below 1120px they push the theme and language buttons off the bar. */
+@media (max-width:1120px){html[lang="fr"] .nav{display:none}}
+@media (max-width:1100px){
+  .pastels{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .motion{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .mo-side{width:100%}
+}
+@media (max-width:900px){
+  .sec-hd,.hero-low,.who,.spec,.anat,.icon-cards,.status,.more-uses{grid-template-columns:minmax(0,1fr)}
+  .words,.traits,.rules,.color-notes,.mo-rules,.grid3{grid-template-columns:minmax(0,1fr)}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .core{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .core .sw:first-child{grid-column:1/-1}
+  .uses{grid-template-columns:repeat(3,minmax(220px,1fr));overflow-x:auto;padding-bottom:8px}
+  .word{min-height:0}
+  .lines li{grid-template-columns:minmax(0,1fr)}
+  .lines .hd{display:none}
+}
+@media (max-width:560px){
+  .brand span{display:none}
+  .bar-in{padding-left:16px;gap:12px}
+  .pastels,.greys,.signals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid4{grid-template-columns:minmax(0,1fr)}
+  .weights{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .demo{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .stage-tools{position:static;margin-top:16px}
+  .logo-stage{min-height:0;padding:56px 20px 20px;display:flex;flex-direction:column;align-items:center}
+  .logo-stage .big{width:62%;margin:36px 0 40px}
+  .seg button{min-width:34px;padding:0 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-bg i,.splash .b{animation:none}
+  .mini .cards i,.mini .sheet,.mini .scrim,.toast,.cs{transition:none}
+}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="wm" viewBox="0 0 51 25"><path d="M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z" fill="currentColor"/></symbol>
+<symbol id="i-settings-linear" viewBox="396 0 24 24" fill="none"><g><path d="M408 15C409.657 15 411 13.6569 411 12C411 10.3431 409.657 9 408 9C406.343 9 405 10.3431 405 12C405 13.6569 406.343 15 408 15Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M409.8 2.2C409.4 2 408.9 2 408 2C407.1 2 406.6 2 406.2 2.2C405.7 2.4 405.4 2.7 405.2 3.2C405.1 3.5 405 3.7 405 4.1C405 4.7 404.7 5.2 404.2 5.5C403.7 5.7 403.1 5.7 402.7 5.5C402.3 5.3 402.1 5.2 401.8 5.2C401.3 5.1 400.8 5.2 400.4 5.5C400 5.8 399.8 6.2 399.3 7C398.9 7.8 398.6 8.2 398.6 8.6C398.5 9.1 398.7 9.7 399 10.1C399.1 10.3 399.3 10.4 399.7 10.6C400.1 10.9 400.4 11.4 400.4 12C400.4 12.6 400.1 13.1 399.7 13.4C399.3 13.6 399.1 13.7 399 13.9C398.7 14.3 398.5 14.9 398.6 15.4C398.6 15.8 398.9 16.2 399.3 17C399.8 17.8 400 18.2 400.4 18.5C400.8 18.8 401.3 18.9 401.8 18.8C402.1 18.8 402.3 18.7 402.7 18.5C403.1 18.3 403.7 18.3 404.2 18.5C404.7 18.8 405 19.3 405 19.9C405 20.3 405.1 20.5 405.2 20.8C405.4 21.3 405.7 21.6 406.2 21.8C406.6 22 407.1 22 408 22C408.9 22 409.4 22 409.8 21.8C410.3 21.6 410.6 21.3 410.8 20.8C410.9 20.5 411 20.3 411 19.9C411 19.3 411.3 18.8 411.8 18.5C412.3 18.3 412.9 18.3 413.3 18.5C413.7 18.7 413.9 18.8 414.2 18.8C414.7 18.9 415.2 18.8 415.6 18.5C416 18.2 416.2 17.8 416.7 17C417.1 16.2 417.4 15.8 417.4 15.4C417.5 14.9 417.3 14.3 417 13.9C416.9 13.7 416.7 13.6 416.3 13.4C415.9 13.1 415.6 12.6 415.6 12C415.6 11.4 415.9 10.9 416.3 10.6C416.7 10.4 416.9 10.3 417 10.1C417.3 9.7 417.5 9.1 417.4 8.6C417.4 8.2 417.1 7.8 416.7 7C416.2 6.2 416 5.8 415.6 5.5C415.2 5.2 414.7 5.1 414.2 5.2C413.9 5.2 413.7 5.3 413.3 5.5C412.9 5.7 412.3 5.7 411.8 5.5C411.3 5.2 411 4.7 411 4.1C411 3.7 410.9 3.5 410.8 3.2C410.6 2.7 410.3 2.4 409.8 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-user-rounded-linear" viewBox="352 0 24 24" fill="none"><g><path d="M364 10C366.209 10 368 8.20914 368 6C368 3.79086 366.209 2 364 2C361.791 2 360 3.79086 360 6C360 8.20914 361.791 10 364 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M364 21C367.866 21 371 19.2091 371 17C371 14.7909 367.866 13 364 13C360.134 13 357 14.7909 357 17C357 19.2091 360.134 21 364 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-heart-linear" viewBox="968 0 24 24" fill="none"><path d="M970 9.09957C970 13.9996 974 16.5996 977 18.8996C978 19.6996 979 20.4996 980 20.4996C981 20.4996 982 19.6996 983 18.8996C986 16.5996 990 13.9996 990 9.09957C990 4.29957 984.5 0.799566 980 5.49957C975.5 0.799566 970 4.29957 970 9.09957Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-menu-dots-bold" viewBox="0 44 24 24" fill="none"><g><path d="M7 56C7 57.1 6.1 58 5 58C3.9 58 3 57.1 3 56C3 54.9 3.9 54 5 54C6.1 54 7 54.9 7 56Z" fill="currentColor"/><path d="M14 56C14 57.1 13.1 58 12 58C10.9 58 10 57.1 10 56C10 54.9 10.9 54 12 54C13.1 54 14 54.9 14 56Z" fill="currentColor"/><path d="M21 56C21 57.1 20.1 58 19 58C17.9 58 17 57.1 17 56C17 54.9 17.9 54 19 54C20.1 54 21 54.9 21 56Z" fill="currentColor"/></g></symbol>
+<symbol id="i-case-round-linear" viewBox="484 44 24 24" fill="none"><g><path d="M498 56.5H494C493.7 56.5 493.5 56.7 493.5 57V59.2C493.5 59.4 493.6 59.5 493.8 59.6L494.5 59.9C495.5 60.3 496.5 60.3 497.5 59.9L498.2 59.6C498.4 59.5 498.5 59.4 498.5 59.2V57C498.5 56.7 498.3 56.5 498 56.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M493.2 48C493.6 46.8 494.7 46 496 46C497.3 46 498.4 46.8 498.8 48" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M505 56.2998C505 59.9998 505 63.6998 503.7 64.7998C502.4 65.9998 500.2 65.9998 496 65.9998C491.8 65.9998 489.6 65.9998 488.3 64.7998C487 63.6998 487 59.9998 487 56.2998" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M498.5 58.3L504.9 56.3C505.3 56.2 505.5 56.2 505.6 56C505.8 55.9 505.9 55.8 505.9 55.6C506 55.5 506 55.2 506 54.8C506 53.1 506 52.3 505.7 51.6C505.4 51.1 504.9 50.6 504.4 50.3C503.7 50 502.9 50 501.2 50H490.8C489.1 50 488.3 50 487.6 50.3C487.1 50.6 486.6 51.1 486.3 51.6C486 52.3 486 53.1 486 54.8C486 55.2 486 55.5 486.1 55.6C486.1 55.8 486.2 55.9 486.4 56C486.5 56.2 486.7 56.2 487.1 56.3L493.5 58.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-plain-linear" viewBox="528 44 24 24" fill="none"><g><path d="M546.6 59.7001L548.3 54.5001C549.8 50.0001 550.5 47.8001 549.4 46.6001C548.3 45.4001 546 46.2001 541.5 47.7001L536.3 49.4001C532.7 50.6001 530.9 51.2001 530.4 52.1001C530.163 52.5105 530.038 52.9761 530.038 53.4501C530.038 53.924 530.163 54.3896 530.4 54.8001C530.9 55.7001 532.7 56.3001 536.4 57.5001C537 57.7001 537.3 57.8001 537.5 58.0001C537.7 58.2001 537.9 58.4001 538.1 58.6001C538.3 58.8001 538.4 59.1001 538.6 59.7001C539.8 63.3001 540.4 65.1001 541.3 65.7001C541.711 65.9371 542.176 66.0618 542.65 66.0618C543.124 66.0618 543.59 65.9371 544 65.7001C544.9 65.2001 545.5 63.4001 546.7 59.7001H546.6Z" stroke="currentColor" stroke-width="1.5"/><path d="M544.2 52.7997C544.294 52.6465 544.333 52.4662 544.312 52.2878C544.291 52.1094 544.211 51.9434 544.083 51.8163C543.956 51.6893 543.79 51.6087 543.612 51.5876C543.434 51.5664 543.253 51.6059 543.1 51.6997L544.2 52.7997ZM538.7 58.2997L544.2 52.7997L543.1 51.6997L537.6 57.1997L538.7 58.2997Z" fill="currentColor"/></g></symbol>
+<symbol id="i-bed-linear" viewBox="836 44 24 24" fill="none"><g><path d="M855 64V62.5M841 64V62.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M838 59C838 58.1 838 57.6 838.2 57.2C838.4 56.7 838.7 56.4 839.2 56.2C839.6 56 840.1 56 841 56H855C855.9 56 856.4 56 856.8 56.2C857.3 56.4 857.6 56.7 857.8 57.2C858 57.6 858 58.1 858 59C858 59.9 858 60.4 857.8 60.8C857.6 61.3 857.3 61.6 856.8 61.8C856.4 62 855.9 62 855 62H841C840.1 62 839.6 62 839.2 61.8C838.7 61.6 838.4 61.3 838.2 60.8C838 60.4 838 59.9 838 59Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M857 56C857 52.2 857 50.3 855.8 49.2C854.7 48 852.8 48 849 48H847C843.2 48 841.3 48 840.2 49.2C839 50.3 839 52.2 839 56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M854.5 56V54.5C854.5 52.6 854.5 51.7 853.9 51.1C853.3 50.5 852.4 50.5 850.5 50.5H845.5C843.6 50.5 842.7 50.5 842.1 51.1C841.5 51.7 841.5 52.6 841.5 54.5V56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M848 51V56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-stopwatch-linear" viewBox="660 44 24 24" fill="none"><g><path d="M681 57C681 62 677 66 672 66C667 66 663 62 663 57C663 52 667 48 672 48C677 48 681 52 681 57Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M672 57V53" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M670 46H674" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-play-bold" viewBox="704 0 24 24" fill="none"><path d="M725.4 9.39972C727.5 10.4997 727.5 13.4997 725.4 14.5997L712.6 21.5997C710.5 22.6997 708 21.2997 708 18.9997V4.99972C708 2.69972 710.5 1.29972 712.6 2.39972L725.4 9.39972Z" fill="currentColor"/></symbol>
+<symbol id="i-pause-bold" viewBox="748 0 24 24" fill="none"><g><path d="M750 6C750 4.1 750 3.2 750.6 2.6C751.2 2 752.1 2 754 2C755.9 2 756.8 2 757.4 2.6C758 3.2 758 4.1 758 6V18C758 19.9 758 20.8 757.4 21.4C756.8 22 755.9 22 754 22C752.1 22 751.2 22 750.6 21.4C750 20.8 750 19.9 750 18V6Z" fill="currentColor"/><path d="M762 6C762 4.1 762 3.2 762.6 2.6C763.2 2 764.1 2 766 2C767.9 2 768.8 2 769.4 2.6C770 3.2 770 4.1 770 6V18C770 19.9 770 20.8 769.4 21.4C768.8 22 767.9 22 766 22C764.1 22 763.2 22 762.6 21.4C762 20.8 762 19.9 762 18V6Z" fill="currentColor"/></g></symbol>
+<symbol id="i-repeat-linear" viewBox="924 0 24 24" fill="none"><g><path d="M933.5 19H933C929.1 19 926 15.9 926 12C926 8.1 929.1 5 933 5H935L933 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M939 21L937 19H939C942.9 19 946 15.9 946 12C946 8.1 942.9 5 939 5H938.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+<symbol id="i-home-2-bold" viewBox="44 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M46.5 7.8C46 8.8 46 9.9 46 12.2V13.7C46 17.6 46 19.6 47.2 20.8C48.3 22 50.2 22 54 22H58C61.8 22 63.7 22 64.8 20.8C66 19.6 66 17.6 66 13.7V12.2C66 9.9 66 8.8 65.5 7.8C65 6.9 64 6.3 62.1 5.1L60.1 3.9C58.1 2.6 57.1 2 56 2C54.9 2 53.9 2.6 51.9 3.9L49.9 5.1C48 6.3 47 6.9 46.5 7.8ZM55.2 18C55.2 18.4 55.6 18.8 56 18.8C56.4 18.8 56.8 18.4 56.8 18V15C56.8 14.6 56.4 14.2 56 14.2C55.6 14.2 55.2 14.6 55.2 15V18Z" fill="currentColor"/></symbol>
+<symbol id="i-users-group-rounded-linear" viewBox="88 0 24 24" fill="none"><g><path d="M97 10C99.2091 10 101 8.20914 101 6C101 3.79086 99.2091 2 97 2C94.7909 2 93 3.79086 93 6C93 8.20914 94.7909 10 97 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M103 9C104.7 9 106 7.7 106 6C106 4.3 104.7 3 103 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M97 21C100.866 21 104 19.2091 104 17C104 14.7909 100.866 13 97 13C93.134 13 90 14.7909 90 17C90 19.2091 93.134 21 97 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M106 14C107.8 14.4 109 15.4 109 16.5C109 17.5 108 18.4 106.5 18.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-microphone-3-linear" viewBox="176 0 24 24" fill="none"><g><path d="M183 8C183 5.2 185.2 3 188 3C190.8 3 193 5.2 193 8V11C193 13.8 190.8 16 188 16C185.2 16 183 13.8 183 11V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M187 8H189" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M186 11H190" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M196 10V11C196 15.4 192.4 19 188 19C183.6 19 180 15.4 180 11V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M188 19V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-notebook-linear" viewBox="264 0 24 24" fill="none"><g><path d="M267 8C267 5.2 267 3.8 267.9 2.9C268.8 2 270.2 2 273 2H279C281.8 2 283.2 2 284.1 2.9C285 3.8 285 5.2 285 8V16C285 18.8 285 20.2 284.1 21.1C283.2 22 281.8 22 279 22H273C270.2 22 268.8 22 267.9 21.1C267 20.2 267 18.8 267 16V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M272 2.5V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M266 12H268" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M266 16H268" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M266 8H268" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M275.5 6.5H280.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M275.5 10H280.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10 V8 a4 4 0 0 1 8 0 v2"/></g></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4 l17 16"/><path d="M8.6 15.4 a5 5 0 0 1 4 -1.3 M5.6 12.2 a9.5 9.5 0 0 1 3.2 -2 M12.6 9.1 a9.5 9.5 0 0 1 5.8 3.1 M2.6 8.8 a14 14 0 0 1 2.6 -1.9 M9.6 5.2 a14 14 0 0 1 11.8 3.6 M12 19 h0.01"/></g></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24" fill="none"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="8.5" y="9.5" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7L5.3 5.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="bar-in">
+      <a class="brand" href="#top" aria-label="H2O brand guide, back to the top"><svg aria-hidden="true"><use href="#wm"/></svg><span>Brand guide</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#icons">Icons</a><a href="#motion">Motion</a><a href="#in-use">In use</a>
+      </nav>
+      <div class="bar-end">
+        <div class="seg" role="group" aria-label="Page theme">
+          <button type="button" data-set-theme="light" aria-pressed="false" aria-label="Light"><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button type="button" data-set-theme="dark" aria-pressed="false" aria-label="Dark"><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+          <button type="button" data-set-lang="fr" lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div id="top"></div>
+
+  <!-- Hero: the app's splash screen, at page scale -->
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-meta"><span class="tag plain">Brand guide</span><span class="tag plain">November 2026</span></div>
+    <h1 id="h-hero"><svg class="hero-wm" role="img" aria-label="H2O"><use href="#wm"/></svg></h1>
+    <div class="hero-low">
+      <p class="hero-tag"><span>Tap off.</span> <span class="dim">Sound on.</span></p>
+      <div style="display:grid;gap:20px">
+        <p class="lead">How H2O looks, sounds and moves. For everyone who makes something for it: the team, partners and agencies.</p>
+        <nav class="toc" aria-label="On this page">
+          <a href="#brand">Brand</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#voice">Voice</a><a href="#icons">Icons</a><a href="#motion">Motion</a><a href="#in-use">In use</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand -->
+  <section class="sec" id="brand" aria-labelledby="h-brand">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-brand"><span>Clean, friendly,</span> <span class="dim">a little witty.</span></h2>
+      <p class="lead">Some people run the tap so nobody hears them in the bathroom. H2O plays a sound instead, and counts the water they didn’t use. The brand stays as light as the idea.</p>
+    </div>
+    <div class="words">
+      <div class="word"><b>Clean</b><p>White space, one typeface, quiet colour. Nothing on screen that doesn’t help.</p><q>One tap to start. None to stop.</q></div>
+      <div class="word"><b>Friendly</b><p>It talks like a person and never makes anyone feel awkward about why they opened it.</p><q>Open the app and press play. That’s the whole sign-up.</q></div>
+      <div class="word"><b>Witty</b><p>Humour by understatement. The bathroom is implied, never described.</p><q>For the moment you’d rather not explain.</q></div>
+    </div>
+    <div class="who">
+      <div class="card"><h3 class="h4">Who it’s for</h3><p>Ordinary people in their 20s and 30s, on a date, at the office, in a hotel or on a train. An app for everyone, so nothing too fashionable and nothing childish.</p></div>
+      <div class="card"><h3 class="h4">What it promises</h3><p>A sound that starts at once and stops on its own, and an honest count of the water the tap didn’t use. Nothing more: no claims that nobody will hear, no saving the planet.</p></div>
+    </div>
+  </section>
+
+  <!-- Logo -->
+  <section class="sec" id="logo" aria-labelledby="h-logo">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-logo"><span>The name is the logo.</span> <span class="dim">The 2 sits low.</span></h2>
+      <p class="lead">The logo is the name, set as a wordmark. The small 2 drops below the line, as in the formula. It is also the app icon.</p>
+    </div>
+
+    <div class="logo-stage" id="logoStage">
+      <div class="big">
+        <svg viewBox="0 0 51 25" role="img" aria-label="The H2O wordmark"><use href="#wm"/></svg>
+        <i class="cs out" aria-hidden="true"></i><i class="cs in" aria-hidden="true"></i><i class="cs two" aria-hidden="true"></i>
+      </div>
+      <div class="stage-tools">
+        <button type="button" class="btn sec" id="csBtn" aria-pressed="false"><svg aria-hidden="true"><use href="#i-frame"/></svg><span>Show clear space</span></button>
+        <button type="button" class="btn" id="svgBtn"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy SVG</span></button>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule">
+        <div class="viz"><div class="ruler"><svg style="width:48px;height:auto;color:var(--ink)" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><i></i><small class="tn">48 px</small></div></div>
+        <h3 class="h4">Smallest size</h3>
+        <p class="note">48 px wide on screens. The app’s own header uses it at 51 px.</p>
+      </div>
+      <div class="rule">
+        <div class="viz"><svg style="width:120px;height:auto" viewBox="-12 -12 75 49" aria-hidden="true"><rect x="-11.25" y="-11.25" width="73.5" height="47.5" rx="2" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2" opacity=".5"/><use href="#wm" width="51" height="25"/><rect x="51.6" y="12.8" width="6" height="11.1" fill="var(--verified)" opacity=".35"/></svg></div>
+        <h3 class="h4">Clear space</h3>
+        <p class="note">Leave the height of the small 2 free on every side. Nothing else enters that space.</p>
+      </div>
+      <div class="rule">
+        <div class="viz"><span class="inline-name">H2O <s>H20</s></span></div>
+        <h3 class="h4">The name in text</h3>
+        <p class="note">Write H2O with a capital O, never a zero. In running text the 2 stays on the line. Only the logo lowers it.</p>
+      </div>
+    </div>
+
+    <div class="sub-hd"><h3 class="h3">Where it sits</h3><p class="note">Ink on light grounds. White on ink, in dark mode and on dimmed photos.</p></div>
+    <div class="grid4">
+      <figure class="use a"><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>Ink on paper</figcaption></figure>
+      <figure class="use b"><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>White on ink</figcaption></figure>
+      <figure class="use c"><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>Ink on a pastel</figcaption></figure>
+      <figure class="use d"><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>White on a dimmed photo</figcaption></figure>
+    </div>
+
+    <div class="sub-hd"><h3 class="h3">Please don’t</h3><p class="note">The wordmark is drawn, not typed. Use the file as it is.</p></div>
+    <div class="grid3">
+      <figure class="dont d-stretch"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>Stretch or squash it</figcaption></figure>
+      <figure class="dont d-colour"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>Colour it with a pastel</figcaption></figure>
+      <figure class="dont d-shadow"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>Add shadows or outlines</figcaption></figure>
+      <figure class="dont d-rotate"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>Tilt it</figcaption></figure>
+      <figure class="dont d-type"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span><span>H20</span><figcaption>Retype it, or write a zero</figcaption></figure>
+      <figure class="dont d-busy"><span class="x"><svg aria-hidden="true"><use href="#i-x"/></svg></span><svg class="wm" viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><figcaption>Put it on a busy pattern</figcaption></figure>
+    </div>
+
+    <div class="sub-hd"><h3 class="h3">App icon</h3><p class="note">The same wordmark on a square tile. iOS and Android round the corners themselves.</p></div>
+    <div class="icon-cards">
+      <div class="icon-card">
+        <div class="top"><h4 class="h4">A · Ink</h4><span class="tag ok">Recommended</span></div>
+        <div class="icons-row">
+          <div class="appicon"><span class="ic ink s120"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>App Store</small></div>
+          <div class="appicon"><span class="ic ink s60"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Home screen</small></div>
+          <div class="appicon"><span class="ic ink c72"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Android</small></div>
+        </div>
+        <p class="note">White wordmark on ink. Reads at every size and matches the app’s primary buttons.</p>
+      </div>
+      <div class="icon-card">
+        <div class="top"><h4 class="h4">B · Water</h4><span class="tag">Alternative</span></div>
+        <div class="icons-row">
+          <div class="appicon"><span class="ic water s120"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>App Store</small></div>
+          <div class="appicon"><span class="ic water s60"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Home screen</small></div>
+          <div class="appicon"><span class="ic water c72"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Android</small></div>
+        </div>
+        <p class="note">Ink wordmark on the splash screen’s water tone. Softer, but quieter next to other apps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colour -->
+  <section class="sec" id="colour" aria-labelledby="h-colour">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-colour"><span>Mostly white.</span> <span class="dim">One pastel at a time.</span></h2>
+      <p class="lead">Ink for words and the main button, white and paper for space, and six soft pastels for cards and covers. Every colour has a dark-mode partner. Tap a swatch to copy its value.</p>
+    </div>
+
+    <div class="mixbar" role="img" aria-label="Rough balance: mostly white and paper, some ink, a little pastel">
+      <i style="flex:7;background:var(--base)"></i><i style="flex:4;background:var(--ground);box-shadow:inset 0 0 0 1px var(--line)"></i><i style="flex:2.2;background:var(--ink)"></i><i style="flex:1;background:var(--mist)"></i><i style="flex:.6;background:var(--butter)"></i><i style="flex:.4;background:var(--lilac)"></i>
+    </div>
+
+    <div class="core">
+      <button type="button" class="sw" data-sw="ink" style="--c:var(--ink);--on:var(--on-act)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Ink</strong><span>Text, icons, the main button and the logo.</span><span class="hex tn"></span></span></button>
+      <button type="button" class="sw edge" data-sw="paper" style="--c:var(--ground);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Paper</strong><span>The ground behind cards.</span><span class="hex tn"></span></span></button>
+      <button type="button" class="sw edge" data-sw="white" style="--c:var(--base);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>White</strong><span>Headers, sheets and cards.</span><span class="hex tn"></span></span></button>
+    </div>
+
+    <div class="sub-hd"><h3 class="h3">Pastels</h3><p class="note">One per surface. Text on them is always ink.</p></div>
+    <div class="pastels">
+      <button type="button" class="sw" data-sw="rose" style="--c:var(--rose);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Rose</strong><span class="hex tn"></span></span></button>
+      <button type="button" class="sw" data-sw="mist" style="--c:var(--mist);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Mist</strong><span class="hex tn"></span></span></button>
+      <button type="button" class="sw" data-sw="lilac" style="--c:var(--lilac);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Lilac</strong><span class="hex tn"></span></span></button>
+      <button type="button" class="sw" data-sw="sage" style="--c:var(--sage);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Sage</strong><span class="hex tn"></span></span></button>
+      <button type="button" class="sw" data-sw="butter" style="--c:var(--butter);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Butter</strong><span class="hex tn"></span></span></button>
+      <button type="button" class="sw" data-sw="mint" style="--c:var(--mint);--on:var(--ink)"><span class="chip"><b>Aa</b></span><span class="meta"><strong data-keep>Mint</strong><span class="hex tn"></span></span></button>
+    </div>
+
+    <div class="grid2">
+      <div style="display:grid;gap:12px">
+        <div class="sub-hd"><h3 class="h3">Greys</h3><p class="note">For quieter text and lines.</p></div>
+        <div class="greys">
+          <button type="button" class="sw" data-sw="ink2" style="--c:var(--ink2);--on:var(--base)"><span class="chip"></span><span class="meta"><strong data-keep>Ink 2</strong><span>Second lines</span><span class="hex tn"></span></span></button>
+          <button type="button" class="sw" data-sw="ink3" style="--c:var(--ink3);--on:var(--base)"><span class="chip"></span><span class="meta"><strong data-keep>Ink 3</strong><span>Inactive icons</span><span class="hex tn"></span></span></button>
+          <button type="button" class="sw edge" data-sw="line" style="--c:var(--line);--on:var(--ink)"><span class="chip"></span><span class="meta"><strong data-keep>Line</strong><span>Dividers, tracks</span><span class="hex tn"></span></span></button>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="sub-hd"><h3 class="h3">Signals</h3><p class="note">Only in the app, only for their job.</p></div>
+        <div class="signals">
+          <button type="button" class="sw" data-sw="rec" style="--c:var(--rec);--on:var(--ink)"><span class="chip"></span><span class="meta"><strong data-keep>Record</strong><span>Recording</span><span class="hex tn"></span></span></button>
+          <button type="button" class="sw" data-sw="neg" style="--c:var(--neg);--on:var(--base)"><span class="chip"></span><span class="meta"><strong data-keep>Error</strong><span>Problems</span><span class="hex tn"></span></span></button>
+          <button type="button" class="sw" data-sw="verified" style="--c:var(--verified);--on:var(--base)"><span class="chip"></span><span class="meta"><strong data-keep>Verified</strong><span>Official badge</span><span class="hex tn"></span></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-notes">
+      <div class="card"><h3 class="h4">Water tone</h3><p>The splash screen’s soft gradient: mist and mint on white, drifting slowly. Use it for one big moment, like an opening or an end card.</p></div>
+      <div class="card"><h3 class="h4">Dark mode</h3><p>The app follows the phone’s setting. Each colour above has a dark partner. Switch this page to dark with the moon at the top to see them.</p></div>
+      <div class="card"><h3 class="h4">For developers</h3><p>The full token list, with names, lives in the handoff file 2026_H20_APP_Dev, page 01_Foundations.</p></div>
+    </div>
+  </section>
+
+  <!-- Type -->
+  <section class="sec" id="type" aria-labelledby="h-type">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-type"><span>One typeface.</span> <span class="dim">Two tones.</span></h2>
+      <p class="lead">Everything is set in Inter, from the big litre count to the smallest caption. Hierarchy comes from size, weight and a second line in grey.</p>
+    </div>
+    <div class="spec">
+      <div class="aa">
+        <div><div class="glyph">Aa</div><p class="small" style="margin-top:12px">Inter, free from Google Fonts. Fallback: the system font.</p></div>
+        <div class="weights">
+          <div><b style="font-weight:300">12.4</b><span>Light 300: big numbers</span></div>
+          <div><b style="font-weight:400">Aa</b><span>Regular 400: body text</span></div>
+          <div><b style="font-weight:500">Aa</b><span>Medium 500: titles</span></div>
+          <div><b style="font-weight:600">Aa</b><span>Semibold 600: buttons</span></div>
+        </div>
+      </div>
+      <div class="twotone">
+        <div class="ex" data-keep><span>Good afternoon,</span> <span class="dim">Léa</span></div>
+        <div class="ex" data-keep><span>Tap off.</span> <span class="dim">Sound on.</span></div>
+        <div class="ex" data-keep><span>Count it</span> <span class="dim">in bathtubs.</span></div>
+        <p class="small" style="margin-top:auto">The signature: two short lines. The first in ink says what it is, the second in grey adds the detail or the smile.</p>
+      </div>
+    </div>
+    <div class="scale">
+      <table>
+        <thead><tr><th scope="col">Role</th><th scope="col">Sample</th><th scope="col">Size / line</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">In the app</td></tr>
+          <tr><td class="role">Big number</td><td data-keep><span class="tn" style="font-size:48px;line-height:52px;font-weight:300;letter-spacing:-.03em">12.4</span><span style="font-size:18px;font-weight:300;color:var(--ink2);margin-left:5px">L</span></td><td class="val tn">48 / 52</td><td class="val">Light</td></tr>
+          <tr><td class="role">Screen title</td><td data-keep><span style="font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.02em">Good afternoon,</span></td><td class="val tn">28 / 34</td><td class="val">Medium</td></tr>
+          <tr><td class="role">Card title</td><td data-keep><span style="font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.02em">Café noise</span></td><td class="val tn">22 / 28</td><td class="val">Medium</td></tr>
+          <tr><td class="role">Body</td><td data-keep><span style="font-size:15px;line-height:22px">Each play counts up to one minute of running tap.</span></td><td class="val tn">15 / 22</td><td class="val">Regular</td></tr>
+          <tr><td class="role">Label</td><td data-keep><span style="font-size:13px;line-height:18px;font-weight:500;color:var(--ink2)">Water saved today</span></td><td class="val tn">13 / 18</td><td class="val">Medium</td></tr>
+          <tr><td class="role">Caption</td><td data-keep><span class="tn" style="font-size:11px;line-height:14px;color:var(--toc)">3:10 · H2O Originals</span></td><td class="val tn">11 / 14</td><td class="val">Regular</td></tr>
+          <tr class="grp"><td colspan="4">On the web and in marketing</td></tr>
+          <tr><td class="role">Headline</td><td data-keep><span style="font-size:44px;line-height:1;font-weight:500;letter-spacing:-.042em">Tap off. <span style="color:var(--ink2)">Sound on.</span></span></td><td class="val tn">up to 88 / 88</td><td class="val">Medium, −4%</td></tr>
+          <tr><td class="role">Lead</td><td data-keep><span style="font-size:20px;line-height:30px;color:var(--toc)">H2O plays a sound instead.</span></td><td class="val tn">17–20 / 1.5</td><td class="val">Regular</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3 class="h4">Sentence case</h3><p>Capital letter at the start, and for names. No all caps, no italics, no underlines except for links.</p></div>
+      <div class="card"><h3 class="h4">Numbers that line up</h3><p>Counts and timers use tabular figures. Litres take a space: 12.4 L. Money in English: €1.52. In French: 12,4 L and 1,52 €.</p></div>
+      <div class="card"><h3 class="h4">Tight headlines</h3><p>Big lines get negative letter spacing and stay on two lines at most. Text sits left-aligned.</p></div>
+    </div>
+  </section>
+
+  <!-- Voice -->
+  <section class="sec" id="voice" aria-labelledby="h-voice">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-voice"><span>Say less.</span> <span class="dim">Imply the rest.</span></h2>
+      <p class="lead">H2O sounds like a friend who knows why you opened the app and is polite enough not to mention it.</p>
+    </div>
+    <div class="traits">
+      <div class="trait">
+        <h3 class="h3">Short and plain</h3>
+        <div class="say">
+          <div class="yes"><small><svg aria-hidden="true"><use href="#i-check"/></svg>Sounds like</small><span data-keep>It stops on its own.</span></div>
+          <div class="no"><small><svg aria-hidden="true"><use href="#i-x"/></svg>Not like</small><span data-keep>Our smart auto-off feature ensures a seamless experience.</span></div>
+        </div>
+      </div>
+      <div class="trait">
+        <h3 class="h3">Discreet, never crude</h3>
+        <div class="say">
+          <div class="yes"><small><svg aria-hidden="true"><use href="#i-check"/></svg>Sounds like</small><span data-keep>For the moment you’d rather not explain.</span></div>
+          <div class="no"><small><svg aria-hidden="true"><use href="#i-x"/></svg>Not like</small><span data-keep>Hide your embarrassing bathroom noises!</span></div>
+        </div>
+      </div>
+      <div class="trait">
+        <h3 class="h3">Honest numbers</h3>
+        <div class="say">
+          <div class="yes"><small><svg aria-hidden="true"><use href="#i-check"/></svg>Sounds like</small><span data-keep>A running tap uses about 6 litres a minute.</span></div>
+          <div class="no"><small><svg aria-hidden="true"><use href="#i-x"/></svg>Not like</small><span data-keep>Save millions of litres and the planet!</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3 class="h4">The bathroom</h3><p>Imply it. Say “the moment”, “some cover” or “the tap”. No words or emoji for bodily functions, and no flush jokes.</p></div>
+      <div class="card"><h3 class="h4">What we don’t claim</h3><p>That nobody will hear anything. That it is free, before the price is set. Any number we can’t show in the app.</p></div>
+      <div class="card"><h3 class="h4">In French</h3><p>Use “vous”. Typographic apostrophes, and a narrow space before : ; ? and !. The app itself stays in English.</p></div>
+    </div>
+    <div class="lines" data-keep>
+      <ul>
+        <li class="hd"><span>English</span><span>Français</span></li>
+        <li><span class="en">Tap off. Sound on.</span><span class="fr">Coupez l’eau. Montez le son.</span></li>
+        <li><span class="en">One tap to start. None to stop.</span><span class="fr">Un geste pour lancer. Aucun pour arrêter.</span></li>
+        <li><span class="en">Count it in bathtubs.</span><span class="fr">Comptez en baignoires.</span></li>
+        <li><span class="en">For the moment you’d rather not explain.</span><span class="fr">Pour ce moment qu’on préfère ne pas expliquer.</span></li>
+        <li><span class="en">The sounds are stored on your phone. Basements included.</span><span class="fr">Les sons sont enregistrés sur votre téléphone. Même au sous-sol.</span></li>
+        <li><span class="en">Open the app and press play. That’s the whole sign-up.</span><span class="fr">Ouvrez l’app et appuyez sur lecture. L’inscription s’arrête là.</span></li>
+        <li><span class="en">Leave the tap alone.</span><span class="fr">Laissez le robinet tranquille.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Icons -->
+  <section class="sec" id="icons" aria-labelledby="h-icons">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-icons"><span>Thin lines,</span> <span class="dim">round ends.</span></h2>
+      <p class="lead">Icons come from the Solar set: line icons on a 24 px grid with a 1.5 px stroke and rounded ends. Filled versions mark what is selected or playing.</p>
+    </div>
+    <ul class="iconset">
+      <li><svg aria-hidden="true"><use href="#i-play-bold"/></svg><span>Play</span></li>
+      <li><svg aria-hidden="true"><use href="#i-pause-bold"/></svg><span>Pause</span></li>
+      <li><svg aria-hidden="true"><use href="#i-stopwatch-linear"/></svg><span>Auto-off</span></li>
+      <li><svg aria-hidden="true"><use href="#i-repeat-linear"/></svg><span>Loop</span></li>
+      <li><svg aria-hidden="true"><use href="#i-heart-linear"/></svg><span>Date</span></li>
+      <li><svg aria-hidden="true"><use href="#i-case-round-linear"/></svg><span>Office</span></li>
+      <li><svg aria-hidden="true"><use href="#i-plain-linear"/></svg><span>Trip</span></li>
+      <li><svg aria-hidden="true"><use href="#i-bed-linear"/></svg><span>Rest</span></li>
+      <li><svg aria-hidden="true"><use href="#i-home-2-bold"/></svg><span>Home</span></li>
+      <li><svg aria-hidden="true"><use href="#i-users-group-rounded-linear"/></svg><span>Community</span></li>
+      <li><svg aria-hidden="true"><use href="#i-microphone-3-linear"/></svg><span>Create</span></li>
+      <li><svg aria-hidden="true"><use href="#i-notebook-linear"/></svg><span>Soundbook</span></li>
+      <li><svg aria-hidden="true"><use href="#i-settings-linear"/></svg><span>Settings</span></li>
+      <li><svg aria-hidden="true"><use href="#i-user-rounded-linear"/></svg><span>Profile</span></li>
+      <li><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Lock screen</span></li>
+      <li><svg aria-hidden="true"><use href="#i-wifi-off"/></svg><span>Offline</span></li>
+    </ul>
+    <div class="anat">
+      <div class="card" style="flex-direction:row;flex-wrap:wrap;gap:24px;align-items:center">
+        <div class="grid24" aria-hidden="true">
+          <svg class="gl" viewBox="0 0 24 24"><g stroke="var(--line)" stroke-width=".06"><path d="M0 0V24M0 0H24"/><path d="M1 0V24M0 1H24"/><path d="M2 0V24M0 2H24"/><path d="M3 0V24M0 3H24"/><path d="M4 0V24M0 4H24"/><path d="M5 0V24M0 5H24"/><path d="M6 0V24M0 6H24"/><path d="M7 0V24M0 7H24"/><path d="M8 0V24M0 8H24"/><path d="M9 0V24M0 9H24"/><path d="M10 0V24M0 10H24"/><path d="M11 0V24M0 11H24"/><path d="M12 0V24M0 12H24"/><path d="M13 0V24M0 13H24"/><path d="M14 0V24M0 14H24"/><path d="M15 0V24M0 15H24"/><path d="M16 0V24M0 16H24"/><path d="M17 0V24M0 17H24"/><path d="M18 0V24M0 18H24"/><path d="M19 0V24M0 19H24"/><path d="M20 0V24M0 20H24"/><path d="M21 0V24M0 21H24"/><path d="M22 0V24M0 22H24"/><path d="M23 0V24M0 23H24"/><path d="M24 0V24M0 24H24"/></g><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--verified)" stroke-width=".08" stroke-dasharray=".4 .4"/></svg>
+          <svg class="ico" viewBox="0 0 24 24"><use href="#i-stopwatch-linear"/></svg>
+        </div>
+        <div style="display:grid;gap:8px;flex:1;min-width:200px">
+          <h3 class="h4">How they’re built</h3>
+          <p class="note">24 px grid with a 2 px margin, 1.5 px stroke, round caps and joins. Shown at 20, 22 or 24 px, always in ink or grey.</p>
+        </div>
+      </div>
+      <div class="card" style="gap:18px">
+        <h3 class="h4">Filled means selected</h3>
+        <div class="tabbar" data-keep aria-hidden="true">
+          <span class="on"><svg><use href="#i-home-2-bold"/></svg>Home</span>
+          <span><svg><use href="#i-users-group-rounded-linear"/></svg>Community</span>
+          <span><svg><use href="#i-microphone-3-linear"/></svg>Create</span>
+          <span><svg><use href="#i-notebook-linear"/></svg>Soundbook</span>
+        </div>
+        <p class="note">The current tab, play and pause are filled. Everything else stays a line. No emoji, and no icons from other sets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Motion -->
+  <section class="sec" id="motion" aria-labelledby="h-motion">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-motion"><span>Things drift.</span> <span class="dim">Nothing bounces.</span></h2>
+      <p class="lead">There is one ambient animation in the app: the water tone behind the logo on the splash screen. Everything else moves only when someone taps.</p>
+    </div>
+    <div class="motion">
+      <figure class="fig" style="justify-items:center">
+        <div class="splash" role="img" aria-label="The splash screen: soft mist and mint shapes drift behind the H2O wordmark">
+          <i class="b b1"></i><i class="b b2"></i><i class="b b3"></i>
+          <div class="wm"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></div>
+        </div>
+        <figcaption>Splash screen. Three soft shapes, a 6-second loop, the logo stays still.</figcaption>
+      </figure>
+      <div class="mo-side">
+        <div class="timings">
+          <table>
+            <thead><tr><th scope="col">Moment</th><th scope="col">Curve</th><th scope="col">Time</th></tr></thead>
+            <tbody>
+              <tr><td>Splash water tone</td><td><svg class="curve" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 36 C 27.5 36, 36.5 4, 52 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></td><td class="v tn">6 s loop, ease in-out</td></tr>
+              <tr><td>Cards slide</td><td><svg class="curve" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 36 C 16 7.2, 16 4, 52 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></td><td class="v tn">360 ms</td></tr>
+              <tr><td>Sheet rises</td><td><svg class="curve" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 36 C 13.6 10.4, 13.6 4, 52 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></td><td class="v tn">300 ms</td></tr>
+              <tr><td>Sheet closes</td><td><svg class="curve" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 36 C 24 36, 52 4, 52 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></td><td class="v tn">220 ms, ease in</td></tr>
+              <tr><td>Timer chip appears</td><td><svg class="curve" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 36 C 13.6 13.6, 13.6 4, 52 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></td><td class="v tn">160 ms in, 120 ms out</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="demo">
+          <div class="mini" id="mini" aria-hidden="true">
+            <div class="cards"><i style="background:var(--rose);left:-58px;transform:scale(.88)"></i><i style="background:var(--mist);left:48px"></i><i style="background:var(--lilac);left:154px;transform:scale(.88)"></i><i style="background:var(--sage);left:260px;transform:scale(.88)"></i></div>
+            <div class="scrim"></div>
+            <div class="sheet"><b></b><b></b><b></b></div>
+          </div>
+          <div style="display:grid;gap:12px">
+            <h3 class="h4">Try the timing</h3>
+            <p class="note">The same curves as the app, in a small frame.</p>
+            <div class="demo-btns"><button type="button" class="btn sec" id="slideBtn">Slide the cards</button><button type="button" class="btn sec" id="sheetBtn" aria-pressed="false">Raise the sheet</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mo-rules">
+      <div class="card"><h3 class="h4">One quiet moment</h3><p>Ambient motion only on the splash screen, or one opening or end card in a video. Never behind text people read.</p></div>
+      <div class="card"><h3 class="h4">Motion answers a tap</h3><p>Cards slide, sheets rise and fade, the timer chip appears only while a timed sound plays.</p></div>
+      <div class="card"><h3 class="h4">Reduce Motion</h3><p>When the phone asks for less motion, the splash shows its first frame and nothing moves.</p></div>
+    </div>
+  </section>
+
+  <!-- In use -->
+  <section class="sec" id="in-use" aria-labelledby="h-use">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-use"><span>Same app,</span> <span class="dim">wherever it shows up.</span></h2>
+      <p class="lead">A pastel ground, a two-tone line, the app’s own screen. These examples come from the store images, the launch videos and social posts in progress.</p>
+    </div>
+    <div class="uses" data-keep>
+      <figure class="fig"><div class="store" style="background:var(--art-butter)"><p class="cap"><span>Tap off.</span> <span class="dim">Sound on.</span></p><div class="ph"><img src="assets/screens/playing-light.webp" width="900" height="2000" alt="The H2O Home screen with Café noise playing" loading="lazy" decoding="async"></div></div><figcaption data-tr>Store screenshot</figcaption></figure>
+      <figure class="fig"><div class="store" style="background:var(--art-mist)"><p class="cap"><span>Count it</span> <span class="dim">in bathtubs.</span></p><div class="ph"><img src="assets/screens/bathtubs-light.webp" width="900" height="2000" alt="The bathtub sheet: two bathtubs filled, a third at 86 of 150 litres" loading="lazy" decoding="async"></div></div><figcaption data-tr>Store screenshot</figcaption></figure>
+      <figure class="fig"><div class="store" style="background:var(--art-lilac)"><p class="cap"><span>It stops</span> <span class="dim">on its own.</span></p><div class="ph"><img src="assets/screens/autooff-light.webp" width="900" height="2000" alt="The auto-off sheet with 3, 5 and 10 minutes or Off" loading="lazy" decoding="async"></div></div><figcaption data-tr>Store screenshot</figcaption></figure>
+    </div>
+    <div class="more-uses" data-keep>
+      <figure class="fig">
+        <div class="post">
+          <p class="t"><span>For the moment</span> <span class="dim">you’d rather not explain.</span></p>
+          <div class="lock"><i><svg aria-hidden="true"><use href="#i-pause-bold"/></svg></i><div><b>Café noise</b><small>Auto-off in 4:57</small></div></div>
+          <div class="foot"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></div>
+        </div>
+        <figcaption data-tr>Social post, 4:5</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="endcard"><div class="in"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg><p class="t">Tap off. <span class="dim">Sound on.</span></p><p class="s">Coming soon to iPhone and Android.</p></div></div>
+        <figcaption data-tr>Video end card, 16:9</figcaption>
+      </figure>
+    </div>
+    <p class="note"><span class="tag" style="margin-right:8px">Proposal</span>Captions, screens and backgrounds of these examples are not approved yet.</p>
+  </section>
+
+  <!-- Status -->
+  <section class="sec" id="status" aria-labelledby="h-status">
+    <div class="sec-hd">
+      <h2 class="h2" id="h-status"><span>Settled,</span> <span class="dim">and still open.</span></h2>
+      <p class="lead">What this guide treats as decided, and what still needs a yes.</p>
+    </div>
+    <div class="status">
+      <div class="card">
+        <h3 class="h3">Decided</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Colours.</b> The app’s colours, kept by the client on 16 November.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Logo and app icon.</b> The H2O wordmark, also used as the app icon.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Type.</b> Inter for everything.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Light and Dark.</b> The app follows the phone.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Motion.</b> Only the splash water tone moves on its own.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="h3">Still open</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>App icon colour.</b> A · Ink is recommended, B · Water is the alternative.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>Clear space and smallest size.</b> Proposed on this page.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>Store captions and screens.</b> Proposed.</span></li>
+          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>French wording.</b> Translated by the design team, not reviewed yet.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <svg role="img" aria-label="H2O"><use href="#wm"/></svg>
+    <div class="foot-end">
+      <p>H2O brand guide, November 2026. Built from the handoff file 2026_H20_APP_Dev.</p>
+      <a href="../landing/index.html">H2O website</a>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const root = document.documentElement, $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ═════ Colours: light and dark values, as in the app's Semantic tokens ═════ */
+  const COL = {
+    ink: ['#22201D', '#F2F0EC'], paper: ['#F7F7F6', '#1E1D1B'], white: ['#FFFFFF', '#161514'],
+    rose: ['#E5DCDA', '#4A3F3C'], mist: ['#DCE2E6', '#3A4247'], lilac: ['#DEDBE4', '#403D49'], sage: ['#C9D6BC', '#3C4636'], butter: ['#ECDDB2', '#4A4330'], mint: ['#CCE3E3', '#33474A'],
+    ink2: ['#6C675F', '#B5B0A8'], ink3: ['#8A857D', '#8F8A82'], line: ['#E4DFD7', '#3A3733'],
+    rec: ['#D9786A', '#E08878'], neg: ['#B5523F', '#F0958A'], verified: ['#5A8FC4', '#7FAEDD'],
+  };
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const PASTEL = ['rose', 'mist', 'lilac', 'sage', 'butter', 'mint'];
+
+  /* ═════ Languages: English is the page text, French the list below (matched by the English sentence) ═════ */
+  const FR = {
+    "H2O Brand Guide": "Guide de marque H2O",
+    "How H2O looks, sounds and moves: logo, colour, type, voice, icons, motion and examples.": "L’allure, le ton et le mouvement de H2O : logo, couleurs, typographie, ton, icônes, animation et exemples.",
+    "Skip to content": "Aller au contenu",
+    "H2O brand guide, back to the top": "Guide de marque H2O, retour en haut",
+    "Brand guide": "Guide de marque",
+    "Sections": "Sections",
+    "Logo": "Logo",
+    "Colour": "Couleurs",
+    "Type": "Typographie",
+    "Voice": "Ton",
+    "Icons": "Icônes",
+    "Motion": "Animation",
+    "In use": "En situation",
+    "November 2026": "Novembre 2026",
+    "Tap off.": "Coupez l’eau.",
+    "Sound on.": "Montez le son.",
+    "How H2O looks, sounds and moves. For everyone who makes something for it: the team, partners and agencies.": "L’allure, le ton et le mouvement de H2O. Pour toutes celles et ceux qui créent pour la marque : l’équipe, les partenaires et les agences.",
+    "On this page": "Sur cette page",
+    "Brand": "Marque",
+    "Clean, friendly,": "Net, sympathique,",
+    "a little witty.": "un brin malicieux.",
+    "Some people run the tap so nobody hears them in the bathroom. H2O plays a sound instead, and counts the water they didn't use. The brand stays as light as the idea.": "Certains laissent couler le robinet pour qu’on ne les entende pas aux toilettes. H2O joue un son à la place, et compte l’eau qu’ils n’ont pas utilisée. La marque reste aussi légère que l’idée.",
+    "Clean": "Net",
+    "White space, one typeface, quiet colour. Nothing on screen that doesn't help.": "De l’espace, une seule police, des couleurs calmes. Rien à l’écran qui ne serve à quelque chose.",
+    "One tap to start. None to stop.": "Un geste pour lancer. Aucun pour arrêter.",
+    "Friendly": "Sympathique",
+    "It talks like a person and never makes anyone feel awkward about why they opened it.": "Elle parle comme une personne et ne met jamais mal à l’aise sur la raison pour laquelle on l’ouvre.",
+    "Open the app and press play. That's the whole sign-up.": "Ouvrez l’app et appuyez sur lecture. L’inscription s’arrête là.",
+    "Witty": "Malicieux",
+    "Humour by understatement. The bathroom is implied, never described.": "L’humour par l’euphémisme. Les toilettes sont suggérées, jamais décrites.",
+    "For the moment you'd rather not explain.": "Pour ce moment qu’on préfère ne pas expliquer.",
+    "Who it's for": "Pour qui",
+    "Ordinary people in their 20s and 30s, on a date, at the office, in a hotel or on a train. An app for everyone, so nothing too fashionable and nothing childish.": "Des gens ordinaires de 20 à 40 ans, en rendez-vous, au bureau, à l’hôtel ou dans le train. Une app pour tout le monde : rien de trop branché, rien d’enfantin.",
+    "What it promises": "Ce qu’elle promet",
+    "A sound that starts at once and stops on its own, and an honest count of the water the tap didn't use. Nothing more: no claims that nobody will hear, no saving the planet.": "Un son qui démarre aussitôt et s’arrête tout seul, et un compte honnête de l’eau que le robinet n’a pas utilisée. Rien de plus : pas de promesse que personne n’entendra rien, pas de planète à sauver.",
+    "The name is the logo.": "Le nom est le logo.",
+    "The 2 sits low.": "Le 2 descend.",
+    "The logo is the name, set as a wordmark. The small 2 drops below the line, as in the formula. It is also the app icon.": "Le logo est le nom, dessiné comme un logotype. Le petit 2 passe sous la ligne, comme dans la formule. C’est aussi l’icône de l’app.",
+    "The H2O wordmark": "Le logotype H2O",
+    "Show clear space": "Afficher la zone de protection",
+    "Hide clear space": "Masquer la zone de protection",
+    "Copy SVG": "Copier le SVG",
+    "Smallest size": "Taille minimale",
+    "48 px wide on screens. The app's own header uses it at 51 px.": "48 px de large à l’écran. L’en-tête de l’app l’utilise à 51 px.",
+    "Clear space": "Zone de protection",
+    "Leave the height of the small 2 free on every side. Nothing else enters that space.": "Laissez libre la hauteur du petit 2 tout autour. Rien d’autre n’entre dans cet espace.",
+    "The name in text": "Le nom dans un texte",
+    "Write H2O with a capital O, never a zero. In running text the 2 stays on the line. Only the logo lowers it.": "Écrivez H2O avec un O majuscule, jamais un zéro. Dans un texte, le 2 reste sur la ligne. Seul le logo le fait descendre.",
+    "Where it sits": "Sur quels fonds",
+    "Ink on light grounds. White on ink, in dark mode and on dimmed photos.": "Encre sur les fonds clairs. Blanc sur l’encre, en mode sombre et sur les photos assombries.",
+    "Ink on paper": "Encre sur papier",
+    "White on ink": "Blanc sur encre",
+    "Ink on a pastel": "Encre sur un pastel",
+    "White on a dimmed photo": "Blanc sur une photo assombrie",
+    "Please don't": "À éviter",
+    "The wordmark is drawn, not typed. Use the file as it is.": "Le logotype est dessiné, pas tapé. Utilisez le fichier tel quel.",
+    "Stretch or squash it": "L’étirer ou l’écraser",
+    "Colour it with a pastel": "Le colorer en pastel",
+    "Add shadows or outlines": "Ajouter une ombre ou un contour",
+    "Tilt it": "L’incliner",
+    "Retype it, or write a zero": "Le retaper, ou écrire un zéro",
+    "Put it on a busy pattern": "Le poser sur un motif chargé",
+    "App icon": "Icône de l’app",
+    "The same wordmark on a square tile. iOS and Android round the corners themselves.": "Le même logotype sur un carré. iOS et Android arrondissent eux-mêmes les coins.",
+    "A · Ink": "A · Encre",
+    "Recommended": "Recommandée",
+    "App Store": "App Store",
+    "Home screen": "Écran d’accueil",
+    "Android": "Android",
+    "White wordmark on ink. Reads at every size and matches the app's primary buttons.": "Logotype blanc sur encre. Lisible à toutes les tailles, assorti aux boutons principaux de l’app.",
+    "B · Water": "B · Eau",
+    "Alternative": "Variante",
+    "Ink wordmark on the splash screen's water tone. Softer, but quieter next to other apps.": "Logotype encre sur le dégradé d’eau de l’écran de lancement. Plus doux, mais plus discret à côté des autres apps.",
+    "Mostly white.": "Surtout du blanc.",
+    "One pastel at a time.": "Un pastel à la fois.",
+    "Ink for words and the main button, white and paper for space, and six soft pastels for cards and covers. Every colour has a dark-mode partner. Tap a swatch to copy its value.": "L’encre pour les mots et le bouton principal, le blanc et le papier pour l’espace, et six pastels doux pour les cartes et les pochettes. Chaque couleur a son équivalent en mode sombre. Touchez une pastille pour copier sa valeur.",
+    "Rough balance: mostly white and paper, some ink, a little pastel": "Équilibre approximatif : surtout du blanc et du papier, un peu d’encre, un soupçon de pastel",
+    "Text, icons, the main button and the logo.": "Textes, icônes, bouton principal et logo.",
+    "The ground behind cards.": "Le fond derrière les cartes.",
+    "Headers, sheets and cards.": "En-têtes, panneaux et cartes.",
+    "Pastels": "Pastels",
+    "One per surface. Text on them is always ink.": "Un par surface. Le texte posé dessus est toujours en encre.",
+    "Greys": "Gris",
+    "For quieter text and lines.": "Pour les textes secondaires et les filets.",
+    "Second lines": "Lignes secondaires",
+    "Inactive icons": "Icônes inactives",
+    "Dividers, tracks": "Séparateurs, barres",
+    "Signals": "Signaux",
+    "Only in the app, only for their job.": "Seulement dans l’app, seulement pour leur rôle.",
+    "Recording": "Enregistrement",
+    "Problems": "Erreurs",
+    "Official badge": "Badge officiel",
+    "Water tone": "Dégradé d’eau",
+    "The splash screen's soft gradient: mist and mint on white, drifting slowly. Use it for one big moment, like an opening or an end card.": "Le dégradé doux de l’écran de lancement : mist et mint sur blanc, qui dérivent lentement. À réserver à un grand moment, comme une ouverture ou un écran de fin.",
+    "Dark mode": "Mode sombre",
+    "The app follows the phone's setting. Each colour above has a dark partner. Switch this page to dark with the moon at the top to see them.": "L’app suit le réglage du téléphone. Chaque couleur ci-dessus a son équivalent sombre. Passez cette page en sombre avec la lune, en haut, pour les voir.",
+    "For developers": "Pour les développeurs",
+    "The full token list, with names, lives in the handoff file 2026_H20_APP_Dev, page 01_Foundations.": "La liste complète des tokens, avec leurs noms, se trouve dans le fichier de livraison 2026_H20_APP_Dev, page 01_Foundations.",
+    "Light": "Clair",
+    "Dark": "Sombre",
+    "Ink on it": "Encre dessus",
+    "copy": "copier",
+    "Copied": "Copié",
+    "Copy did not work here. Select the value and copy it by hand.": "La copie n’a pas fonctionné ici. Sélectionnez la valeur et copiez-la à la main.",
+    "One typeface.": "Une seule police.",
+    "Two tones.": "Deux tons.",
+    "Everything is set in Inter, from the big litre count to the smallest caption. Hierarchy comes from size, weight and a second line in grey.": "Tout est composé en Inter, du grand compteur de litres à la plus petite légende. La hiérarchie vient de la taille, de la graisse et d’une seconde ligne en gris.",
+    "Inter, free from Google Fonts. Fallback: the system font.": "Inter, gratuite sur Google Fonts. Police de secours : celle du système.",
+    "Light 300: big numbers": "Light 300 : grands chiffres",
+    "Regular 400: body text": "Regular 400 : texte courant",
+    "Medium 500: titles": "Medium 500 : titres",
+    "Semibold 600: buttons": "Semibold 600 : boutons",
+    "The signature: two short lines. The first in ink says what it is, the second in grey adds the detail or the smile.": "La signature : deux lignes courtes. La première, en encre, dit de quoi il s’agit ; la seconde, en gris, ajoute le détail ou le sourire.",
+    "Role": "Rôle",
+    "Sample": "Exemple",
+    "Size / line": "Corps / interligne",
+    "Weight": "Graisse",
+    "In the app": "Dans l’app",
+    "Big number": "Grand chiffre",
+    "Screen title": "Titre d’écran",
+    "Medium": "Medium",
+    "Card title": "Titre de carte",
+    "Body": "Texte courant",
+    "Regular": "Regular",
+    "Label": "Libellé",
+    "Caption": "Légende",
+    "On the web and in marketing": "Sur le web et en communication",
+    "Headline": "Grand titre",
+    "up to 88 / 88": "jusqu’à 88 / 88",
+    "Medium, −4%": "Medium, −4 %",
+    "Lead": "Chapô",
+    "Sentence case": "Majuscule en début de phrase",
+    "Capital letter at the start, and for names. No all caps, no italics, no underlines except for links.": "Une majuscule au début et pour les noms propres. Pas de capitales partout, pas d’italique, pas de soulignement sauf pour les liens.",
+    "Numbers that line up": "Des chiffres alignés",
+    "Counts and timers use tabular figures. Litres take a space: 12.4 L. Money in English: €1.52. In French: 12,4 L and 1,52 €.": "Les compteurs et minuteurs utilisent des chiffres tabulaires. Une espace avant les litres : 12,4 L. En anglais, l’argent s’écrit €1.52 ; en français, 1,52 €.",
+    "Tight headlines": "Des titres serrés",
+    "Big lines get negative letter spacing and stay on two lines at most. Text sits left-aligned.": "Les grands titres ont un interlettrage resserré et tiennent sur deux lignes au plus. Le texte est aligné à gauche.",
+    "Say less.": "En dire moins.",
+    "Imply the rest.": "Suggérer le reste.",
+    "H2O sounds like a friend who knows why you opened the app and is polite enough not to mention it.": "H2O parle comme un ami qui sait pourquoi vous avez ouvert l’app, et qui a la politesse de ne pas en parler.",
+    "Short and plain": "Court et simple",
+    "Sounds like": "Plutôt ça",
+    "Not like": "Pas ça",
+    "Discreet, never crude": "Discret, jamais cru",
+    "Honest numbers": "Des chiffres honnêtes",
+    "The bathroom": "Les toilettes",
+    "Imply it. Say “the moment”, “some cover” or “the tap”. No words or emoji for bodily functions, and no flush jokes.": "On les suggère. On dit « ce moment », « un peu de discrétion » ou « le robinet ». Aucun mot ni emoji sur les fonctions corporelles, aucune blague de chasse d’eau.",
+    "What we don't claim": "Ce qu’on ne promet pas",
+    "That nobody will hear anything. That it is free, before the price is set. Any number we can't show in the app.": "Que personne n’entendra rien. Que c’est gratuit, tant que le prix n’est pas fixé. Tout chiffre que l’app ne peut pas montrer.",
+    "In French": "En français",
+    "Use “vous”. Typographic apostrophes, and a narrow space before : ; ? and !. The app itself stays in English.": "On vouvoie. Apostrophes typographiques, et une espace fine avant : ; ? et !. L’app elle-même reste en anglais.",
+    "Thin lines,": "Des traits fins,",
+    "round ends.": "des bouts arrondis.",
+    "Icons come from the Solar set: line icons on a 24 px grid with a 1.5 px stroke and rounded ends. Filled versions mark what is selected or playing.": "Les icônes viennent de la famille Solar : des icônes au trait sur une grille de 24 px, trait de 1,5 px, extrémités arrondies. Les versions pleines signalent ce qui est sélectionné ou en lecture.",
+    "Play": "Lecture",
+    "Pause": "Pause",
+    "Auto-off": "Arrêt auto",
+    "Loop": "Boucle",
+    "Date": "Rendez-vous",
+    "Office": "Bureau",
+    "Trip": "Voyage",
+    "Rest": "Repos",
+    "Settings": "Réglages",
+    "Profile": "Profil",
+    "Lock screen": "Écran verrouillé",
+    "Offline": "Hors ligne",
+    "How they're built": "Leur construction",
+    "24 px grid with a 2 px margin, 1.5 px stroke, round caps and joins. Shown at 20, 22 or 24 px, always in ink or grey.": "Grille de 24 px avec une marge de 2 px, trait de 1,5 px, extrémités et angles arrondis. Affichées à 20, 22 ou 24 px, toujours en encre ou en gris.",
+    "Filled means selected": "Plein veut dire sélectionné",
+    "The current tab, play and pause are filled. Everything else stays a line. No emoji, and no icons from other sets.": "L’onglet actif, lecture et pause sont pleins. Tout le reste reste au trait. Pas d’emoji, pas d’icônes d’autres familles.",
+    "Things drift.": "Tout dérive.",
+    "Nothing bounces.": "Rien ne rebondit.",
+    "There is one ambient animation in the app: the water tone behind the logo on the splash screen. Everything else moves only when someone taps.": "L’app n’a qu’une animation d’ambiance : le dégradé d’eau derrière le logo, sur l’écran de lancement. Tout le reste ne bouge que quand on touche l’écran.",
+    "The splash screen: soft mist and mint shapes drift behind the H2O wordmark": "L’écran de lancement : de douces formes mist et mint dérivent derrière le logotype H2O",
+    "Splash screen. Three soft shapes, a 6-second loop, the logo stays still.": "Écran de lancement. Trois formes douces, une boucle de 6 secondes, le logo reste immobile.",
+    "Moment": "Moment",
+    "Curve": "Courbe",
+    "Time": "Durée",
+    "Splash water tone": "Dégradé d’eau du lancement",
+    "6 s loop, ease in-out": "boucle de 6 s, ease in-out",
+    "Cards slide": "Les cartes glissent",
+    "Sheet rises": "Le panneau monte",
+    "Sheet closes": "Le panneau se ferme",
+    "220 ms, ease in": "220 ms, ease in",
+    "Timer chip appears": "La pastille du minuteur apparaît",
+    "160 ms in, 120 ms out": "160 ms à l’entrée, 120 ms à la sortie",
+    "Try the timing": "Essayez le rythme",
+    "The same curves as the app, in a small frame.": "Les mêmes courbes que dans l’app, en miniature.",
+    "Slide the cards": "Faire glisser les cartes",
+    "Raise the sheet": "Ouvrir le panneau",
+    "Close the sheet": "Fermer le panneau",
+    "One quiet moment": "Un seul moment calme",
+    "Ambient motion only on the splash screen, or one opening or end card in a video. Never behind text people read.": "Une animation d’ambiance seulement sur l’écran de lancement, ou en ouverture ou en fin de vidéo. Jamais derrière un texte à lire.",
+    "Motion answers a tap": "Le mouvement répond à un geste",
+    "Cards slide, sheets rise and fade, the timer chip appears only while a timed sound plays.": "Les cartes glissent, les panneaux montent et s’effacent, la pastille du minuteur n’apparaît que pendant un son minuté.",
+    "Reduce Motion": "Réduire les animations",
+    "When the phone asks for less motion, the splash shows its first frame and nothing moves.": "Quand le téléphone demande moins d’animations, l’écran de lancement affiche sa première image et rien ne bouge.",
+    "Same app,": "La même app,",
+    "wherever it shows up.": "partout où elle apparaît.",
+    "A pastel ground, a two-tone line, the app's own screen. These examples come from the store images, the launch videos and social posts in progress.": "Un fond pastel, une phrase en deux tons, l’écran de l’app. Ces exemples viennent des images pour les stores, des vidéos de lancement et des publications en préparation.",
+    "Store screenshot": "Capture pour les stores",
+    "Social post, 4:5": "Publication, 4:5",
+    "Video end card, 16:9": "Écran de fin de vidéo, 16:9",
+    "Proposal": "Proposition",
+    "Captions, screens and backgrounds of these examples are not approved yet.": "Les phrases, écrans et fonds de ces exemples ne sont pas encore validés.",
+    "The H2O Home screen with Café noise playing": "L’écran d’accueil de H2O avec Café noise en lecture",
+    "The bathtub sheet: two bathtubs filled, a third at 86 of 150 litres": "Le panneau des baignoires : deux baignoires remplies, une troisième à 86 litres sur 150",
+    "The auto-off sheet with 3, 5 and 10 minutes or Off": "Le panneau d’arrêt automatique : 3, 5 ou 10 minutes, ou Off",
+    "Settled,": "Décidé,",
+    "and still open.": "et encore ouvert.",
+    "What this guide treats as decided, and what still needs a yes.": "Ce que ce guide considère comme décidé, et ce qui attend encore un oui.",
+    "Decided": "Décidé",
+    "Colours.": "Couleurs.",
+    "The app's colours, kept by the client on 16 November.": "Les couleurs de l’app, conservées par le client le 16 novembre.",
+    "Logo and app icon.": "Logo et icône de l’app.",
+    "The H2O wordmark, also used as the app icon.": "Le logotype H2O, utilisé aussi comme icône de l’app.",
+    "Type.": "Typographie.",
+    "Inter for everything.": "Inter pour tout.",
+    "Light and Dark.": "Clair et sombre.",
+    "The app follows the phone.": "L’app suit le téléphone.",
+    "Motion.": "Animation.",
+    "Only the splash water tone moves on its own.": "Seul le dégradé d’eau du lancement bouge tout seul.",
+    "Still open": "Encore ouvert",
+    "App icon colour.": "Couleur de l’icône.",
+    "A · Ink is recommended, B · Water is the alternative.": "A · Encre est recommandée, B · Eau est la variante.",
+    "Clear space and smallest size.": "Zone de protection et taille minimale.",
+    "Proposed on this page.": "Proposées sur cette page.",
+    "Store captions and screens.": "Phrases et écrans des stores.",
+    "Proposed.": "Proposés.",
+    "French wording.": "Textes en français.",
+    "Translated by the design team, not reviewed yet.": "Traduits par l’équipe design, pas encore relus.",
+    "H2O brand guide, November 2026. Built from the handoff file 2026_H20_APP_Dev.": "Guide de marque H2O, novembre 2026. Établi à partir du fichier de livraison 2026_H20_APP_Dev.",
+    "SVG copied. Paste it into a design tool or an .svg file.": "SVG copié. Collez-le dans un outil de design ou un fichier .svg.",
+    "H2O website": "Site H2O",
+    "Page theme": "Thème de la page",
+    "Language": "Langue"
+    };
+  const norm = s => s.replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+  const FRN = {}; Object.keys(FR).forEach(k => { FRN[norm(k)] = FR[k].replace(/ ([:;?!])/g, ' $1'); });
+  let lang = root.lang === 'fr' ? 'fr' : 'en';
+  const tr = s => (lang === 'fr' && FRN[norm(s)]) || s;
+  const SKIP = 'script, style, [data-keep]:not([data-tr]) *, [data-keep]:not([data-tr]), .seg';
+  const META = { title: document.title, desc: ($('meta[name="description"]') || {}).content };
+  function applyLang() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), miss = [];
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.h2oEn === undefined) {
+        const t = n.nodeValue; if (!t.trim()) continue;
+        const el = n.parentElement; if (el.closest('[data-tr]') == null && el.closest(SKIP)) continue;
+        if (!FRN[norm(t)]) { if (/[a-z]{3}/i.test(t)) miss.push(norm(t)); continue; }
+        n.h2oEn = t;
+      }
+      const m = n.h2oEn.match(/^(\s*)[\s\S]*?(\s*)$/);
+      n.nodeValue = lang === 'fr' ? m[1] + FRN[norm(n.h2oEn)] + m[2] : n.h2oEn;
+    }
+    $$('[aria-label]').forEach(el => {
+      if (el.closest('.seg')) return;
+      if (el.dataset.en === undefined) { if (!FRN[norm(el.getAttribute('aria-label'))]) return; el.dataset.en = el.getAttribute('aria-label'); }
+      el.setAttribute('aria-label', tr(el.dataset.en));
+    });
+    $$('img[alt]').forEach(el => { if (el.dataset.en === undefined) { if (!FRN[norm(el.alt)]) return; el.dataset.en = el.alt; } el.alt = tr(el.dataset.en); });
+    document.title = tr(META.title); if (META.desc) $('meta[name="description"]').content = tr(META.desc);
+    $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    paintSwatches(); syncButtons();
+    if (lang === 'fr' && miss.length) console.info('[guide] no French yet for:', [...new Set(miss)]);
+  }
+  $$('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.setLang; root.lang = lang;
+    try { localStorage.setItem('h2o-lang', lang); } catch (e) {}
+    applyLang();
+  }));
+
+  /* ═════ Theme ═════ */
+  function syncTheme() { const d = isDark(); $$('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.setTheme === 'dark') === d))); paintSwatches(); }
+  $$('[data-set-theme]').forEach(b => b.addEventListener('click', () => {
+    root.setAttribute('data-theme', b.dataset.setTheme);
+    try { localStorage.setItem('h2o-theme', b.dataset.setTheme); } catch (e) {}
+    syncTheme();
+  }));
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme); } catch (e) {}
+
+  /* ═════ Swatches: values, contrast with ink, copy on tap ═════ */
+  function paintSwatches() {
+    const d = isDark() ? 1 : 0;
+    $$('[data-sw]').forEach(b => {
+      const k = b.dataset.sw, [l, dk] = COL[k], hex = $('.hex', b);
+      let html = `<span>${tr('Light')} <em>${l}</em></span><span>${tr('Dark')} <em>${dk}</em></span>`;
+      if (PASTEL.includes(k)) html += `<span>${tr('Ink on it')} <em>${num(ratio(COL.ink[d], COL[k][d]).toFixed(1))}:1</em></span>`;
+      hex.innerHTML = html;
+      b.setAttribute('aria-label', `${b.querySelector('strong').textContent}: ${tr('copy')} ${COL[k][d]}`);
+    });
+  }
+  const num = s => lang === 'fr' ? String(s).replace('.', ',') : String(s);
+  const toast = $('#toast'); let tT = 0;
+  const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove('on'), 1800); };
+  async function copy(text, done) {
+    try { await navigator.clipboard.writeText(text); say(done); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} ta.remove();
+      say(ok ? done : tr('Copy did not work here. Select the value and copy it by hand.'));
+    }
+  }
+  $$('[data-sw]').forEach(b => b.addEventListener('click', () => { const v = COL[b.dataset.sw][isDark() ? 1 : 0]; copy(v, tr('Copied') + ' ' + v); }));
+
+  /* ═════ Logo: clear space, copy the SVG ═════ */
+  const stage = $('#logoStage'), csBtn = $('#csBtn');
+  function syncButtons() {
+    const on = stage.classList.contains('show-cs');
+    csBtn.setAttribute('aria-pressed', String(on)); $('span', csBtn).textContent = tr(on ? 'Hide clear space' : 'Show clear space');
+    const up = $('#mini .sheet').classList.contains('up');
+    $('#sheetBtn').textContent = tr(up ? 'Close the sheet' : 'Raise the sheet'); $('#sheetBtn').setAttribute('aria-pressed', String(up));
+  }
+  csBtn.addEventListener('click', () => { stage.classList.toggle('show-cs'); syncButtons(); });
+  $('#svgBtn').addEventListener('click', () => {
+    const d = $('#wm path').getAttribute('d');
+    copy(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51 25" width="510" height="250"><title>H2O</title><path d="${d}" fill="#22201D"/></svg>`, tr('SVG copied. Paste it into a design tool or an .svg file.'));
+  });
+
+  /* ═════ Motion demo ═════ */
+  const mini = $('#mini'), cards = $$('.cards i', mini); let ci = 1;
+  $('#slideBtn').addEventListener('click', () => {
+    ci = ci >= cards.length - 1 ? 0 : ci + 1;
+    cards.forEach((c, i) => { c.style.left = (48 + (i - ci) * 106) + 'px'; c.style.transform = i === ci ? 'scale(1)' : 'scale(.88)'; });
+  });
+  $('#sheetBtn').addEventListener('click', () => { $('.sheet', mini).classList.toggle('up'); $('.scrim', mini).classList.toggle('up'); syncButtons(); });
+
+  syncTheme(); applyLang();
+})();
+</script>
+
+</body>
+</html>

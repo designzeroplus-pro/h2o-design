@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>H2O · Tap off. Sound on.</title>
+<meta name="description" content="H2O plays a sound in the bathroom so the tap can stay off, turns itself off, and counts the water you saved.">
+<meta name="color-scheme" content="light dark">
+<!-- Preview copy on GitHub Pages (2026-11-27). Search engines are asked to stay away until the page is live:
+     remove the next line when the page moves to its own address. -->
+<meta name="robots" content="noindex">
+<!-- Link preview for messengers and social apps. The image and the page address must be full addresses.
+     They point to the GitHub Pages preview for now: change both when the page moves to its own domain. -->
+<meta property="og:url" content="https://designzeroplus-pro.github.io/h2o-design/landing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="H2O">
+<meta property="og:title" content="H2O · Tap off. Sound on.">
+<meta property="og:description" content="A sound for the bathroom, so the tap stays off. H2O turns itself off and counts the water you saved.">
+<meta property="og:image" content="https://designzeroplus-pro.github.io/h2o-design/landing/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="H2O: Tap off. Sound on. The app's Home screen playing Café noise, with 12.7 litres of water saved today.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Once the app is live, this line shows Apple's own install banner in Safari on iPhone.
+     Put the numeric App Store ID in place of the zeros, then remove the comment marks.
+<meta name="apple-itunes-app" content="app-id=0000000000">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2322201d%22/%3E%3Cg transform=%22translate%289.5 20.5%29 scale%28.882%29%22%3E%3Cpath fill=%22%23fff%22 d=%22M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<script>try{var t=localStorage.getItem('h2o-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}
+try{var l=localStorage.getItem('h2o-lang');if(l!=='en'&&l!=='fr')l=/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l}catch(e){}
+try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rv');setTimeout(function(){if(!window.h2oRv)document.documentElement.classList.remove('rv')},3000)}}catch(e){}</script>
+<style>
+/* ───────── Tokens: the app's Semantic colours (Figma 2026_H20_APP_Dev), Light and Dark ───────── */
+:root{
+  --ground:#f7f7f6; --base:#ffffff; --card:#ffffff; --chip:#ffffff;
+  --ink:#22201d; --ink2:#6c675f; --ink3:#8a857d; --toc:#5e5952;
+  --act:#22201d; --on-act:#ffffff; --on-act2:#b5b0a8;
+  --line:#e4dfd7; --bd-strong:#8a857d; --inactive:#d4cec5; --indicator:#7e7972;
+  --rose:#e5dcda; --mist:#dce2e6; --lilac:#dedbe4; --sage:#c9d6bc; --butter:#ecddb2; --mint:#cce3e3;
+  --bezel:#1a1917; --focus:#3f74aa;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#1e1d1b; --base:#161514; --card:#282623; --chip:#161514;
+    --ink:#f2f0ec; --ink2:#b5b0a8; --ink3:#8f8a82; --toc:#b5b0a8;
+    --act:#f2f0ec; --on-act:#1a1917; --on-act2:#5e5952;
+    --line:#3a3733; --bd-strong:#8f8a82; --inactive:#4a4641; --indicator:#a39e96;
+    --rose:#4a3f3c; --mist:#3a4247; --lilac:#403d49; --sage:#3c4636; --butter:#4a4330; --mint:#33474a;
+    --bezel:#3a3733; --focus:#7faedd;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#1e1d1b; --base:#161514; --card:#282623; --chip:#161514;
+  --ink:#f2f0ec; --ink2:#b5b0a8; --ink3:#8f8a82; --toc:#b5b0a8;
+  --act:#f2f0ec; --on-act:#1a1917; --on-act2:#5e5952;
+  --line:#3a3733; --bd-strong:#8f8a82; --inactive:#4a4641; --indicator:#a39e96;
+  --rose:#4a3f3c; --mist:#3a4247; --lilac:#403d49; --sage:#3c4636; --butter:#4a4330; --mint:#33474a;
+  --bezel:#3a3733; --focus:#7faedd;
+  color-scheme:dark;
+}
+
+/* ───────── Base ───────── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1272px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--act);color:var(--on-act);padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.only-dark{display:none}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .only-light{display:none}
+  :root:not([data-theme="light"]) .only-dark{display:block}
+}
+:root[data-theme="dark"] .only-light{display:none}
+:root[data-theme="dark"] .only-dark{display:block}
+
+/* ───────── Header ───────── */
+.bar{position:sticky;top:0;z-index:40;background:var(--ground)}
+.bar-in{display:flex;align-items:center;gap:36px;height:72px}
+.logo{display:inline-flex;align-items:center;height:44px;color:var(--ink)}
+.logo svg{display:block}
+.bar .logo svg{width:57px;height:28px}
+.bar-nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:500}
+.bar-nav a{color:var(--ink2);text-decoration:none;padding:8px 0}
+.bar-nav a:hover{color:var(--ink)}
+.bar-end{display:flex;align-items:center;gap:14px}
+.lang-seg{display:inline-flex;background:var(--base);border-radius:999px;padding:3px;gap:2px}
+.lang-seg button{font:inherit;font-size:13px;font-weight:600;line-height:18px;letter-spacing:.02em;color:var(--ink2);background:none;border:0;border-radius:999px;min-width:38px;height:32px;padding:0 10px;cursor:pointer}
+.lang-seg button:hover{color:var(--ink)}
+.lang-seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
+html[lang="fr"] .hero h1{font-size:min(10vw,clamp(40px,5.4vw,76px))}
+html[lang="fr"] .h2{font-size:clamp(32px,4.5vw,60px)}
+html[lang="fr"] .say{font-size:clamp(26px,3.3vw,44px)}
+html[lang="fr"] .card-h{font-size:clamp(36px,4.6vw,64px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;background:var(--act);color:var(--on-act);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* ───────── Shared type ───────── */
+.h2{font-size:clamp(36px,5.2vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
+.h2 span{display:block}
+.dim{color:var(--ink2)}
+.tinted .dim{color:var(--toc)}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--toc);max-width:31em}
+.sec{margin-top:clamp(80px,11vw,152px)}
+.plate{border-radius:40px;padding:clamp(28px,5.4vw,72px)}
+
+/* ───────── Store buttons (stand-ins with the official badge proportions) ───────── */
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.badge{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 18px 0 13px;border-radius:12px;background:#000;color:#fff;border:1px solid #a6a6a6;text-decoration:none;line-height:1;white-space:nowrap}
+.badge svg{display:block;flex:none}
+.badge small{display:block;font-size:11px;font-weight:400;margin-bottom:3px}
+.badge b{display:block;font-size:19px;font-weight:500;letter-spacing:-.01em}
+html[data-os="ios"] .badge[data-store="android"],html[data-os="android"] .badge[data-store="ios"]{display:none}
+
+/* ───────── Hero ───────── */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--base);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,5vw,80px);align-items:center}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-bg i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0%,color-mix(in srgb,var(--c) 50%,transparent) 45%,transparent 100%);animation:drift var(--t,24s) ease-in-out infinite alternate}
+.hero-bg i:nth-child(1){--c:var(--mist);width:72%;left:-20%;top:-46%;--dx:9%;--dy:12%}
+.hero-bg i:nth-child(2){--c:var(--mint);width:62%;right:-14%;top:16%;--dx:-8%;--dy:-9%;--t:29s}
+.hero-bg i:nth-child(3){--c:var(--mist);width:54%;left:12%;bottom:-62%;--dx:7%;--dy:-8%;--t:34s}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy)) scale(1.08)}}
+.hero h1{font-size:clamp(44px,6.2vw,88px);line-height:1;letter-spacing:-.042em;font-weight:500}
+.hero h1 span{display:block}
+.hero .lead{margin-top:clamp(20px,2.4vw,32px)}
+.hero .stores{margin-top:32px}
+.fine{margin-top:16px;font-size:14px;color:var(--toc)}
+.demo{display:flex;flex-direction:column;align-items:center;gap:16px}
+.stage{--k:.84;width:calc(380px*var(--k));height:calc(820px*var(--k));flex:none}
+.device{width:380px;height:820px;transform:scale(var(--k));transform-origin:0 0;border-radius:54px;background:var(--bezel);padding:10px}
+.demo-hint{font-size:14px;line-height:20px;color:var(--toc);text-align:center}
+.demo-hint b{font-weight:600;color:var(--ink)}
+
+/* ───────── The pile: cards that stack as the page scrolls ─────────
+   Each card sticks under the header. The next one slides up over it and the one behind steps back,
+   a little smaller and a little higher, so the top edges stay in view like a pile of cards.
+   The script near the end of the file sets --top, the equal heights and the transforms. */
+.say{font-size:clamp(28px,3.6vw,48px);line-height:1.08;letter-spacing:-.035em;max-width:15em}
+.stack{--peek:36px;position:relative;margin-top:clamp(28px,4vw,56px)}
+.stack-hold{height:12vh}
+.at{display:block;height:0}
+.card{position:sticky;top:var(--top,168px);margin-top:32px;border-radius:48px;background:var(--tint);padding:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,5vw,80px);transform-origin:50% 0;will-change:transform}
+.card:first-child{margin-top:0}
+.card-tx{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-width:0}
+.card-h{font-size:clamp(40px,5.2vw,72px);line-height:1;letter-spacing:-.042em;font-weight:500}
+.card-h span{display:block}
+.card .dim{color:var(--toc)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:15px;line-height:1;font-weight:500;white-space:nowrap}
+.chips li.on{background:var(--act);color:var(--on-act)}
+.chips svg{display:block;flex:none;margin-left:-4px}
+.card-p{margin-top:20px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;color:var(--toc);font-size:clamp(17px,1.5vw,20px);line-height:1.5;max-width:31em}
+.card-p.plain{display:block;margin-top:0}
+.step-n{display:grid;place-items:center;width:40px;height:40px;margin-top:-5px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:16px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* a window onto a 360 × 800 screen: --y0 is the share of the screen's height above the window */
+.crop{--w:min(var(--max,420px),100cqw);position:relative;width:100%;max-width:var(--max,420px);aspect-ratio:21/20;align-self:center;justify-self:end;border-radius:28px;overflow:hidden;background:var(--base);container-type:inline-size}
+.crop img{position:absolute;left:50%;top:0;width:var(--w);max-width:none;height:auto;aspect-ratio:360/800;transform:translate(-50%,calc(var(--w) * -2.2222 * var(--y0)))}
+/* the row of preset cards, drawn once more on its own so only that row moves with the swipe */
+.band{--y0:.4575;position:absolute;z-index:1;left:0;right:0;top:calc(var(--w)*.0111);height:calc(var(--w)*.65);overflow:hidden;background:var(--ground)}
+
+/* ───────── Water: the page's own counter ───────── */
+.tally{margin-top:24px;max-width:31em;background:var(--base);border-radius:24px;padding:16px 22px 16px 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center}
+.tally-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.tally-label{font-size:14px;line-height:20px;font-weight:500;color:var(--ink2)}
+.tally-val{display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tally-val b{font-weight:300;font-size:40px;line-height:44px;letter-spacing:-.03em}
+.tally-val span{font-weight:300;font-size:18px;color:var(--ink2)}
+.tally-play{width:56px;height:56px;border-radius:999px;border:0;background:var(--act);color:var(--on-act);display:grid;place-items:center;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+.tally-play svg{grid-area:1/1}
+.tally-play .i-pause,.tally-play[aria-pressed="true"] .i-play{display:none}
+.tally-play[aria-pressed="true"] .i-pause{display:block}
+.tally-track{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:4px}
+.tally-track i{display:block;height:100%;width:0;border-radius:999px;background:var(--act);transition:width .4s linear}
+.tally-cap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;font-size:12px;line-height:16px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+/* ───────── Details ───────── */
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.fact{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.ichip{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.fact h4{margin:0;font-size:17px;line-height:24px;font-weight:600}
+.fact p{margin-top:2px;color:var(--toc);font-size:15px;line-height:1.5}
+.theme-seg{display:inline-flex;margin-top:10px;background:var(--chip);border-radius:999px;padding:3px;gap:2px}
+.theme-seg button{font:inherit;font-size:14px;font-weight:500;line-height:20px;color:var(--ink2);background:none;border:0;border-radius:999px;padding:6px 16px;cursor:pointer}
+.theme-seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
+
+/* ───────── Later, Questions ───────── */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,104px);align-items:start}
+.split .h2{font-size:clamp(32px,3.5vw,46px);line-height:1.06;letter-spacing:-.035em}
+.split .lead{margin-top:20px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+.rows .ichip{background:var(--base);border:1px solid var(--line)}
+.rows h3{font-size:18px;line-height:24px;font-weight:600;padding-top:1px}
+.rows p{margin-top:4px;color:var(--ink2);font-size:16px;line-height:1.5}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;line-height:24px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.faq details[open] summary::after{background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+.faq details p{padding:0 40px 24px 0;color:var(--ink2);font-size:16px;line-height:1.55;max-width:36em}
+
+/* ───────── Download ───────── */
+.cta{background:var(--act);color:var(--on-act);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px clamp(32px,6vw,96px);align-items:center;padding-block:clamp(40px,7vw,96px)}
+.cta .dim{color:var(--on-act2)}
+.cta .lead{margin-top:20px;color:var(--on-act2)}
+.cta .stores{margin-top:32px}
+.qr{display:grid;justify-items:center;gap:14px;width:200px;text-align:center;font-size:14px;line-height:20px;color:var(--on-act2)}
+.qr-box{width:176px;height:176px;border-radius:24px;background:#fff;padding:18px}
+.qr-box svg{display:block;width:100%;height:100%}
+html[data-os="ios"] .qr,html[data-os="android"] .qr{display:none}
+
+/* ───────── Footer ───────── */
+.foot{margin-top:clamp(56px,7vw,96px);padding:32px 0 44px;border-top:1px solid var(--line);display:grid;gap:22px;font-size:14px;line-height:20px;color:var(--ink2)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.foot-nav a{text-decoration:none;color:var(--ink2);padding:6px 0}
+.foot-nav a:hover{color:var(--ink)}
+.legal{font-size:12px;line-height:18px;max-width:72em}
+.setup{font-size:13px;line-height:19px;color:var(--ink);background:var(--butter);border-radius:16px;padding:14px 18px;max-width:72em}
+.setup code{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-size:14px;line-height:20px;font-weight:500;padding:12px 18px;border-radius:999px;max-width:calc(100vw - 32px);text-align:center;transition:opacity .18s,transform .18s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ───────── The phone: Home screen of the app, same measures as the Figma file (360 × 800) ───────── */
+.phone{position:relative;width:360px;height:800px;overflow:hidden;border-radius:44px;background:var(--base);color:var(--ink);font-size:13px;line-height:18px;font-weight:400;-webkit-user-select:none;user-select:none;touch-action:manipulation;isolation:isolate;display:flex;flex-direction:column;text-align:left}
+.phone button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:inherit}
+.phone svg.ic{display:block;flex:none}
+.phone .d48{font-weight:300;font-size:48px;line-height:52px;letter-spacing:-.03em}
+.phone .u18{font-weight:300;font-size:18px;line-height:52px}
+.phone .t28{font-weight:500;font-size:28px;line-height:34px;letter-spacing:-.02em}
+.phone .t22{font-weight:500;font-size:22px;line-height:28px;letter-spacing:-.02em}
+.phone .b13{font-weight:500;font-size:13px;line-height:18px}
+.phone .l12{font-weight:500;font-size:12px;line-height:16px}
+.phone .l12r{font-weight:400;font-size:12px;line-height:16px}
+.phone .c11r{font-weight:400;font-size:11px;line-height:14px}
+.phone .c2{color:var(--ink2)}
+.phone .c3{color:var(--ink3)}
+.phone .coc{color:var(--toc)}
+.phone .el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.phone .tn{font-variant-numeric:tabular-nums}
+.phone .pad{padding-left:20px;padding-right:20px}
+.phone .sbar{height:44px;flex:none;color:var(--ink)}
+.phone .sbar svg{display:block}
+.phone .top{flex:none;background:var(--base)}
+.phone .hd{height:44px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.phone .acts{display:flex;align-items:center;gap:22px}
+.phone .hb{width:22px;height:22px;position:relative;display:block}
+.phone .hb::after{content:"";position:absolute;inset:-11px}
+.phone .metric{display:flex;justify-content:space-between;align-items:flex-end}
+.phone .metric .val{display:flex;align-items:baseline;gap:2px}
+.phone .metric .meta{text-align:right;padding-bottom:2px;display:flex;flex-direction:column;gap:2px}
+.phone .track{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:4px}
+.phone .track>i{display:block;height:100%;width:0;border-radius:999px;background:var(--act);transition:width .4s linear}
+.phone .caprow{display:flex;justify-content:space-between;padding-top:6px}
+.phone .pbody{flex:1;min-height:0;background:var(--ground);padding-top:24px}
+.phone .car{position:relative;height:208px;overflow:hidden}
+.phone .pc{position:absolute;top:0;left:88px;width:184px;height:208px;border-radius:28px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;cursor:pointer;transition:left .36s cubic-bezier(.25,.8,.25,1),top .36s cubic-bezier(.25,.8,.25,1),width .36s cubic-bezier(.25,.8,.25,1),height .36s cubic-bezier(.25,.8,.25,1),border-radius .36s}
+.phone .pc.side{width:160px;height:180px;top:14px;border-radius:24px}
+.phone .pc.side.lf{align-items:flex-end}
+.phone .pc-top{display:flex;justify-content:space-between;align-items:center;width:100%}
+.phone .pc.side .pc-top{width:auto}
+.phone .pc-tx{width:148px;display:flex;flex-direction:column;gap:2px}
+.phone .pc.side .pc-tx{width:auto}
+.phone .pc.side .pc-h,.phone .pc.side .pc-m,.phone .pc.side .pc-r{display:none}
+.phone .pc-r{display:flex;align-items:center;gap:4px}
+.phone .ich{width:40px;height:40px;border-radius:999px;background:var(--chip);color:var(--ink);display:grid;place-items:center;flex:none}
+.phone .ib{--s:44px;width:var(--s);height:var(--s);border-radius:999px;display:grid;place-items:center;flex:none;position:relative}
+.phone .ib.pri{background:var(--act);color:var(--on-act)}
+.phone .ib.sur{background:var(--card);color:var(--ink)}
+.phone .lvl{width:22px;height:18px;display:none;align-items:flex-end;justify-content:space-between;color:var(--ink)}
+.phone .lvl i{width:3px;border-radius:2px;background:currentColor;height:100%;transform-origin:50% 100%;animation:lvl 1s ease-in-out infinite}
+.phone .lvl i:nth-child(1){animation-delay:-.2s}
+.phone .lvl i:nth-child(2){animation-delay:-.65s}
+.phone .lvl i:nth-child(3){animation-delay:-.4s}
+.phone .lvl i:nth-child(4){animation-delay:-.9s}
+@keyframes lvl{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.phone .pc.live .lvl{display:flex}
+.phone .dots{display:flex;justify-content:center;gap:6px;padding-top:16px;height:22px}
+.phone .dots i{width:6px;height:6px;border-radius:999px;background:var(--inactive);transition:width .3s cubic-bezier(.25,.8,.25,1),background-color .3s}
+.phone .dots i.on{width:16px;background:var(--indicator)}
+.phone .ctl{height:96px;margin-top:2px;display:flex;align-items:center;justify-content:center;gap:32px}
+.phone .sidec{position:relative;display:flex;flex-direction:column;align-items:center;width:44px}
+.phone .tchip{position:absolute;left:50%;top:34px;height:20px;padding:0 6px;border-radius:999px;background:var(--act);color:var(--on-act);display:flex;align-items:center;font-weight:600;font-size:11px;line-height:14px;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(-50%) scale(.9);transition:opacity .14s,transform .14s}
+.phone .tchip.on{opacity:1;transform:translateX(-50%) scale(1)}
+.phone .playwrap{position:relative;width:64px;height:64px;flex:none}
+.phone .playwrap .ib{z-index:1}
+.phone .playwrap .ib svg{grid-area:1/1;transition:opacity .15s,transform .2s}
+.phone .ring{position:absolute;inset:-6px;width:76px;height:76px;transform:rotate(-90deg);opacity:0;transition:opacity .25s}
+.phone .ring circle{fill:none;stroke-width:2}
+.phone .ring .trk{stroke:var(--line)}
+.phone .ring .prg{stroke:var(--act);stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.phone .ctl[data-st="playing"] .ring{opacity:1}
+.phone .i-pause{opacity:0;transform:scale(.6)}
+.phone .ctl[data-st="playing"] .i-play{opacity:0;transform:scale(.6)}
+.phone .ctl[data-st="playing"] .i-pause{opacity:1;transform:none}
+.phone .tabs{position:absolute;left:16px;top:712px;width:328px;height:64px;border-radius:999px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 3px;z-index:6}
+.phone .tabs button{flex:1;height:56px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;color:var(--ink2);font-weight:500;font-size:10px;line-height:12px}
+.phone .tabs .ni{height:30px;display:grid;place-items:center;color:var(--ink3)}
+.phone .tabs button.on{color:var(--ink);font-weight:600}
+.phone .tabs button.on .ni{color:var(--ink)}
+.phone .hi{position:absolute;left:120px;bottom:9px;width:120px;height:4px;border-radius:999px;background:var(--ink);z-index:8}
+.phone .ptoast{position:absolute;left:50%;top:652px;z-index:9;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-weight:500;font-size:13px;line-height:18px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:opacity .16s,transform .16s}
+.phone .ptoast.on{opacity:1;transform:translate(-50%,0)}
+.phone button:focus-visible,.phone .pc:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* ───────── Motion ─────────
+   Each block rises in once as it enters the view. The cards of the pile do not: sliding over each other is their motion.
+   The windows on the first three cards replay the app's own interactions. */
+html.rv :is(.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.faq details,.cta .stores,.qr){opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+html.rv .demo{transform:translateY(40px)}
+html.rv :is(.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.faq details,.cta .stores,.qr).in{opacity:1;transform:none}
+.crop .fx-b{z-index:1;animation:fx-tap 7s infinite both}
+.crop .fx-b.late{animation-name:fx-sheet;animation-duration:8s}
+@keyframes fx-tap{0%,24%{opacity:1}30%,90%{opacity:0}97%,100%{opacity:1}}
+@keyframes fx-sheet{0%,34%{opacity:1}42%,90%{opacity:0}97%,100%{opacity:1}}
+.tapring{position:absolute;z-index:2;left:50%;bottom:calc(var(--w)*.1056);width:calc(var(--w)*.25);aspect-ratio:1;margin:0 0 calc(var(--w)*-.125) calc(var(--w)*-.125);border-radius:50%;border:2px solid var(--ink);opacity:0;pointer-events:none;animation:fx-ring 7s infinite both}
+@keyframes fx-ring{0%,13%{opacity:0;transform:scale(1.5)}19%{opacity:.7;transform:scale(1.12)}25%{opacity:.7;transform:scale(.86)}33%,100%{opacity:0;transform:scale(1.25)}}
+.band img{animation:fx-nudge 7s cubic-bezier(.4,0,.2,1) infinite both}
+@keyframes fx-nudge{0%,22%{translate:0 0}40%,56%{translate:-40px 0}74%,100%{translate:0 0}}
+.swipedot{position:absolute;z-index:2;left:60%;top:36%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:color-mix(in srgb,var(--ink) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--ink) 34%,transparent);opacity:0;pointer-events:none;animation:fx-swipe 7s cubic-bezier(.4,0,.2,1) infinite both}
+@keyframes fx-swipe{0%,16%{opacity:0;translate:0 0;scale:1.3}22%{opacity:1;translate:0 0;scale:1}40%{opacity:1;translate:-64px 0;scale:1}48%,100%{opacity:0;translate:-64px 0;scale:1.2}}
+.phone .playwrap::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--act);opacity:0;pointer-events:none}
+.phone .ctl[data-st="idle"] .playwrap::after{animation:fx-halo 2.6s ease-out infinite}
+@keyframes fx-halo{0%{opacity:.45;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.55)}}
+.phone .ib{transition:transform .14s}
+.phone .ib:active{transform:scale(.93)}
+.badge{transition:transform .18s}
+.badge:hover{transform:translateY(-2px)}
+.badge:active{transform:scale(.97)}
+
+/* ───────── Narrow screens ───────── */
+@media (max-width:1100px){.stage{--k:.76}.card{padding:44px;gap:36px}}
+@media (max-width:900px){
+  .bar-nav{display:none}
+  .bar-in{justify-content:space-between;height:64px;gap:12px}
+  .bar-end{gap:8px}
+  .btn{padding:0 18px}
+  html{scroll-padding-top:76px}
+  .plate{border-radius:28px}
+  .hero,.cta,.split{grid-template-columns:minmax(0,1fr)}
+  .stage{--k:.8}
+  .demo{margin-top:8px}
+  .hero-bg i:nth-child(1){width:140%;left:-60%;top:-14%}
+  .hero-bg i:nth-child(2){width:130%;right:-62%;top:26%}
+  .hero-bg i:nth-child(3){width:120%;left:-30%;bottom:-16%}
+  .stack{--peek:20px}
+  .card{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 28px 28px;border-radius:32px;margin-top:20px}
+  .card-tx{gap:28px}
+  .card-h{font-size:clamp(40px,8vw,60px)}
+  .crop{justify-self:center;border-radius:22px}
+  .qr{justify-self:start}
+}
+@media (max-width:560px){
+  .card{padding:28px 20px 20px}
+  .card-h{font-size:clamp(36px,11vw,48px)}
+  .chips li{height:36px;padding:0 14px;font-size:14px}
+  .card-p{grid-template-columns:36px minmax(0,1fr);gap:12px}
+  .step-n{width:36px;height:36px;margin-top:-5px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:20px}
+  .tally{padding:14px 18px 14px 14px;gap:14px;grid-template-columns:52px minmax(0,1fr)}
+  .tally-play{width:52px;height:52px}
+  .tally-val b{font-size:34px;line-height:38px}
+  .badge{height:50px;padding:0 14px 0 11px}
+  .badge b{font-size:17px}
+  .faq details p{padding-right:0}
+}
+@media (max-width:389px){.hero h1{font-size:12vw}.lang-seg button{min-width:34px;padding:0 7px}.btn{padding:0 15px}}
+@media (max-width:380px){.stage{--k:.72}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-bg i,.phone .lvl i,.band img,.phone .playwrap::after{animation:none}
+  .card{will-change:auto}
+  .crop .fx-b,.tapring,.swipedot{display:none}
+  .badge,.phone .ib{transition:none}
+  .phone .pc,.phone .dots i,.toast,.phone .ptoast{transition:none}
+}
+
+/* ───────── Header as a floating bar ─────────
+   A rounded, see-through bar that sits a little below the top edge; the page scrolls underneath it. */
+html{scroll-padding-top:100px}
+.bar{top:max(12px,env(safe-area-inset-top,0px));margin:12px 0;background:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .bar-in{max-width:1240px;height:64px;padding:8px 8px 8px 28px;gap:16px;border-radius:22px;background:color-mix(in srgb,color-mix(in srgb,var(--ink) 9%,var(--ground)) 74%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+.bar .bar-nav{flex:1;justify-content:space-evenly;gap:8px;margin:0 8px;font-size:16px}
+.bar .bar-nav a{color:var(--ink);padding:10px 14px;border-radius:12px;transition:background .18s}
+.bar .bar-nav a:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.bar .bar-end{gap:8px;margin-left:auto}
+.bar .lang-seg{border-radius:14px;padding:4px;background:color-mix(in srgb,var(--base) 70%,transparent)}
+.bar .lang-seg button{height:40px;min-width:42px;border-radius:10px}
+.bar .btn{height:48px;padding:0 26px;border-radius:14px;font-size:16px;font-weight:500}
+@media (max-width:900px){
+  html{scroll-padding-top:92px}
+  .bar{margin:8px 0}
+  .bar .bar-in{height:60px;padding:6px 6px 6px 20px;border-radius:20px;gap:10px}
+  .bar .btn{height:48px;padding:0 20px}
+}
+@media (max-width:389px){
+  .bar .bar-in{padding-left:16px}
+  .bar .lang-seg button{min-width:36px;padding:0 6px}
+  .bar .btn{padding:0 14px;font-size:15px}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-settings-linear" viewBox="396 0 24 24" fill="none"><g><path d="M408 15C409.657 15 411 13.6569 411 12C411 10.3431 409.657 9 408 9C406.343 9 405 10.3431 405 12C405 13.6569 406.343 15 408 15Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M409.8 2.2C409.4 2 408.9 2 408 2C407.1 2 406.6 2 406.2 2.2C405.7 2.4 405.4 2.7 405.2 3.2C405.1 3.5 405 3.7 405 4.1C405 4.7 404.7 5.2 404.2 5.5C403.7 5.7 403.1 5.7 402.7 5.5C402.3 5.3 402.1 5.2 401.8 5.2C401.3 5.1 400.8 5.2 400.4 5.5C400 5.8 399.8 6.2 399.3 7C398.9 7.8 398.6 8.2 398.6 8.6C398.5 9.1 398.7 9.7 399 10.1C399.1 10.3 399.3 10.4 399.7 10.6C400.1 10.9 400.4 11.4 400.4 12C400.4 12.6 400.1 13.1 399.7 13.4C399.3 13.6 399.1 13.7 399 13.9C398.7 14.3 398.5 14.9 398.6 15.4C398.6 15.8 398.9 16.2 399.3 17C399.8 17.8 400 18.2 400.4 18.5C400.8 18.8 401.3 18.9 401.8 18.8C402.1 18.8 402.3 18.7 402.7 18.5C403.1 18.3 403.7 18.3 404.2 18.5C404.7 18.8 405 19.3 405 19.9C405 20.3 405.1 20.5 405.2 20.8C405.4 21.3 405.7 21.6 406.2 21.8C406.6 22 407.1 22 408 22C408.9 22 409.4 22 409.8 21.8C410.3 21.6 410.6 21.3 410.8 20.8C410.9 20.5 411 20.3 411 19.9C411 19.3 411.3 18.8 411.8 18.5C412.3 18.3 412.9 18.3 413.3 18.5C413.7 18.7 413.9 18.8 414.2 18.8C414.7 18.9 415.2 18.8 415.6 18.5C416 18.2 416.2 17.8 416.7 17C417.1 16.2 417.4 15.8 417.4 15.4C417.5 14.9 417.3 14.3 417 13.9C416.9 13.7 416.7 13.6 416.3 13.4C415.9 13.1 415.6 12.6 415.6 12C415.6 11.4 415.9 10.9 416.3 10.6C416.7 10.4 416.9 10.3 417 10.1C417.3 9.7 417.5 9.1 417.4 8.6C417.4 8.2 417.1 7.8 416.7 7C416.2 6.2 416 5.8 415.6 5.5C415.2 5.2 414.7 5.1 414.2 5.2C413.9 5.2 413.7 5.3 413.3 5.5C412.9 5.7 412.3 5.7 411.8 5.5C411.3 5.2 411 4.7 411 4.1C411 3.7 410.9 3.5 410.8 3.2C410.6 2.7 410.3 2.4 409.8 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-user-rounded-linear" viewBox="352 0 24 24" fill="none"><g><path d="M364 10C366.209 10 368 8.20914 368 6C368 3.79086 366.209 2 364 2C361.791 2 360 3.79086 360 6C360 8.20914 361.791 10 364 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M364 21C367.866 21 371 19.2091 371 17C371 14.7909 367.866 13 364 13C360.134 13 357 14.7909 357 17C357 19.2091 360.134 21 364 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-heart-linear" viewBox="968 0 24 24" fill="none"><path d="M970 9.09957C970 13.9996 974 16.5996 977 18.8996C978 19.6996 979 20.4996 980 20.4996C981 20.4996 982 19.6996 983 18.8996C986 16.5996 990 13.9996 990 9.09957C990 4.29957 984.5 0.799566 980 5.49957C975.5 0.799566 970 4.29957 970 9.09957Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-menu-dots-bold" viewBox="0 44 24 24" fill="none"><g><path d="M7 56C7 57.1 6.1 58 5 58C3.9 58 3 57.1 3 56C3 54.9 3.9 54 5 54C6.1 54 7 54.9 7 56Z" fill="currentColor"/><path d="M14 56C14 57.1 13.1 58 12 58C10.9 58 10 57.1 10 56C10 54.9 10.9 54 12 54C13.1 54 14 54.9 14 56Z" fill="currentColor"/><path d="M21 56C21 57.1 20.1 58 19 58C17.9 58 17 57.1 17 56C17 54.9 17.9 54 19 54C20.1 54 21 54.9 21 56Z" fill="currentColor"/></g></symbol>
+<symbol id="i-case-round-linear" viewBox="484 44 24 24" fill="none"><g><path d="M498 56.5H494C493.7 56.5 493.5 56.7 493.5 57V59.2C493.5 59.4 493.6 59.5 493.8 59.6L494.5 59.9C495.5 60.3 496.5 60.3 497.5 59.9L498.2 59.6C498.4 59.5 498.5 59.4 498.5 59.2V57C498.5 56.7 498.3 56.5 498 56.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M493.2 48C493.6 46.8 494.7 46 496 46C497.3 46 498.4 46.8 498.8 48" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M505 56.2998C505 59.9998 505 63.6998 503.7 64.7998C502.4 65.9998 500.2 65.9998 496 65.9998C491.8 65.9998 489.6 65.9998 488.3 64.7998C487 63.6998 487 59.9998 487 56.2998" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M498.5 58.3L504.9 56.3C505.3 56.2 505.5 56.2 505.6 56C505.8 55.9 505.9 55.8 505.9 55.6C506 55.5 506 55.2 506 54.8C506 53.1 506 52.3 505.7 51.6C505.4 51.1 504.9 50.6 504.4 50.3C503.7 50 502.9 50 501.2 50H490.8C489.1 50 488.3 50 487.6 50.3C487.1 50.6 486.6 51.1 486.3 51.6C486 52.3 486 53.1 486 54.8C486 55.2 486 55.5 486.1 55.6C486.1 55.8 486.2 55.9 486.4 56C486.5 56.2 486.7 56.2 487.1 56.3L493.5 58.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-plain-linear" viewBox="528 44 24 24" fill="none"><g><path d="M546.6 59.7001L548.3 54.5001C549.8 50.0001 550.5 47.8001 549.4 46.6001C548.3 45.4001 546 46.2001 541.5 47.7001L536.3 49.4001C532.7 50.6001 530.9 51.2001 530.4 52.1001C530.163 52.5105 530.038 52.9761 530.038 53.4501C530.038 53.924 530.163 54.3896 530.4 54.8001C530.9 55.7001 532.7 56.3001 536.4 57.5001C537 57.7001 537.3 57.8001 537.5 58.0001C537.7 58.2001 537.9 58.4001 538.1 58.6001C538.3 58.8001 538.4 59.1001 538.6 59.7001C539.8 63.3001 540.4 65.1001 541.3 65.7001C541.711 65.9371 542.176 66.0618 542.65 66.0618C543.124 66.0618 543.59 65.9371 544 65.7001C544.9 65.2001 545.5 63.4001 546.7 59.7001H546.6Z" stroke="currentColor" stroke-width="1.5"/><path d="M544.2 52.7997C544.294 52.6465 544.333 52.4662 544.312 52.2878C544.291 52.1094 544.211 51.9434 544.083 51.8163C543.956 51.6893 543.79 51.6087 543.612 51.5876C543.434 51.5664 543.253 51.6059 543.1 51.6997L544.2 52.7997ZM538.7 58.2997L544.2 52.7997L543.1 51.6997L537.6 57.1997L538.7 58.2997Z" fill="currentColor"/></g></symbol>
+<symbol id="i-bed-linear" viewBox="836 44 24 24" fill="none"><g><path d="M855 64V62.5M841 64V62.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M838 59C838 58.1 838 57.6 838.2 57.2C838.4 56.7 838.7 56.4 839.2 56.2C839.6 56 840.1 56 841 56H855C855.9 56 856.4 56 856.8 56.2C857.3 56.4 857.6 56.7 857.8 57.2C858 57.6 858 58.1 858 59C858 59.9 858 60.4 857.8 60.8C857.6 61.3 857.3 61.6 856.8 61.8C856.4 62 855.9 62 855 62H841C840.1 62 839.6 62 839.2 61.8C838.7 61.6 838.4 61.3 838.2 60.8C838 60.4 838 59.9 838 59Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M857 56C857 52.2 857 50.3 855.8 49.2C854.7 48 852.8 48 849 48H847C843.2 48 841.3 48 840.2 49.2C839 50.3 839 52.2 839 56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M854.5 56V54.5C854.5 52.6 854.5 51.7 853.9 51.1C853.3 50.5 852.4 50.5 850.5 50.5H845.5C843.6 50.5 842.7 50.5 842.1 51.1C841.5 51.7 841.5 52.6 841.5 54.5V56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M848 51V56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-stopwatch-linear" viewBox="660 44 24 24" fill="none"><g><path d="M681 57C681 62 677 66 672 66C667 66 663 62 663 57C663 52 667 48 672 48C677 48 681 52 681 57Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M672 57V53" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M670 46H674" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-play-bold" viewBox="704 0 24 24" fill="none"><path d="M725.4 9.39972C727.5 10.4997 727.5 13.4997 725.4 14.5997L712.6 21.5997C710.5 22.6997 708 21.2997 708 18.9997V4.99972C708 2.69972 710.5 1.29972 712.6 2.39972L725.4 9.39972Z" fill="currentColor"/></symbol>
+<symbol id="i-pause-bold" viewBox="748 0 24 24" fill="none"><g><path d="M750 6C750 4.1 750 3.2 750.6 2.6C751.2 2 752.1 2 754 2C755.9 2 756.8 2 757.4 2.6C758 3.2 758 4.1 758 6V18C758 19.9 758 20.8 757.4 21.4C756.8 22 755.9 22 754 22C752.1 22 751.2 22 750.6 21.4C750 20.8 750 19.9 750 18V6Z" fill="currentColor"/><path d="M762 6C762 4.1 762 3.2 762.6 2.6C763.2 2 764.1 2 766 2C767.9 2 768.8 2 769.4 2.6C770 3.2 770 4.1 770 6V18C770 19.9 770 20.8 769.4 21.4C768.8 22 767.9 22 766 22C764.1 22 763.2 22 762.6 21.4C762 20.8 762 19.9 762 18V6Z" fill="currentColor"/></g></symbol>
+<symbol id="i-repeat-linear" viewBox="924 0 24 24" fill="none"><g><path d="M933.5 19H933C929.1 19 926 15.9 926 12C926 8.1 929.1 5 933 5H935L933 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M939 21L937 19H939C942.9 19 946 15.9 946 12C946 8.1 942.9 5 939 5H938.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+<symbol id="i-home-2-bold" viewBox="44 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M46.5 7.8C46 8.8 46 9.9 46 12.2V13.7C46 17.6 46 19.6 47.2 20.8C48.3 22 50.2 22 54 22H58C61.8 22 63.7 22 64.8 20.8C66 19.6 66 17.6 66 13.7V12.2C66 9.9 66 8.8 65.5 7.8C65 6.9 64 6.3 62.1 5.1L60.1 3.9C58.1 2.6 57.1 2 56 2C54.9 2 53.9 2.6 51.9 3.9L49.9 5.1C48 6.3 47 6.9 46.5 7.8ZM55.2 18C55.2 18.4 55.6 18.8 56 18.8C56.4 18.8 56.8 18.4 56.8 18V15C56.8 14.6 56.4 14.2 56 14.2C55.6 14.2 55.2 14.6 55.2 15V18Z" fill="currentColor"/></symbol>
+<symbol id="i-users-group-rounded-linear" viewBox="88 0 24 24" fill="none"><g><path d="M97 10C99.2091 10 101 8.20914 101 6C101 3.79086 99.2091 2 97 2C94.7909 2 93 3.79086 93 6C93 8.20914 94.7909 10 97 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M103 9C104.7 9 106 7.7 106 6C106 4.3 104.7 3 103 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M97 21C100.866 21 104 19.2091 104 17C104 14.7909 100.866 13 97 13C93.134 13 90 14.7909 90 17C90 19.2091 93.134 21 97 21Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M106 14C107.8 14.4 109 15.4 109 16.5C109 17.5 108 18.4 106.5 18.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-microphone-3-linear" viewBox="176 0 24 24" fill="none"><g><path d="M183 8C183 5.2 185.2 3 188 3C190.8 3 193 5.2 193 8V11C193 13.8 190.8 16 188 16C185.2 16 183 13.8 183 11V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M187 8H189" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M186 11H190" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M196 10V11C196 15.4 192.4 19 188 19C183.6 19 180 15.4 180 11V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M188 19V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-notebook-linear" viewBox="264 0 24 24" fill="none"><g><path d="M267 8C267 5.2 267 3.8 267.9 2.9C268.8 2 270.2 2 273 2H279C281.8 2 283.2 2 284.1 2.9C285 3.8 285 5.2 285 8V16C285 18.8 285 20.2 284.1 21.1C283.2 22 281.8 22 279 22H273C270.2 22 268.8 22 267.9 21.1C267 20.2 267 18.8 267 16V8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M272 2.5V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M266 12H268" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M266 16H268" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M266 8H268" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M275.5 6.5H280.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M275.5 10H280.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24" fill="none"><path transform="translate(2.4 2.2) scale(0.8)" fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10 V8 a4 4 0 0 1 8 0 v2"/></g></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4 l17 16"/><path d="M8.6 15.4 a5 5 0 0 1 4 -1.3 M5.6 12.2 a9.5 9.5 0 0 1 3.2 -2 M12.6 9.1 a9.5 9.5 0 0 1 5.8 3.1 M2.6 8.8 a14 14 0 0 1 2.6 -1.9 M9.6 5.2 a14 14 0 0 1 11.8 3.6 M12 19 h0.01"/></g></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></symbol>
+<symbol id="i-store-play" viewBox="0 0 24 24" fill="none"><path d="M5 3.9c0-1.2 1.3-1.9 2.3-1.3l13 8.1c1 .6 1 2 0 2.6l-13 8.1c-1 .6-2.3-.1-2.3-1.3V3.9z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="logo" href="#top" aria-label="H2O, back to the top"><svg width="51" height="25" viewBox="0 0 51 25" fill="none" role="img" aria-label="H2O"><path d="M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z" fill="currentColor"></path></svg></a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#water">Water saved</a>
+      <a href="#later">Coming later</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="bar-end">
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" data-set-lang="fr" lang="fr" aria-pressed="false" aria-label="Français">FR</button>
+      </div>
+      <a class="btn" href="#get" data-get>Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- Hero: the Home screen of the app, live -->
+  <section class="plate hero" aria-labelledby="h-hero">
+    <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-tx">
+      <h1 id="h-hero"><span>Tap off.</span> <span class="dim">Sound on.</span></h1>
+      <p class="lead">Some people run the tap so nobody hears them in the bathroom. H2O plays a sound instead, and counts the water you didn’t use.</p>
+      <div class="stores">
+        <a class="badge" data-store="ios" href="#get" aria-label="Download on the App Store">
+          <svg width="26" height="26" aria-hidden="true"><use href="#i-apple"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="badge" data-store="android" href="#get" aria-label="Get it on Google Play">
+          <svg width="24" height="24" aria-hidden="true"><use href="#i-store-play"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <p class="fine">No account needed. Works without a signal.</p>
+    </div>
+
+    <div class="demo">
+      <div class="stage">
+        <div class="device">
+          <div class="phone" id="phone" lang="en" role="group" aria-label="Live demo of the H2O Home screen">
+            <div class="sbar" aria-hidden="true"><svg width="360" height="44" viewBox="0 0 360 44" fill="none" aria-hidden="true"><path d="M34.7567 15.9418C35.2788 15.9453 35.7866 16.0376 36.2802 16.2188C36.7773 16.3963 37.2248 16.6875 37.6225 17.0923C38.0202 17.4936 38.3363 18.0316 38.5707 18.7063C38.805 19.381 38.9222 20.2156 38.9222 21.2099C38.9258 22.1474 38.8263 22.9854 38.6239 23.7241C38.4251 24.4592 38.1392 25.0806 37.7663 25.5884C37.3935 26.0962 36.9442 26.4833 36.4187 26.7496C35.8931 27.016 35.3018 27.1491 34.6449 27.1491C33.956 27.1491 33.3452 27.0142 32.8125 26.7443C32.2834 26.4744 31.8555 26.1051 31.5288 25.6364C31.2021 25.1676 31.0014 24.6314 30.9268 24.0277H32.8711C32.9705 24.4609 33.1729 24.8054 33.4783 25.0611C33.7873 25.3132 34.1761 25.4393 34.6449 25.4393C35.4013 25.4393 35.9837 25.1108 36.392 24.4538C36.8004 23.7969 37.0046 22.8842 37.0046 21.7159H36.93C36.756 22.0284 36.5305 22.2983 36.2536 22.5256C35.9766 22.7493 35.6623 22.9215 35.3107 23.0423C34.9627 23.163 34.5934 23.2234 34.2028 23.2234C33.5636 23.2234 32.9883 23.0707 32.4769 22.7653C31.9691 22.4599 31.5661 22.0408 31.2678 21.5082C30.973 20.9755 30.8239 20.3665 30.8203 19.6811C30.8203 18.9709 30.9837 18.3335 31.3104 17.7688C31.6406 17.2006 32.1005 16.7532 32.69 16.4265C33.2795 16.0962 33.9684 15.9347 34.7567 15.9418ZM34.7621 17.5398C34.3786 17.5398 34.0323 17.6339 33.7234 17.8221C33.418 18.0067 33.1765 18.2589 32.9989 18.5785C32.8249 18.8945 32.7379 19.2479 32.7379 19.6385C32.7415 20.0256 32.8285 20.3771 32.9989 20.6932C33.1729 21.0092 33.4091 21.2596 33.7074 21.4442C34.0092 21.6289 34.3537 21.7212 34.7408 21.7212C35.0284 21.7212 35.2965 21.6662 35.5451 21.5561C35.7937 21.446 36.0103 21.2933 36.195 21.098C36.3832 20.8991 36.5288 20.6737 36.6317 20.4215C36.7383 20.1694 36.7898 19.9031 36.7862 19.6225C36.7862 19.2496 36.6974 18.9052 36.5199 18.5891C36.3459 18.2731 36.1062 18.0192 35.8008 17.8274C35.4989 17.6357 35.1527 17.5398 34.7621 17.5398ZM41.9052 25.6896C41.582 25.6896 41.305 25.576 41.0742 25.3487C40.8434 25.1179 40.7298 24.8409 40.7333 24.5178C40.7298 24.1982 40.8434 23.9247 41.0742 23.6974C41.305 23.4702 41.582 23.3565 41.9052 23.3565C42.2177 23.3565 42.4893 23.4702 42.7202 23.6974C42.9545 23.9247 43.0735 24.1982 43.0771 24.5178C43.0735 24.7344 43.0167 24.9315 42.9066 25.109C42.8001 25.2866 42.658 25.4286 42.4805 25.5352C42.3065 25.6381 42.1147 25.6896 41.9052 25.6896ZM41.9052 20.283C41.582 20.283 41.305 20.1694 41.0742 19.9421C40.8434 19.7113 40.7298 19.4343 40.7333 19.1112C40.7298 18.7915 40.8434 18.5181 41.0742 18.2908C41.305 18.06 41.582 17.9446 41.9052 17.9446C42.2177 17.9446 42.4893 18.06 42.7202 18.2908C42.9545 18.5181 43.0735 18.7915 43.0771 19.1112C43.0735 19.3242 43.0167 19.5195 42.9066 19.6971C42.8001 19.8746 42.658 20.0167 42.4805 20.1232C42.3065 20.2298 42.1147 20.283 41.9052 20.283ZM44.8495 24.9759V23.4045L49.4784 16.0909H50.7888V18.3281H49.9898L46.8737 23.266V23.3512H53.335V24.9759H44.8495ZM50.0537 27V24.4964L50.075 23.7933V16.0909H51.9394V27H50.0537ZM59.3275 16.0909V27H57.3513V18.0138H57.2874L54.7359 19.6438V17.8327L57.4472 16.0909H59.3275Z" fill="currentColor"></path><path d="M270 23.5H269C268.448 23.5 268 23.9477 268 24.5V27C268 27.5523 268.448 28 269 28H270C270.552 28 271 27.5523 271 27V24.5C271 23.9477 270.552 23.5 270 23.5Z" fill="currentColor"></path><path d="M274.5 21.5H273.5C272.948 21.5 272.5 21.9477 272.5 22.5V27C272.5 27.5523 272.948 28 273.5 28H274.5C275.052 28 275.5 27.5523 275.5 27V22.5C275.5 21.9477 275.052 21.5 274.5 21.5Z" fill="currentColor"></path><path d="M279 19H278C277.448 19 277 19.4477 277 20V27C277 27.5523 277.448 28 278 28H279C279.552 28 280 27.5523 280 27V20C280 19.4477 279.552 19 279 19Z" fill="currentColor"></path><path d="M283.5 16.5H282.5C281.948 16.5 281.5 16.9477 281.5 17.5V27C281.5 27.5523 281.948 28 282.5 28H283.5C284.052 28 284.5 27.5523 284.5 27V17.5C284.5 16.9477 284.052 16.5 283.5 16.5Z" fill="currentColor"></path><path d="M297 18.2003C299.3 18.2003 301.4 19.1003 303 20.6003L304.2 19.4003C302.276 17.5225 299.688 16.4803 297 16.5003C294.2 16.5003 291.7 17.6003 289.8 19.4003L291 20.6003C292.6 19.1003 294.7 18.2003 297 18.2003ZM297 21.5003C298.4 21.5003 299.7 22.0003 300.6 22.9003L301.8 21.7003C300.506 20.4697 298.786 19.7887 297 19.8003C295.214 19.7887 293.494 20.4697 292.2 21.7003L293.4 22.9003C294.3 22.0003 295.6 21.5003 297 21.5003ZM297 24.8003C296.4 24.8003 295.8 25.0003 295.4 25.4003L297 27.0003L298.6 25.4003C298.2 25.0003 297.6 24.8003 297 24.8003Z" fill="currentColor"></path><path d="M329 16.5H314C312.067 16.5 310.5 18.067 310.5 20V24C310.5 25.933 312.067 27.5 314 27.5H329C330.933 27.5 332.5 25.933 332.5 24V20C332.5 18.067 330.933 16.5 329 16.5Z" stroke="currentColor" stroke-opacity="0.4"></path><path d="M328.5 18.5H314.5C313.395 18.5 312.5 19.3954 312.5 20.5V23.5C312.5 24.6046 313.395 25.5 314.5 25.5H328.5C329.605 25.5 330.5 24.6046 330.5 23.5V20.5C330.5 19.3954 329.605 18.5 328.5 18.5Z" fill="currentColor"></path><path d="M334 20V24C334.8 23.7 335.3 22.9 335.3 22C335.3 21.1 334.8 20.3 334 20Z" fill="currentColor" fill-opacity="0.4"></path></svg></div>
+            <div class="top">
+              <div class="hd">
+                <span style="display:block;height:25px"><svg width="51" height="25" viewBox="0 0 51 25" fill="none" role="img" aria-label="H2O"><path d="M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z" fill="currentColor"></path></svg></span>
+                <div class="acts">
+                  <button type="button" class="hb" data-more aria-label="Settings, in the app"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-settings-linear"/></svg></button>
+                  <button type="button" class="hb" data-more aria-label="Profile, in the app"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-user-rounded-linear"/></svg></button>
+                </div>
+              </div>
+              <div class="pad b13 c2" style="padding-top:14px" data-l="date">Tue, Nov 10</div>
+              <div class="pad" style="padding-top:4px">
+                <div class="t28" data-l="greet">Good afternoon.</div>
+                <div class="t28 c3">Tap off, sound on.</div>
+              </div>
+              <div class="pad" style="padding-top:26px;padding-bottom:24px">
+                <div class="metric">
+                  <div>
+                    <div class="b13 c2" style="margin-bottom:2px">Water saved today</div>
+                    <div class="val tn"><span class="d48" data-l="today">0.0</span><span class="u18 c2" style="margin-left:5px">L</span></div>
+                  </div>
+                  <div class="meta">
+                    <span class="b13 tn" data-l="totalIn">0 L in total</span>
+                    <span class="l12r c2 tn" data-l="worth">worth €0.00</span>
+                  </div>
+                </div>
+                <div class="track"><i data-l="bar"></i></div>
+                <div class="caprow l12r c2 tn"><span>First bathtub</span><span data-l="tubval">0 / 150 L</span></div>
+              </div>
+            </div>
+            <div class="pbody">
+              <div class="car" id="car">
+                <div class="pc side lf" data-i="0" role="button" tabindex="0" style="background:var(--rose);left:-84px" aria-label="Date: Rain on window">
+                  <div class="pc-top"><span class="ich"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-heart-linear"/></svg></span><span class="pc-r"><span class="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="ib" style="--s:40px" data-more aria-label="Edit preset, in the app"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-menu-dots-bold"/></svg></button></span></div>
+                  <div class="pc-tx"><span class="l12 coc">Date</span><span class="t22 el pc-h">Rain on window</span><span class="c11r coc el pc-m tn">2:10  ·  H2O Originals</span></div>
+                </div>
+                <div class="pc" data-i="1" role="button" tabindex="0" style="background:var(--mist);left:88px" aria-label="Office: Café noise">
+                  <div class="pc-top"><span class="ich"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-case-round-linear"/></svg></span><span class="pc-r"><span class="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="ib" style="--s:40px" data-more aria-label="Edit preset, in the app"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-menu-dots-bold"/></svg></button></span></div>
+                  <div class="pc-tx"><span class="l12 coc">Office</span><span class="t22 el pc-h">Café noise</span><span class="c11r coc el pc-m tn">3:10  ·  H2O Originals</span></div>
+                </div>
+                <div class="pc side" data-i="2" role="button" tabindex="0" style="background:var(--lilac);left:284px" aria-label="Trip: Soft fan">
+                  <div class="pc-top"><span class="ich"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-plain-linear"/></svg></span><span class="pc-r"><span class="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="ib" style="--s:40px" data-more aria-label="Edit preset, in the app"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-menu-dots-bold"/></svg></button></span></div>
+                  <div class="pc-tx"><span class="l12 coc">Trip</span><span class="t22 el pc-h">Soft fan</span><span class="c11r coc el pc-m tn">1:30  ·  H2O Originals</span></div>
+                </div>
+                <div class="pc side" data-i="3" role="button" tabindex="0" style="background:var(--sage);left:456px" aria-label="Rest: Slow rain">
+                  <div class="pc-top"><span class="ich"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-bed-linear"/></svg></span><span class="pc-r"><span class="lvl" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="ib" style="--s:40px" data-more aria-label="Edit preset, in the app"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-menu-dots-bold"/></svg></button></span></div>
+                  <div class="pc-tx"><span class="l12 coc">Rest</span><span class="t22 el pc-h">Slow rain</span><span class="c11r coc el pc-m tn">4:05  ·  H2O Originals</span></div>
+                </div>
+              </div>
+              <div class="dots" id="dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></div>
+              <div class="ctl" id="ctl" data-st="idle">
+                <div class="sidec">
+                  <button type="button" class="ib sur" data-more aria-label="Auto-off timer, in the app"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-stopwatch-linear"/></svg></button>
+                  <span class="tchip tn" id="tchip" aria-hidden="true">5:00</span>
+                </div>
+                <div class="playwrap">
+                  <svg class="ring" viewBox="0 0 76 76" aria-hidden="true"><circle class="trk" cx="38" cy="38" r="37"/><circle class="prg" id="ringp" cx="38" cy="38" r="37" stroke-dasharray="232.5" stroke-dashoffset="0"/></svg>
+                  <button type="button" class="ib pri" id="playbtn" style="--s:64px" data-play aria-pressed="false" aria-label="Play the sound">
+                    <svg class="ic i-play" width="24" height="24" aria-hidden="true"><use href="#i-play-bold"/></svg>
+                    <svg class="ic i-pause" width="24" height="24" aria-hidden="true"><use href="#i-pause-bold"/></svg>
+                  </button>
+                </div>
+                <div class="sidec">
+                  <button type="button" class="ib pri" data-more aria-label="Loop, in the app"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-repeat-linear"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="tabs" aria-hidden="true">
+              <button type="button" class="on" tabindex="-1"><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-home-2-bold"/></svg></span>Home</button>
+              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-users-group-rounded-linear"/></svg></span>Community</button>
+              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-microphone-3-linear"/></svg></span>Create</button>
+              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-notebook-linear"/></svg></span>Soundbook</button>
+            </div>
+            <div class="ptoast" id="ptoast" role="status"></div>
+            <div class="hi" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-hint"><b>This phone works.</b> Press play. It makes a sound.</p>
+    </div>
+  </section>
+
+  <!-- How it works: a pile of cards. Each one sticks under the header and the next slides up over it. -->
+  <section class="sec" id="how" aria-labelledby="h-how">
+    <h2 class="h2 say" id="h-how"><span>One tap to start.</span> <span class="dim">None to stop.</span></h2>
+
+    <div class="stack" id="stack">
+
+      <article class="card" style="--tint:var(--rose)" aria-labelledby="h-c1">
+        <div class="card-tx">
+          <h3 class="card-h" id="h-c1"><span>Pick</span> <span class="dim">the moment.</span></h3>
+          <div>
+            <ul class="chips">
+              <li><svg width="18" height="18" aria-hidden="true"><use href="#i-heart-linear"/></svg>Date</li>
+              <li><svg width="18" height="18" aria-hidden="true"><use href="#i-case-round-linear"/></svg>Office</li>
+              <li><svg width="18" height="18" aria-hidden="true"><use href="#i-plain-linear"/></svg>Trip</li>
+              <li><svg width="18" height="18" aria-hidden="true"><use href="#i-bed-linear"/></svg>Rest</li>
+            </ul>
+            <p class="card-p"><span class="step-n" aria-hidden="true">1</span><span>Date, office, a trip, a quiet night in. Each one has its own sound, and you can swap any of them.</span></p>
+          </div>
+        </div>
+        <div class="crop" style="--y0:.4525" aria-hidden="true">
+          <img class="only-light" src="assets/screens/idle-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/idle-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <span class="band">
+            <img class="only-light" src="assets/screens/idle-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+            <img class="only-dark" src="assets/screens/idle-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          </span>
+          <span class="swipedot"></span>
+        </div>
+      </article>
+
+      <article class="card" style="--tint:var(--mist)" aria-labelledby="h-c2">
+        <div class="card-tx">
+          <h3 class="card-h" id="h-c2"><span>Tap</span> <span class="dim">play.</span></h3>
+          <div>
+            <ul class="chips">
+              <li>Tap to start</li>
+              <li>Hold to play</li>
+            </ul>
+            <p class="card-p"><span class="step-n" aria-hidden="true">2</span><span>The sound starts at once. Or hold the button, and it plays only while you hold.</span></p>
+          </div>
+        </div>
+        <div class="crop" style="--y0:.4525" aria-hidden="true">
+          <img class="only-light" src="assets/screens/playing-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/playing-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-light fx-b" src="assets/screens/idle-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark fx-b" src="assets/screens/idle-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <span class="tapring"></span>
+        </div>
+      </article>
+
+      <article class="card" style="--tint:var(--lilac)" aria-labelledby="h-c3">
+        <div class="card-tx">
+          <h3 class="card-h" id="h-c3"><span>Walk</span> <span class="dim">away.</span></h3>
+          <div>
+            <ul class="chips">
+              <li>3 min</li>
+              <li class="on">5 min</li>
+              <li>10 min</li>
+              <li>Off</li>
+            </ul>
+            <p class="card-p"><span class="step-n" aria-hidden="true">3</span><span>It fades out after 3, 5 or 10 minutes. Or set it to Off and stop it yourself.</span></p>
+          </div>
+        </div>
+        <div class="crop" style="--y0:.4525" aria-hidden="true">
+          <img class="only-light" src="assets/screens/autooff-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/autooff-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-light fx-b late" src="assets/screens/playing-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark fx-b late" src="assets/screens/playing-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <!-- Water saved -->
+      <span class="at" id="water"></span>
+      <article class="card" style="--tint:var(--butter)" aria-labelledby="h-water">
+        <div class="card-tx">
+          <h3 class="card-h" id="h-water"><span>Count it</span> <span class="dim">in bathtubs.</span></h3>
+          <div>
+            <p class="card-p plain">A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today’s litres, your total, and what it’s worth.</p>
+            <div class="tally">
+              <button type="button" class="tally-play" data-play aria-pressed="false" aria-label="Play the sound">
+                <svg class="i-play" width="22" height="22" aria-hidden="true"><use href="#i-play-bold"/></svg>
+                <svg class="i-pause" width="22" height="22" aria-hidden="true"><use href="#i-pause-bold"/></svg>
+              </button>
+              <div>
+                <div class="tally-top">
+                  <span class="tally-label">Saved on this page</span>
+                  <span class="tally-val"><b data-live="today">0.0</b><span>L</span></span>
+                </div>
+                <div class="tally-track"><i data-live="bar"></i></div>
+                <div class="tally-cap"><span data-live="cap">Press play to start counting</span><span data-live="val">0 / 150 L</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="crop" style="--y0:.3225" role="img" aria-label="The app’s bathtub sheet: two bathtubs filled, a third at 86 of 150 litres, 386 litres saved in total.">
+          <img class="only-light" src="assets/screens/bathtubs-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/bathtubs-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <!-- Details -->
+      <span class="at" id="details"></span>
+      <article class="card" style="--tint:var(--sage)" aria-labelledby="h-quiet">
+        <div class="card-tx">
+          <h3 class="card-h" id="h-quiet"><span>For the moment</span> <span class="dim">you’d rather not explain.</span></h3>
+          <ul class="facts">
+            <li class="fact">
+              <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <div><h4>On the lock screen</h4><p>Pause it, stop it or check the timer without unlocking your phone.</p></div>
+            </li>
+            <li class="fact">
+              <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-wifi-off"/></svg></span>
+              <div><h4>No signal needed</h4><p>The sounds are stored on your phone. Basements included.</p></div>
+            </li>
+            <li class="fact">
+              <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-user-rounded-linear"/></svg></span>
+              <div><h4>No account</h4><p>Open the app and press play. That’s the whole sign-up.</p></div>
+            </li>
+            <li class="fact">
+              <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-contrast"/></svg></span>
+              <div>
+                <h4>Dark when your phone is</h4>
+                <p>H2O follows your phone’s setting. So does this page:</p>
+                <div class="theme-seg" role="group" aria-label="Page theme">
+                  <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+                  <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="crop" style="--y0:.53" role="img" aria-label="A phone lock screen with the H2O player: Café noise is playing, auto-off in 4:57, with pause and stop buttons.">
+          <img class="only-light" src="assets/screens/lock-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/lock-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <!-- room for the finished pile to rest before it scrolls away -->
+      <div class="stack-hold" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Coming later -->
+  <section class="sec split" id="later" aria-labelledby="h-later">
+    <div>
+      <h2 class="h2" id="h-later"><span>Next, make your own.</span> <span class="dim">And hear everyone else’s.</span></h2>
+      <p class="lead" style="color:var(--ink2)">The first version does one thing. These arrive in later updates.</p>
+    </div>
+    <ul class="rows">
+      <li>
+        <span class="ichip"><svg width="20" height="20" aria-hidden="true"><use href="#i-microphone-3-linear"/></svg></span>
+        <div><h3>Create</h3><p>Record a sound, layer a few together and give it a cover.</p></div>
+      </li>
+      <li>
+        <span class="ichip"><svg width="20" height="20" aria-hidden="true"><use href="#i-users-group-rounded-linear"/></svg></span>
+        <div><h3>Community</h3><p>Hear what other people made. Share yours if you feel like it.</p></div>
+      </li>
+      <li>
+        <span class="ichip"><svg width="20" height="20" aria-hidden="true"><use href="#i-notebook-linear"/></svg></span>
+        <div><h3>Soundbook</h3><p>Keep the good ones in folders, and put any of them on your Home screen.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Questions -->
+  <section class="sec split" id="faq" aria-labelledby="h-faq">
+    <h2 class="h2" id="h-faq">Fair questions.</h2>
+    <div class="faq">
+      <details>
+        <summary>What does H2O actually do?</summary>
+        <p>It plays a sound from your phone when you want some cover in the bathroom, turns it off after a few minutes, and keeps count of the tap water you didn’t run.</p>
+      </details>
+      <details>
+        <summary>How is the water counted?</summary>
+        <p>Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres. The value in euros uses an average water price.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>No. Open the app and press play.</p>
+      </details>
+      <details>
+        <summary>Does it work without a connection?</summary>
+        <p>Yes. The sounds are stored on your phone, so it plays with no signal at all.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="sec plate cta" id="get" aria-labelledby="h-get">
+    <div>
+      <h2 class="h2" id="h-get"><span>Leave the tap alone.</span> <span class="dim">Get H2O.</span></h2>
+      <p class="lead">For iPhone and Android.</p>
+      <div class="stores">
+        <a class="badge" data-store="ios" href="#get" aria-label="Download on the App Store">
+          <svg width="26" height="26" aria-hidden="true"><use href="#i-apple"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="badge" data-store="android" href="#get" aria-label="Get it on Google Play">
+          <svg width="24" height="24" aria-hidden="true"><use href="#i-store-play"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+    </div>
+    <div class="qr" id="qr" hidden>
+      <div class="qr-box" id="qrBox"></div>
+      <p>Reading this on a computer? Point your phone’s camera here.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <a class="logo" href="#top" aria-label="H2O, back to the top"><svg width="51" height="25" viewBox="0 0 51 25" fill="none" role="img" aria-label="H2O"><path d="M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z" fill="currentColor"></path></svg></a>
+      <nav class="foot-nav" aria-label="Legal and contact">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+        <a href="delete-account.html">Delete account</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 H2O. Apple and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="setup" id="setup" hidden></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ══════════ 1. Store links ══════════
+     Fill these in when the listings exist. While a link is empty, its button shows a short notice instead of opening a store.
+       ios      https://apps.apple.com/app/id0000000000              (the numeric Apple ID from App Store Connect)
+       android  https://play.google.com/store/apps/details?id=com.example.h2o   (the package name)
+       page     the public address of this page, for the QR code. Leave empty to use the address the page is served from. */
+  const STORE = {
+    ios: '',
+    android: '',
+    page: ''
+  };
+
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* ══════════ 1b. Languages: English and French ══════════
+     English is the text written in the page. French is the list below, matched by the English sentence.
+     To change a French line, edit its right-hand side. The app screens in the phone stay in English, like the app. */
+  const FR = {
+    'Skip to content': 'Aller au contenu',
+    'H2O, back to the top': 'H2O, retour en haut',
+    'Language': 'Langue',
+    'How it works': 'Comment ça marche',
+    'Water saved': 'Eau économisée',
+    'Coming later': 'À venir',
+    'Questions': 'Questions',
+    'Get the app': 'Télécharger',
+    'Tap off.': 'Coupez l’eau.',
+    'Sound on.': 'Montez le son.',
+    "Some people run the tap so nobody hears them in the bathroom. H2O plays a sound instead, and counts the water you didn't use.": 'Certains laissent couler le robinet pour qu’on ne les entende pas aux toilettes. H2O joue un son à la place, et compte l’eau que vous n’avez pas utilisée.',
+    'Download on the App Store': 'Télécharger dans l’App Store',
+    'Get it on Google Play': 'Disponible sur Google Play',
+    'Download on the': 'Télécharger dans l’',
+    'Get it on': 'Disponible sur',
+    'No account needed. Works without a signal.': 'Sans compte. Fonctionne sans réseau.',
+    'Live demo of the H2O Home screen': 'Démo en direct de l’écran d’accueil de H2O',
+    'This phone works.': 'Ce téléphone fonctionne.',
+    'Press play. It makes a sound.': 'Appuyez sur lecture. Il y a du son.',
+    'One tap to start.': 'Un geste pour lancer.',
+    'None to stop.': 'Aucun pour arrêter.',
+    'Pick the moment': 'Choisissez le moment',
+    'Pick': 'Choisissez',
+    'the moment.': 'le moment.',
+    'Tap': 'Appuyez',
+    'play.': 'sur lecture.',
+    'Walk': 'Partez',
+    'away.': 'tranquille.',
+    'Tap to start': 'Un appui pour lancer',
+    'Hold to play': 'Maintenir pour jouer',
+    'Date, office, a trip, a quiet night in. Each one has its own sound, and you can swap any of them.': 'Rendez-vous, bureau, voyage, soirée tranquille. Chacun a son propre son, et vous pouvez tous les changer.',
+    'Tap play': 'Appuyez sur lecture',
+    'The sound starts at once. Or hold the button, and it plays only while you hold.': 'Le son démarre aussitôt. Ou maintenez le bouton : il ne joue que tant que vous appuyez.',
+    'Walk away': 'Partez tranquille',
+    'It fades out after 3, 5 or 10 minutes. Or set it to Off and stop it yourself.': 'Il s’éteint en douceur après 3, 5 ou 10 minutes. Ou réglez-le sur Off et arrêtez-le vous-même.',
+    'Count it': 'Comptez',
+    'in bathtubs.': 'en baignoires.',
+    "A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today's litres, your total, and what it's worth.": 'Un robinet ouvert consomme environ 6 litres par minute. Chaque fois que le son joue à sa place, H2O l’ajoute à votre compteur : les litres du jour, votre total et ce que cela représente en euros.',
+    'Saved on this page': 'Économisé sur cette page',
+    'Press play to start counting': 'Appuyez sur lecture pour commencer',
+    'Counting': 'Comptage en cours',
+    'One minute counted. Still playing': 'Une minute comptée. Le son continue',
+    'First bathtub': 'Première baignoire',
+    'Play the sound': 'Lire le son',
+    'Stop the sound': 'Arrêter le son',
+    'Each play counts up to one minute of running tap. 150 litres fills a bathtub, and the bar shows how close the next one is.': 'Chaque lecture compte jusqu’à une minute de robinet ouvert. 150 litres remplissent une baignoire, et la barre montre où en est la prochaine.',
+    "The app's bathtub sheet: two bathtubs filled, a third at 86 of 150 litres, 386 litres saved in total.": 'La fiche baignoires de l’app : deux baignoires remplies, une troisième à 86 litres sur 150, 386 litres économisés au total.',
+    'A phone lock screen with the H2O player: Café noise is playing, auto-off in 4:57, with pause and stop buttons.': 'Un écran verrouillé avec le lecteur H2O : Café noise est en lecture, arrêt automatique dans 4:57, avec les boutons pause et arrêt.',
+    'For the moment': 'Pour ce moment',
+    "you'd rather not explain.": 'qu’on préfère ne pas expliquer.',
+    'On the lock screen': 'Sur l’écran verrouillé',
+    'Pause it, stop it or check the timer without unlocking your phone.': 'Mettez en pause, arrêtez ou vérifiez le minuteur sans déverrouiller votre téléphone.',
+    'No signal needed': 'Sans réseau',
+    'The sounds are stored on your phone. Basements included.': 'Les sons sont enregistrés sur votre téléphone. Même au sous-sol.',
+    'No account': 'Sans compte',
+    "Open the app and press play. That's the whole sign-up.": 'Ouvrez l’app et appuyez sur lecture. L’inscription s’arrête là.',
+    'Dark when your phone is': 'Sombre quand votre téléphone l’est',
+    "H2O follows your phone's setting. So does this page:": 'H2O suit le réglage de votre téléphone. Cette page aussi :',
+    'Page theme': 'Thème de la page',
+    'Light': 'Clair',
+    'Dark': 'Sombre',
+    'Next, make your own.': 'Bientôt, créez les vôtres.',
+    "And hear everyone else's.": 'Et écoutez ceux des autres.',
+    'The first version does one thing. These arrive in later updates.': 'La première version fait une seule chose. Le reste arrive dans de prochaines mises à jour.',
+    'Record a sound, layer a few together and give it a cover.': 'Enregistrez un son, superposez-en plusieurs et donnez-lui une pochette.',
+    'Hear what other people made. Share yours if you feel like it.': 'Écoutez ce que les autres ont créé. Partagez les vôtres si le cœur vous en dit.',
+    'Keep the good ones in folders, and put any of them on your Home screen.': 'Rangez les meilleurs dans des dossiers, et placez ceux que vous voulez sur votre écran d’accueil.',
+    'Fair questions.': 'Questions légitimes.',
+    'What does H2O actually do?': 'Que fait H2O, concrètement ?',
+    "It plays a sound from your phone when you want some cover in the bathroom, turns it off after a few minutes, and keeps count of the tap water you didn't run.": 'L’app joue un son depuis votre téléphone quand vous voulez un peu de discrétion aux toilettes, l’éteint au bout de quelques minutes et tient le compte de l’eau que vous n’avez pas fait couler.',
+    'How is the water counted?': 'Comment l’eau est-elle comptée ?',
+    'Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres. The value in euros uses an average water price.': 'Chaque lecture compte jusqu’à une minute de robinet ouvert, soit environ 6 litres. Une baignoire contient 150 litres. La valeur en euros repose sur un prix moyen de l’eau.',
+    'Do I need an account?': 'Faut-il un compte ?',
+    'No. Open the app and press play.': 'Non. Ouvrez l’app et appuyez sur lecture.',
+    'Does it work without a connection?': 'Ça marche sans connexion ?',
+    'Yes. The sounds are stored on your phone, so it plays with no signal at all.': 'Oui. Les sons sont enregistrés sur votre téléphone : l’app fonctionne sans aucun réseau.',
+    'Leave the tap alone.': 'Laissez le robinet tranquille.',
+    'Get H2O.': 'Téléchargez H2O.',
+    'For iPhone and Android.': 'Pour iPhone et Android.',
+    "Reading this on a computer? Point your phone's camera here.": 'Vous lisez ceci sur un ordinateur ? Pointez l’appareil photo de votre téléphone ici.',
+    'QR code that opens this page on your phone': 'QR code qui ouvre cette page sur votre téléphone',
+    'Legal and contact': 'Mentions légales et contact',
+    'Privacy': 'Confidentialité',
+    'Terms': 'Conditions',
+    'Contact': 'Contact',
+    'Delete account': 'Supprimer le compte',
+    '© 2026 H2O. Apple and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.': '© 2026 H2O. Apple et App Store sont des marques d’Apple Inc. Google Play et le logo Google Play sont des marques de Google LLC.',
+    'H2O is not on the App Store yet. Coming soon.': 'H2O n’est pas encore sur l’App Store. Bientôt disponible.',
+    'H2O is not on Google Play yet. Coming soon.': 'H2O n’est pas encore sur Google Play. Bientôt disponible.',
+    ': this page is not written yet.': ' : cette page n’est pas encore rédigée.',
+    'The rest is in the app.': 'Le reste est dans l’app.',
+    'H2O · Tap off. Sound on.': 'H2O · Coupez l’eau. Montez le son.',
+    'H2O plays a sound in the bathroom so the tap can stay off, turns itself off, and counts the water you saved.': 'H2O joue un son aux toilettes pour laisser le robinet fermé, s’éteint tout seul et compte l’eau économisée.'
+  };
+  const norm = s => s.replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+  const FRN = {}; Object.keys(FR).forEach(k => { FRN[norm(k)] = FR[k].replace(/ ([:?!;])/g, ' $1'); });
+  let lang = root.lang === 'fr' ? 'fr' : 'en';
+  const tr = s => (lang === 'fr' && FRN[norm(s)]) || s;
+  const num = s => lang === 'fr' ? String(s).replace('.', ',') : String(s);
+  const onLang = [];
+  const SKIP = '.phone, script, style, [data-live], #toast, #setup, .lang-seg';
+  const META = { title: document.title, desc: $('meta[name="description"]').content };
+  function applyLang() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.h2oEn === undefined) {
+        if (!n.nodeValue.trim() || n.parentElement.closest(SKIP) || !FRN[norm(n.nodeValue)]) continue;
+        n.h2oEn = n.nodeValue;
+      }
+      const m = n.h2oEn.match(/^(\s*)[\s\S]*?(\s*)$/);
+      n.nodeValue = lang === 'fr' ? m[1] + FRN[norm(n.h2oEn)] + m[2] : n.h2oEn;
+    }
+    ['aria-label', 'alt'].forEach(at => $$('[' + at + ']').forEach(el => {
+      if (el.matches('[data-play]') || el.closest('.phone, .lang-seg')) return;
+      const key = 'h2o_' + at.replace('-', '');
+      if (el.dataset[key] === undefined) { if (!FRN[norm(el.getAttribute(at))]) return; el.dataset[key] = el.getAttribute(at); }
+      el.setAttribute(at, tr(el.dataset[key]));
+    }));
+    const ph = $('#phone'); if (ph.dataset.en === undefined) ph.dataset.en = ph.getAttribute('aria-label');
+    ph.setAttribute('aria-label', tr(ph.dataset.en));
+    document.title = tr(META.title); $('meta[name="description"]').content = tr(META.desc);
+    $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    onLang.forEach(f => f());
+  }
+  $$('[data-set-lang]').forEach(b => b.addEventListener('click', () => {
+    lang = b.dataset.setLang; root.lang = lang;
+    try { localStorage.setItem('h2o-lang', lang); } catch (e) {}
+    applyLang();
+  }));
+  applyLang();
+
+  /* ══════════ 2. Which phone is this? ══════════ */
+  const ua = navigator.userAgent || '';
+  const OS = /Android/i.test(ua) ? 'android'
+    : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios'
+    : 'other';
+  root.dataset.os = OS;
+  const STORE_NAME = { ios: 'the App Store', android: 'Google Play' };
+
+  const toastEl = $('#toast'); let toastT = 0;
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600);
+  }
+
+  // Store buttons: a real link when the address is set, a notice when it is not.
+  $$('[data-store]').forEach(a => {
+    const k = a.dataset.store;
+    if (STORE[k]) { a.href = STORE[k]; a.rel = 'noopener'; return; }
+    a.addEventListener('click', e => { e.preventDefault(); toast(tr('H2O is not on ' + STORE_NAME[k] + ' yet. Coming soon.')); });
+  });
+  // "Get the app": straight to the right store on a phone, down to the download section on a computer.
+  $$('[data-get]').forEach(a => a.addEventListener('click', e => {
+    if (OS !== 'other' && STORE[OS]) { e.preventDefault(); location.href = STORE[OS]; }
+  }));
+  // The QR code opens this page with #store: a phone goes on to its store, a computer lands on the download section.
+  if (location.hash === '#store') {
+    if (OS !== 'other' && STORE[OS]) location.replace(STORE[OS]);
+    else addEventListener('load', () => $('#get').scrollIntoView());
+  }
+  $$('[data-soon]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast(tr(a.dataset.soon) + tr(': this page is not written yet.')); }));
+
+  /* ══════════ 3. QR code (computers only) ══════════ */
+  const served = /^https?:$/.test(location.protocol) && !/^(localhost$|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname);
+  const pageUrl = STORE.page || (served ? location.origin + location.pathname : '');
+  addEventListener('load', () => {
+    if (OS !== 'other' || typeof window.qrcode !== 'function') return;
+    try {
+      const q = window.qrcode(0, 'M'); q.addData((pageUrl || 'https://example.com/') + '#store'); q.make();
+      const n = q.getModuleCount(); let d = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+      $('#qrBox').innerHTML = '<svg viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="QR code that opens this page on your phone"><path fill="#000" d="' + d + '"/></svg>';
+      $('#qr').hidden = false; applyLang();
+    } catch (e) {}
+  });
+
+  // A note for whoever is setting the page up. It disappears once everything is filled in.
+  const missing = [];
+  if (!STORE.ios) missing.push('the App Store link');
+  if (!STORE.android) missing.push('the Google Play link');
+  if (missing.length || !pageUrl) {
+    const parts = [];
+    if (missing.length === 2) parts.push('The App Store and Google Play links are not set, so those buttons show a notice instead of opening a store.');
+    else if (missing.length) parts.push(missing[0].replace(/^t/, 'T') + ' is not set, so that button shows a notice instead of opening the store.');
+    if (!pageUrl) parts.push('The QR code points to a sample address until the page has a public one.');
+    const el = $('#setup');
+    el.innerHTML = '<b>Preview note.</b> ' + parts.join(' ') + ' Set these in <code>STORE</code>, near the end of this file.';
+    el.hidden = false;
+  }
+
+  /* ══════════ 3b. Entrance motion ══════════ */
+  if (root.classList.contains('rv')) {
+    const RV = '.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.faq details,.cta .stores,.qr';
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .1 });
+    $$(RV).forEach(el => {
+      const sib = [...el.parentElement.children].filter(c => c.matches(RV));
+      el.style.setProperty('--i', el.matches('.demo') ? 2 : Math.min(sib.indexOf(el), 5));
+      io.observe(el);
+    });
+    window.h2oRv = 1;
+  }
+
+  /* ══════════ 3c. The pile of cards ══════════
+     Sticky does the stacking. This part only adds what CSS cannot:
+     - all cards get the same height, so they stick and leave together;
+     - a card taller than the window sticks at its bottom edge, so all of it can be read first;
+     - as the next card slides over, the one behind steps back (smaller and higher, at most two edges showing). */
+  const stackEl = $('#stack');
+  if (stackEl) {
+    const pile = $$('.card', stackEl), marks = $$('.at', stackEl), barIn = $('.bar-in');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    const EDGE = 16, STEP = .045;
+    let tops = [], starts = [], peek = 0, lead = 0, vh = 0, queued = 0;
+
+    function measure() {
+      vh = probe.offsetHeight || innerHeight;
+      const want = parseFloat(getComputedStyle(stackEl).getPropertyValue('--peek')) || 0;
+      const barBottom = (parseFloat(getComputedStyle(barIn.parentElement).top) || 0) + barIn.offsetHeight;
+      const ideal = Math.round(barBottom + EDGE + want * 2);
+      pile.forEach(c => { c.style.minHeight = ''; c.style.transform = ''; c.style.opacity = ''; c.style.visibility = ''; });
+      let hs = pile.map(c => c.offsetHeight);
+      // equal heights: all of them on a wide screen, otherwise only the cards that fit in the window
+      const room = vh - ideal - EDGE, wide = matchMedia('(min-width: 901px)').matches;
+      const level = Math.max(...hs.filter(h => wide || h <= room), 0);
+      hs = hs.map((h, i) => { if (!wide && h > room) return h; pile[i].style.minHeight = level + 'px'; return level; });
+      tops = hs.map(h => Math.min(ideal, vh - EDGE - h));
+      // "lead": how many cards from the first share one sticking point below the header. Those stack as a pile
+      // with their top edges showing; a card after them is taller than the window and simply covers what is behind it.
+      lead = 0;
+      while (lead < pile.length && tops[lead] === tops[0] && hs[lead] === hs[0] && tops[0] >= barBottom + 8) lead++;
+      peek = lead > 1 ? Math.max(0, Math.min(want, (tops[0] - barBottom - EDGE) / 2)) : 0;
+      const gap = parseFloat(getComputedStyle(pile[1]).marginTop) || 0;
+      starts = tops.map((t, i) => i ? tops[i - 1] + hs[i - 1] + gap : Infinity);
+      pile.forEach((c, i) => {
+        c.style.setProperty('--top', tops[i] + 'px');
+        c.style.transformOrigin = i < lead ? '50% 0' : '50% ' + Math.round(vh / 2 - tops[i]) + 'px';
+      });
+      const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      // a menu link to a card lands where that card has just settled on the pile
+      marks.forEach(m => { const i = pile.indexOf(m.nextElementSibling); m.style.scrollMarginTop = Math.max(0, tops[i] - pad - gap) + 'px'; });
+      step();
+    }
+
+    function step() {
+      queued = 0;
+      const base = stackEl.getBoundingClientRect().top, still = calm.matches;
+      // how far each card has come over the one before it: 0 while it is still below, 1 once it has landed
+      const over = pile.map((c, i) => {
+        if (!i) return 0;
+        const end = i < lead ? tops[i] : Math.max(tops[i], 0);
+        return Math.max(0, Math.min(1, (starts[i] - (base + c.offsetTop)) / (starts[i] - end)));
+      });
+      let inPile = 0, beyond = 0;   // cards lying on this one: from the pile, and from the taller cards after it
+      for (let i = pile.length - 1; i >= 0; i--) {
+        const c = pile[i];
+        let tf = '';
+        if (!still && i < lead && inPile) tf = 'translateY(' + (-peek * Math.min(inPile, 2)).toFixed(2) + 'px) scale(' + (1 - STEP * Math.min(inPile, 3)).toFixed(4) + ')';
+        else if (!still && i >= lead && beyond) tf = 'scale(' + (1 - .04 * Math.min(beyond, 1)).toFixed(4) + ')';
+        c.style.transform = tf;
+        c.style.opacity = beyond > .85 ? Math.max(0, 1 - (beyond - .85) / .15).toFixed(3) : '';
+        c.style.visibility = beyond >= 1 ? 'hidden' : '';
+        if (i < lead) inPile += over[i]; else beyond += over[i];
+      }
+    }
+
+    const ask = () => { if (!queued) queued = requestAnimationFrame(step); };
+    let resT = 0;
+    const remeasure = () => { clearTimeout(resT); resT = setTimeout(measure, 80); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', remeasure);
+    addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    calm.addEventListener('change', measure);
+    onLang.push(measure);
+    measure();
+  }
+
+  /* ══════════ 4. Theme ══════════ */
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const themeNow = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
+  const themeBtns = $$('[data-set-theme]');
+  const syncTheme = () => themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === themeNow())));
+  themeBtns.forEach(b => b.addEventListener('click', () => {
+    const want = b.dataset.setTheme, system = mq.matches ? 'dark' : 'light';
+    if (want === system) { delete root.dataset.theme; try { localStorage.removeItem('h2o-theme'); } catch (e) {} }
+    else { root.dataset.theme = want; try { localStorage.setItem('h2o-theme', want); } catch (e) {} }
+    syncTheme();
+  }));
+  mq.addEventListener('change', syncTheme);
+  syncTheme();
+
+  /* ══════════ 5. Sound: generated in the browser, a stand-in for the app's recordings ══════════ */
+  const Sound = (() => {
+    let ctx = null, master = null, cur = null; const bufs = {};
+    const R = {
+      cafe: [{ c: 'brown', lp: 700, g: .5 }, { c: 'pink', bp: [420, .8], g: .22, lfo: [.35, .6] }, { c: 'pink', bp: [1400, 1.2], g: .07, lfo: [.9, .8] }],
+      rain: [{ c: 'white', hp: 1800, lp: 9000, g: .15 }, { c: 'pink', lp: 1200, g: .18, lfo: [.12, .3] }],
+      slowrain: [{ c: 'white', hp: 1400, lp: 6000, g: .08 }, { c: 'pink', lp: 900, g: .2, lfo: [.08, .4] }],
+      fan: [{ c: 'pink', bp: [500, .6], g: .35, lfo: [7, .12] }],
+    };
+    function ensure() {
+      try {
+        if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); master = ctx.createGain(); master.gain.value = .6; master.connect(ctx.destination); }
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      } catch (e) { return null; }
+    }
+    function buf(color) {
+      if (bufs[color]) return bufs[color];
+      const n = ctx.sampleRate * 4, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, last = 0;
+      for (let i = 0; i < n; i++) {
+        const w = Math.random() * 2 - 1;
+        if (color === 'white') d[i] = w;
+        else if (color === 'pink') { b0 = .99765 * b0 + w * .099046; b1 = .963 * b1 + w * .2965164; b2 = .57 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * .1848) * .25; }
+        else { last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
+      }
+      return (bufs[color] = b);
+    }
+    function stop(fade = .35) {
+      if (!cur || !ctx) return; const { out, nodes } = cur; cur = null;
+      try { const t = ctx.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0, t + fade); } catch (e) {}
+      setTimeout(() => { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); try { out.disconnect(); } catch (e) {} }, fade * 1000 + 80);
+    }
+    function play(kind, fadeIn = .35) {
+      const c = ensure(); if (!c) return;
+      try {
+        stop(.25);
+        const out = c.createGain(); out.gain.value = 0; out.connect(master); const nodes = [];
+        for (const r of R[kind]) {
+          const src = c.createBufferSource(); src.buffer = buf(r.c); src.loop = true; let n = src;
+          const filt = (type, f, q) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; n.connect(b); n = b; };
+          if (r.hp) filt('highpass', r.hp); if (r.lp) filt('lowpass', r.lp); if (r.bp) filt('bandpass', r.bp[0], r.bp[1]);
+          const g = c.createGain(); g.gain.value = r.g; n.connect(g);
+          if (r.lfo) { const o = c.createOscillator(), og = c.createGain(); o.frequency.value = r.lfo[0]; og.gain.value = r.g * r.lfo[1] * .5; g.gain.value = r.g * (1 - r.lfo[1] * .5); o.connect(og); og.connect(g.gain); o.start(); nodes.push(o); }
+          g.connect(out); src.start(0, Math.random() * 2); nodes.push(src);
+        }
+        out.gain.linearRampToValueAtTime(1, c.currentTime + fadeIn); cur = { out, nodes };
+      } catch (e) {}
+    }
+    return { play, stop };
+  })();
+
+  /* ══════════ 6. The live phone ══════════
+     Same rules as the app: the sound fades out after the auto-off time (5 min by default),
+     each play counts up to one minute of running tap (6 L a minute), and 150 L fills a bathtub. */
+  const PRESETS = [
+    { len: '2:10', kind: 'rain' },
+    { len: '3:10', kind: 'cafe' },
+    { len: '1:30', kind: 'fan' },
+    { len: '4:05', kind: 'slowrain' },
+  ];
+  const AUTO_OFF = 300, COUNT_CAP = 60, L_PER_S = .1, EUR_PER_L = 1.52 / 386, TUB = 150, RING = 232.5;
+  const phone = $('#phone'), cards = $$('.pc', phone), dots = $$('#dots i'), ctl = $('#ctl'), chip = $('#tchip'), ring = $('#ringp');
+  const L = k => $('[data-l="' + k + '"]', phone);
+  const live = k => $('[data-live="' + k + '"]');
+  let idx = 1, playing = false, elapsed = 0, counted = 0, litres = 0, lastT = 0, iv = 0;
+  const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  // date and greeting from the visitor's clock, like the app
+  const now = new Date(), h = now.getHours();
+  L('date').textContent = now.toLocaleDateString('en-US', { weekday: 'short' }) + ', ' + now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  L('greet').textContent = h < 5 ? 'Good evening.' : h < 12 ? 'Good morning.' : h < 18 ? 'Good afternoon.' : 'Good evening.';
+
+  function layout() {
+    cards.forEach((c, i) => {
+      const side = i !== idx;
+      c.classList.toggle('side', side); c.classList.toggle('lf', i < idx);
+      c.style.left = (i === idx ? 88 : i < idx ? 88 - 172 * (idx - i) : 284 + 172 * (i - idx - 1)) + 'px';
+      c.classList.toggle('live', playing && !side);
+      $('.pc-m', c).textContent = playing && !side ? 'Playing  ·  ' + fmt(AUTO_OFF - elapsed) + ' left' : PRESETS[i].len + '  ·  H2O Originals';
+    });
+    dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+  }
+  function paint() {
+    const whole = Math.floor(litres) + ' / ' + TUB + ' L', pct = (litres % TUB) / TUB * 100 + '%';
+    L('today').textContent = litres.toFixed(1);
+    L('totalIn').textContent = Math.floor(litres) + ' L in total';
+    L('worth').textContent = 'worth €' + (litres * EUR_PER_L).toFixed(2);
+    L('bar').style.width = pct; L('tubval').textContent = whole;
+    live('today').textContent = num(litres.toFixed(1)); live('bar').style.width = pct; live('val').textContent = whole;
+    live('cap').textContent = tr(playing ? (counted < COUNT_CAP ? 'Counting' : 'One minute counted. Still playing') : litres > 0 ? 'First bathtub' : 'Press play to start counting');
+    chip.textContent = fmt(AUTO_OFF - elapsed);
+    ring.style.strokeDashoffset = RING * Math.min(1, elapsed / AUTO_OFF);
+    if (playing) $('.pc-m', cards[idx]).textContent = 'Playing  ·  ' + fmt(AUTO_OFF - elapsed) + ' left';
+  }
+  function setState() {
+    ctl.dataset.st = playing ? 'playing' : 'idle';
+    chip.classList.toggle('on', playing);
+    $$('[data-play]').forEach(b => { b.setAttribute('aria-pressed', String(playing)); b.setAttribute('aria-label', tr(playing ? 'Stop the sound' : 'Play the sound')); });
+    layout(); paint();
+  }
+  function tick() {
+    const t = performance.now(), dt = (t - lastT) / 1000; lastT = t;
+    elapsed += dt;
+    if (counted < COUNT_CAP) { const d = Math.min(dt, COUNT_CAP - counted); counted += d; litres += d * L_PER_S; }
+    if (elapsed >= AUTO_OFF) { stop(1.6); return; }
+    paint();
+  }
+  function start() {
+    Sound.play(PRESETS[idx].kind);
+    playing = true; elapsed = 0; counted = 0; lastT = performance.now();
+    clearInterval(iv); iv = setInterval(tick, 200);
+    setState();
+  }
+  function stop(fade) {
+    Sound.stop(fade || .35);
+    playing = false; elapsed = 0; clearInterval(iv);
+    setState();
+  }
+  const toggle = () => (playing ? stop() : start());
+  function focusCard(i) { if (i === idx) { toggle(); return; } idx = i; if (playing) start(); else layout(); }
+
+  $$('[data-play]').forEach(b => b.addEventListener('click', toggle));
+  cards.forEach((c, i) => {
+    c.addEventListener('click', e => { if (!e.target.closest('[data-more]')) focusCard(i); });
+    c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); focusCard(i); } });
+  });
+  const ptoast = $('#ptoast'); let ptT = 0;
+  $$('[data-more]', phone).forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    ptoast.textContent = tr('The rest is in the app.'); ptoast.classList.add('on');
+    clearTimeout(ptT); ptT = setTimeout(() => ptoast.classList.remove('on'), 1800);
+  }));
+  layout(); paint();
+  onLang.push(setState);
+
+  // Until someone touches the phone, the cards take turns in the middle. It never starts the sound.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    let auto = true, seen = false, dir = 1;
+    const autoT = setInterval(() => {
+      if (!auto || !seen || playing || document.hidden) return;
+      if (idx + dir < 0 || idx + dir >= cards.length) dir = -dir;
+      idx += dir; layout();
+    }, 3400);
+    const stopAuto = () => { auto = false; clearInterval(autoT); };
+    ['pointerdown', 'keydown'].forEach(ev => phone.addEventListener(ev, stopAuto));
+    $$('[data-play]').forEach(b => b.addEventListener('click', stopAuto));
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .4 }).observe(phone);
+  }
+})();
+</script>
+</body>
+</html>

@@ -228,8 +228,6 @@ html[data-os="ios"] .qr,html[data-os="android"] .qr{display:none}
 .foot-nav a{text-decoration:none;color:var(--ink2);padding:6px 0}
 .foot-nav a:hover{color:var(--ink)}
 .legal{font-size:12px;line-height:18px;max-width:72em}
-.setup{font-size:13px;line-height:19px;color:var(--ink);background:var(--butter);border-radius:16px;padding:14px 18px;max-width:72em}
-.setup code{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-size:14px;line-height:20px;font-weight:500;padding:12px 18px;border-radius:999px;max-width:calc(100vw - 32px);text-align:center;transition:opacity .18s,transform .18s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -784,7 +782,6 @@ html{scroll-padding-top:100px}
       </nav>
     </div>
     <p class="legal">© 2026 H2O. Apple and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
-    <p class="setup" id="setup" hidden></p>
   </footer>
 </main>
 
@@ -915,7 +912,7 @@ html{scroll-padding-top:100px}
   const tr = s => (lang === 'fr' && FRN[norm(s)]) || s;
   const num = s => lang === 'fr' ? String(s).replace('.', ',') : String(s);
   const onLang = [];
-  const SKIP = '.phone, script, style, [data-live], #toast, #setup, .lang-seg';
+  const SKIP = '.phone, script, style, [data-live], #toast, .lang-seg';
   const META = { title: document.title, desc: $('meta[name="description"]').content };
   function applyLang() {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -990,20 +987,6 @@ html{scroll-padding-top:100px}
       $('#qr').hidden = false; applyLang();
     } catch (e) {}
   });
-
-  // A note for whoever is setting the page up. It disappears once everything is filled in.
-  const missing = [];
-  if (!STORE.ios) missing.push('the App Store link');
-  if (!STORE.android) missing.push('the Google Play link');
-  if (missing.length || !pageUrl) {
-    const parts = [];
-    if (missing.length === 2) parts.push('The App Store and Google Play links are not set, so those buttons show a notice instead of opening a store.');
-    else if (missing.length) parts.push(missing[0].replace(/^t/, 'T') + ' is not set, so that button shows a notice instead of opening the store.');
-    if (!pageUrl) parts.push('The QR code points to a sample address until the page has a public one.');
-    const el = $('#setup');
-    el.innerHTML = '<b>Preview note.</b> ' + parts.join(' ') + ' Set these in <code>STORE</code>, near the end of this file.';
-    el.hidden = false;
-  }
 
   /* ══════════ 3b. Entrance motion ══════════ */
   if (root.classList.contains('rv')) {

@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://designzeroplus-pro.github.io/h2o-design/landing/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="H2O: Tap off. Sound on. The app's Home screen playing Café noise, with 12.7 litres of water saved today.">
+<meta property="og:image:alt" content="H2O: Tap off. Sound on. The app's Home screen playing Café noise, with 12.4 litres of water saved today.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Once the app is live, this line shows Apple's own install banner in Safari on iPhone.
      Put the numeric App Store ID in place of the zeros, then remove the comment marks.
@@ -33,7 +33,7 @@
 try{var l=localStorage.getItem('h2o-lang');if(l!=='en'&&l!=='fr')l=/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l}catch(e){}
 try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rv');setTimeout(function(){if(!window.h2oRv)document.documentElement.classList.remove('rv')},3000)}}catch(e){}</script>
 <style>
-/* ───────── Tokens: the app's Semantic colours (Figma 2026_H20_APP_Dev), Light and Dark ───────── */
+/* ───────── Tokens: the app's Semantic colours, Light and Dark ───────── */
 :root{
   --ground:#f7f7f6; --base:#ffffff; --card:#ffffff; --chip:#ffffff;
   --ink:#22201d; --ink2:#6c675f; --ink3:#8a857d; --toc:#5e5952;
@@ -167,7 +167,7 @@ html[data-os="ios"] .badge[data-store="android"],html[data-os="android"] .badge[
 .crop{--w:min(var(--max,420px),100cqw);position:relative;width:100%;max-width:var(--max,420px);aspect-ratio:21/20;align-self:center;justify-self:end;border-radius:28px;overflow:hidden;background:var(--base);container-type:inline-size}
 .crop img{position:absolute;left:50%;top:0;width:var(--w);max-width:none;height:auto;aspect-ratio:360/800;transform:translate(-50%,calc(var(--w) * -2.2222 * var(--y0)))}
 /* the row of preset cards, drawn once more on its own so only that row moves with the swipe */
-.band{--y0:.4575;position:absolute;z-index:1;left:0;right:0;top:calc(var(--w)*.0111);height:calc(var(--w)*.65);overflow:hidden;background:var(--ground)}
+.band{--y0:.4435;position:absolute;z-index:1;left:0;right:0;top:calc(var(--w)*.0111);height:calc(var(--w)*.65);overflow:hidden;background:var(--ground)}
 
 /* ───────── Water: the page's own counter ───────── */
 .tally{margin-top:24px;max-width:31em;background:var(--base);border-radius:24px;padding:16px 22px 16px 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center}
@@ -258,8 +258,8 @@ html[data-os="ios"] .qr,html[data-os="android"] .qr{display:none}
 .phone .hb::after{content:"";position:absolute;inset:-11px}
 .phone .metric{display:flex;justify-content:space-between;align-items:flex-end}
 .phone .metric .val{display:flex;align-items:baseline;gap:2px}
-.phone .metric .meta{text-align:right;padding-bottom:2px;display:flex;flex-direction:column;gap:2px}
-.phone .track{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:4px}
+.phone .metric .meta{text-align:right;padding-bottom:13px;display:flex;flex-direction:column;gap:2px}
+.phone .track{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:-7px;position:relative}
 .phone .track>i{display:block;height:100%;width:0;border-radius:999px;background:var(--act);transition:width .4s linear}
 .phone .caprow{display:flex;justify-content:space-between;padding-top:6px}
 .phone .pbody{flex:1;min-height:0;background:var(--ground);padding-top:24px}
@@ -303,13 +303,8 @@ html[data-os="ios"] .qr,html[data-os="android"] .qr{display:none}
 .phone .i-pause{opacity:0;transform:scale(.6)}
 .phone .ctl[data-st="playing"] .i-play{opacity:0;transform:scale(.6)}
 .phone .ctl[data-st="playing"] .i-pause{opacity:1;transform:none}
-.phone .tabs{position:absolute;left:16px;top:712px;width:328px;height:64px;border-radius:999px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 3px;z-index:6}
-.phone .tabs button{flex:1;height:56px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;color:var(--ink2);font-weight:500;font-size:10px;line-height:12px}
-.phone .tabs .ni{height:30px;display:grid;place-items:center;color:var(--ink3)}
-.phone .tabs button.on{color:var(--ink);font-weight:600}
-.phone .tabs button.on .ni{color:var(--ink)}
 .phone .hi{position:absolute;left:120px;bottom:9px;width:120px;height:4px;border-radius:999px;background:var(--ink);z-index:8}
-.phone .ptoast{position:absolute;left:50%;top:652px;z-index:9;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-weight:500;font-size:13px;line-height:18px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:opacity .16s,transform .16s}
+.phone .ptoast{position:absolute;left:50%;top:722px;z-index:9;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-weight:500;font-size:13px;line-height:18px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:opacity .16s,transform .16s}
 .phone .ptoast.on{opacity:1;transform:translate(-50%,0)}
 .phone button:focus-visible,.phone .pc:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
@@ -380,7 +375,7 @@ html.rv :is(.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.faq details,.cta .sto
   html{scroll-behavior:auto}
   .hero-bg i,.phone .lvl i,.band img,.phone .playwrap::after{animation:none}
   .card{will-change:auto}
-  .crop .fx-b,.tapring,.swipedot{display:none}
+  .crop img.fx-b,.tapring,.swipedot{display:none!important}
   .badge,.phone .ib{transition:none}
   .phone .pc,.phone .dots i,.toast,.phone .ptoast{transition:none}
 }
@@ -486,7 +481,6 @@ html{scroll-padding-top:100px}
                 <span style="display:block;height:25px"><svg width="51" height="25" viewBox="0 0 51 25" fill="none" role="img" aria-label="H2O"><path d="M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z" fill="currentColor"></path></svg></span>
                 <div class="acts">
                   <button type="button" class="hb" data-more aria-label="Settings, in the app"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-settings-linear"/></svg></button>
-                  <button type="button" class="hb" data-more aria-label="Profile, in the app"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-user-rounded-linear"/></svg></button>
                 </div>
               </div>
               <div class="pad b13 c2" style="padding-top:14px" data-l="date">Tue, Nov 10</div>
@@ -502,7 +496,6 @@ html{scroll-padding-top:100px}
                   </div>
                   <div class="meta">
                     <span class="b13 tn" data-l="totalIn">0 L in total</span>
-                    <span class="l12r c2 tn" data-l="worth">worth €0.00</span>
                   </div>
                 </div>
                 <div class="track"><i data-l="bar"></i></div>
@@ -546,12 +539,6 @@ html{scroll-padding-top:100px}
                 </div>
               </div>
             </div>
-            <div class="tabs" aria-hidden="true">
-              <button type="button" class="on" tabindex="-1"><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-home-2-bold"/></svg></span>Home</button>
-              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-users-group-rounded-linear"/></svg></span>Community</button>
-              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-microphone-3-linear"/></svg></span>Create</button>
-              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-notebook-linear"/></svg></span>Soundbook</button>
-            </div>
             <div class="ptoast" id="ptoast" role="status"></div>
             <div class="hi" aria-hidden="true"></div>
           </div>
@@ -580,7 +567,7 @@ html{scroll-padding-top:100px}
             <p class="card-p"><span class="step-n" aria-hidden="true">1</span><span>Date, office, a trip, a quiet night in. Each one has its own sound, and you can swap any of them.</span></p>
           </div>
         </div>
-        <div class="crop" style="--y0:.4525" aria-hidden="true">
+        <div class="crop" style="--y0:.4385" aria-hidden="true">
           <img class="only-light" src="assets/screens/idle-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-dark" src="assets/screens/idle-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <span class="band">
@@ -602,7 +589,7 @@ html{scroll-padding-top:100px}
             <p class="card-p"><span class="step-n" aria-hidden="true">2</span><span>The sound starts at once. Or hold the button, and it plays only while you hold.</span></p>
           </div>
         </div>
-        <div class="crop" style="--y0:.4525" aria-hidden="true">
+        <div class="crop" style="--y0:.4385" aria-hidden="true">
           <img class="only-light" src="assets/screens/playing-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-dark" src="assets/screens/playing-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-light fx-b" src="assets/screens/idle-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
@@ -638,7 +625,7 @@ html{scroll-padding-top:100px}
         <div class="card-tx">
           <h3 class="card-h" id="h-water"><span>Count it</span> <span class="dim">in bathtubs.</span></h3>
           <div>
-            <p class="card-p plain">A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today’s litres, your total, and what it’s worth.</p>
+            <p class="card-p plain">A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today’s litres, your total, and the bathtubs they fill.</p>
             <div class="tally">
               <button type="button" class="tally-play" data-play aria-pressed="false" aria-label="Play the sound">
                 <svg class="i-play" width="22" height="22" aria-hidden="true"><use href="#i-play-bold"/></svg>
@@ -655,7 +642,7 @@ html{scroll-padding-top:100px}
             </div>
           </div>
         </div>
-        <div class="crop" style="--y0:.3225" role="img" aria-label="The app’s bathtub sheet: two bathtubs filled, a third at 86 of 150 litres, 386 litres saved in total.">
+        <div class="crop" style="--y0:.4" role="img" aria-label="The app’s bathtub sheet: two bathtubs filled, a third at 86 of 150 litres, 386 litres saved in total.">
           <img class="only-light" src="assets/screens/bathtubs-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-dark" src="assets/screens/bathtubs-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
         </div>
@@ -692,7 +679,7 @@ html{scroll-padding-top:100px}
             </li>
           </ul>
         </div>
-        <div class="crop" style="--y0:.53" role="img" aria-label="A phone lock screen with the H2O player: Café noise is playing, auto-off in 4:57, with pause and stop buttons.">
+        <div class="crop" style="--y0:.53" role="img" aria-label="A phone lock screen with the H2O player: Café noise is playing, auto-off in 3:42, with pause and stop buttons.">
           <img class="only-light" src="assets/screens/lock-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-dark" src="assets/screens/lock-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
         </div>
@@ -735,7 +722,7 @@ html{scroll-padding-top:100px}
       </details>
       <details>
         <summary>How is the water counted?</summary>
-        <p>Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres. The value in euros uses an average water price.</p>
+        <p>Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres.</p>
       </details>
       <details>
         <summary>Do I need an account?</summary>
@@ -776,8 +763,6 @@ html{scroll-padding-top:100px}
       <nav class="foot-nav" aria-label="Legal, contact and brand">
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
-        <a href="contact.html">Contact</a>
-        <a href="delete-account.html">Delete account</a>
         <a href="../brand-guide/index.html">Brand guide</a>
       </nav>
     </div>
@@ -848,7 +833,7 @@ html{scroll-padding-top:100px}
     'It fades out after 3, 5 or 10 minutes. Or set it to Off and stop it yourself.': 'Il s’éteint en douceur après 3, 5 ou 10 minutes. Ou réglez-le sur Off et arrêtez-le vous-même.',
     'Count it': 'Comptez',
     'in bathtubs.': 'en baignoires.',
-    "A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today's litres, your total, and what it's worth.": 'Un robinet ouvert consomme environ 6 litres par minute. Chaque fois que le son joue à sa place, H2O l’ajoute à votre compteur : les litres du jour, votre total et ce que cela représente en euros.',
+    "A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today's litres, your total, and the bathtubs they fill.": 'Un robinet ouvert consomme environ 6 litres par minute. Chaque fois que le son joue à sa place, H2O l’ajoute à votre compteur : les litres du jour, votre total et les baignoires qu’ils remplissent.',
     'Saved on this page': 'Économisé sur cette page',
     'Press play to start counting': 'Appuyez sur lecture pour commencer',
     'Counting': 'Comptage en cours',
@@ -858,7 +843,7 @@ html{scroll-padding-top:100px}
     'Stop the sound': 'Arrêter le son',
     'Each play counts up to one minute of running tap. 150 litres fills a bathtub, and the bar shows how close the next one is.': 'Chaque lecture compte jusqu’à une minute de robinet ouvert. 150 litres remplissent une baignoire, et la barre montre où en est la prochaine.',
     "The app's bathtub sheet: two bathtubs filled, a third at 86 of 150 litres, 386 litres saved in total.": 'La fiche baignoires de l’app : deux baignoires remplies, une troisième à 86 litres sur 150, 386 litres économisés au total.',
-    'A phone lock screen with the H2O player: Café noise is playing, auto-off in 4:57, with pause and stop buttons.': 'Un écran verrouillé avec le lecteur H2O : Café noise est en lecture, arrêt automatique dans 4:57, avec les boutons pause et arrêt.',
+    'A phone lock screen with the H2O player: Café noise is playing, auto-off in 3:42, with pause and stop buttons.': 'Un écran verrouillé avec le lecteur H2O : Café noise est en lecture, arrêt automatique dans 3:42, avec les boutons pause et arrêt.',
     'For the moment': 'Pour ce moment',
     "you'd rather not explain.": 'qu’on préfère ne pas expliquer.',
     'On the lock screen': 'Sur l’écran verrouillé',
@@ -882,7 +867,7 @@ html{scroll-padding-top:100px}
     'What does H2O actually do?': 'Que fait H2O, concrètement ?',
     "It plays a sound from your phone when you want some cover in the bathroom, turns it off after a few minutes, and keeps count of the tap water you didn't run.": 'L’app joue un son depuis votre téléphone quand vous voulez un peu de discrétion aux toilettes, l’éteint au bout de quelques minutes et tient le compte de l’eau que vous n’avez pas fait couler.',
     'How is the water counted?': 'Comment l’eau est-elle comptée ?',
-    'Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres. The value in euros uses an average water price.': 'Chaque lecture compte jusqu’à une minute de robinet ouvert, soit environ 6 litres. Une baignoire contient 150 litres. La valeur en euros repose sur un prix moyen de l’eau.',
+    'Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres.': 'Chaque lecture compte jusqu’à une minute de robinet ouvert, soit environ 6 litres. Une baignoire contient 150 litres.',
     'Do I need an account?': 'Faut-il un compte ?',
     'No. Open the app and press play.': 'Non. Ouvrez l’app et appuyez sur lecture.',
     'Does it work without a connection?': 'Ça marche sans connexion ?',
@@ -896,12 +881,9 @@ html{scroll-padding-top:100px}
     'Brand guide': 'Guide de marque',
     'Privacy': 'Confidentialité',
     'Terms': 'Conditions',
-    'Contact': 'Contact',
-    'Delete account': 'Supprimer le compte',
     '© 2026 H2O. Apple and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.': '© 2026 H2O. Apple et App Store sont des marques d’Apple Inc. Google Play et le logo Google Play sont des marques de Google LLC.',
     'H2O is not on the App Store yet. Coming soon.': 'H2O n’est pas encore sur l’App Store. Bientôt disponible.',
     'H2O is not on Google Play yet. Coming soon.': 'H2O n’est pas encore sur Google Play. Bientôt disponible.',
-    ': this page is not written yet.': ' : cette page n’est pas encore rédigée.',
     'The rest is in the app.': 'Le reste est dans l’app.',
     'H2O · Tap off. Sound on.': 'H2O · Coupez l’eau. Montez le son.',
     'H2O plays a sound in the bathroom so the tap can stay off, turns itself off, and counts the water you saved.': 'H2O joue un son aux toilettes pour laisser le robinet fermé, s’éteint tout seul et compte l’eau économisée.'
@@ -972,7 +954,6 @@ html{scroll-padding-top:100px}
     if (OS !== 'other' && STORE[OS]) location.replace(STORE[OS]);
     else addEventListener('load', () => $('#get').scrollIntoView());
   }
-  $$('[data-soon]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast(tr(a.dataset.soon) + tr(': this page is not written yet.')); }));
 
   /* ══════════ 3. QR code (computers only) ══════════ */
   const served = /^https?:$/.test(location.protocol) && !/^(localhost$|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname);
@@ -1155,7 +1136,7 @@ html{scroll-padding-top:100px}
     { len: '1:30', kind: 'fan' },
     { len: '4:05', kind: 'slowrain' },
   ];
-  const AUTO_OFF = 300, COUNT_CAP = 60, L_PER_S = .1, EUR_PER_L = 1.52 / 386, TUB = 150, RING = 232.5;
+  const AUTO_OFF = 300, COUNT_CAP = 60, L_PER_S = .1, TUB = 150, RING = 232.5;
   const phone = $('#phone'), cards = $$('.pc', phone), dots = $$('#dots i'), ctl = $('#ctl'), chip = $('#tchip'), ring = $('#ringp');
   const L = k => $('[data-l="' + k + '"]', phone);
   const live = k => $('[data-live="' + k + '"]');
@@ -1181,7 +1162,6 @@ html{scroll-padding-top:100px}
     const whole = Math.floor(litres) + ' / ' + TUB + ' L', pct = (litres % TUB) / TUB * 100 + '%';
     L('today').textContent = litres.toFixed(1);
     L('totalIn').textContent = Math.floor(litres) + ' L in total';
-    L('worth').textContent = 'worth €' + (litres * EUR_PER_L).toFixed(2);
     L('bar').style.width = pct; L('tubval').textContent = whole;
     live('today').textContent = num(litres.toFixed(1)); live('bar').style.width = pct; live('val').textContent = whole;
     live('cap').textContent = tr(playing ? (counted < COUNT_CAP ? 'Counting' : 'One minute counted. Still playing') : litres > 0 ? 'First bathtub' : 'Press play to start counting');

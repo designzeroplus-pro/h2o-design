@@ -1,5 +1,5 @@
 // H2O legal pages: language switch (shared with index.html through localStorage 'h2o-lang'),
-// the page title in both languages, and the deletion request form (not connected to a server yet).
+// and the page title in both languages.
 (() => {
   const root = document.documentElement;
   const $$ = s => [...document.querySelectorAll(s)];
@@ -16,15 +16,4 @@
   }));
   apply();
 
-  // Delete account: the request form checks its fields, then says plainly that nothing is sent yet.
-  const form = document.getElementById('deleteForm');
-  if (form) {
-    const btn = form.querySelector('button[type="submit"]');
-    const sync = () => { btn.disabled = !form.checkValidity(); };
-    form.addEventListener('input', sync); form.addEventListener('change', sync); sync();
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      document.getElementById('formNote').hidden = false;
-    });
-  }
 })();

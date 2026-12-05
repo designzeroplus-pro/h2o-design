@@ -15,7 +15,7 @@
 try{var l=localStorage.getItem('h2o-lang');if(l!=='en'&&l!=='fr')l=/^fr\b/i.test(navigator.language||'')?'fr':'en';document.documentElement.lang=l}catch(e){}</script>
 <style>
 /* Layout: a long scroll of rounded plates, like the app's cards. Each section opens with a two-tone headline; specimens sit on plates.
-   Colours are the app's Semantic tokens (handoff file 2026_H20_APP_Dev), Light and Dark. One typeface: Inter. */
+   Colours are the app's Semantic tokens, Light and Dark. One typeface: Inter. */
 :root{
   --ground:#f7f7f6; --base:#ffffff; --card:#ffffff;
   --ink:#22201d; --ink2:#6c675f; --ink3:#8a857d; --toc:#5e5952;
@@ -191,15 +191,14 @@ main{padding-bottom:48px}
 .appicon .ic{display:grid;place-items:center;overflow:hidden;position:relative}
 .appicon .ic svg{width:58%;height:auto;position:relative}
 .ic.ink{background:var(--art-ink);color:var(--art-white)}
-.ic.water{background:radial-gradient(circle at 18% 22%,var(--art-mist) 0%,transparent 62%),radial-gradient(circle at 88% 70%,var(--art-mint) 0%,transparent 60%),radial-gradient(circle at 40% 110%,var(--art-mist) 0%,transparent 55%),var(--art-white);color:var(--art-ink)}
 .s120{width:120px;height:120px;border-radius:27px}
 .s60{width:60px;height:60px;border-radius:14px}
 .s60 svg,.c72 svg{width:60%!important}
 .c72{width:72px;height:72px;border-radius:50%}
 .appicon small{font-size:12px;color:var(--ink2)}
-.icon-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .icon-card{border-radius:28px;background:var(--base);padding:28px;display:flex;flex-direction:column;gap:22px;min-width:0}
-.icon-card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.icon-card.solo{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 56px;padding:36px}
+.icon-say{flex:1 1 280px;max-width:420px;font-size:clamp(18px,1.6vw,22px);line-height:1.35;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 
 /* ───────── Colour ───────── */
 .core{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
@@ -344,13 +343,14 @@ main{padding-bottom:48px}
 .endcard .t .dim{color:var(--art-ink2)}
 .endcard .s{font-size:2.1cqw;color:#5e5952}
 
-/* ───────── Status ───────── */
-.status{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.status .card{padding:28px;gap:16px}
-.status li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:22px}
-.status li:first-child{border-top:0}
-.status li svg{width:20px;height:20px;margin-top:1px}
-.status li span b{font-weight:600}
+/* ───────── In short ───────── */
+.short{padding:12px 28px}
+.short ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.short li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;line-height:22px}
+.short li:nth-child(-n+2){border-top:0}
+.short li svg{width:20px;height:20px;margin-top:1px}
+.short li span b{font-weight:600}
+@media (max-width:720px){.short ul{grid-template-columns:minmax(0,1fr)}.short li:nth-child(2){border-top:1px solid var(--line)}}
 .foot{margin-top:96px;padding-top:32px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 .foot svg{width:51px;height:25px;color:var(--ink)}
 .foot p{font-size:14px;color:var(--ink2)}
@@ -371,7 +371,7 @@ main{padding-bottom:48px}
   .mo-side{width:100%}
 }
 @media (max-width:900px){
-  .sec-hd,.hero-low,.who,.spec,.anat,.icon-cards,.status,.more-uses{grid-template-columns:minmax(0,1fr)}
+  .sec-hd,.hero-low,.who,.spec,.anat,.more-uses{grid-template-columns:minmax(0,1fr)}
   .words,.traits,.rules,.color-notes,.mo-rules,.grid3{grid-template-columns:minmax(0,1fr)}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .core{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -388,7 +388,8 @@ main{padding-bottom:48px}
   .grid4{grid-template-columns:minmax(0,1fr)}
   .weights{grid-template-columns:repeat(2,minmax(0,1fr))}
   .demo{grid-template-columns:minmax(0,1fr);justify-items:center}
-  .stage-tools{position:static;margin-top:16px}
+  .stage-tools{position:static;margin-top:16px;max-width:100%;justify-content:center}
+  .stage-tools .btn{white-space:normal;height:auto;min-height:44px;padding:10px 18px;text-align:center;min-width:0}
   .logo-stage{min-height:0;padding:56px 20px 20px;display:flex;flex-direction:column;align-items:center}
   .logo-stage .big{width:62%;margin:36px 0 40px}
   .seg button{min-width:34px;padding:0 8px}
@@ -461,7 +462,7 @@ main{padding-bottom:48px}
   <!-- Hero: the app's splash screen, at page scale -->
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="hero-meta"><span class="tag plain">Brand guide</span><span class="tag plain">November 2026</span></div>
+    <div class="hero-meta"><span class="tag plain">Brand guide</span><span class="tag plain">December 2026</span></div>
     <h1 id="h-hero"><svg class="hero-wm" role="img" aria-label="H2O"><use href="#wm"/></svg></h1>
     <div class="hero-low">
       <p class="hero-tag"><span>Tap off.</span> <span class="dim">Sound on.</span></p>
@@ -546,25 +547,13 @@ main{padding-bottom:48px}
     </div>
 
     <div class="sub-hd"><h3 class="h3">App icon</h3><p class="note">The same wordmark on a square tile. iOS and Android round the corners themselves.</p></div>
-    <div class="icon-cards">
-      <div class="icon-card">
-        <div class="top"><h4 class="h4">A · Ink</h4><span class="tag ok">Recommended</span></div>
-        <div class="icons-row">
-          <div class="appicon"><span class="ic ink s120"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>App Store</small></div>
-          <div class="appicon"><span class="ic ink s60"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Home screen</small></div>
-          <div class="appicon"><span class="ic ink c72"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Android</small></div>
-        </div>
-        <p class="note">White wordmark on ink. Reads at every size and matches the app’s primary buttons.</p>
+    <div class="icon-card solo">
+      <div class="icons-row">
+        <div class="appicon"><span class="ic ink s120"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>App Store</small></div>
+        <div class="appicon"><span class="ic ink s60"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Home screen</small></div>
+        <div class="appicon"><span class="ic ink c72"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Android</small></div>
       </div>
-      <div class="icon-card">
-        <div class="top"><h4 class="h4">B · Water</h4><span class="tag">Alternative</span></div>
-        <div class="icons-row">
-          <div class="appicon"><span class="ic water s120"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>App Store</small></div>
-          <div class="appicon"><span class="ic water s60"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Home screen</small></div>
-          <div class="appicon"><span class="ic water c72"><svg viewBox="0 0 51 25" aria-hidden="true"><use href="#wm"/></svg></span><small>Android</small></div>
-        </div>
-        <p class="note">Ink wordmark on the splash screen’s water tone. Softer, but quieter next to other apps.</p>
-      </div>
+      <p class="icon-say">White wordmark on ink. Reads at every size and matches the app’s primary buttons.</p>
     </div>
   </section>
 
@@ -617,7 +606,7 @@ main{padding-bottom:48px}
     <div class="color-notes">
       <div class="card"><h3 class="h4">Water tone</h3><p>The splash screen’s soft gradient: mist and mint on white, drifting slowly. Use it for one big moment, like an opening or an end card.</p></div>
       <div class="card"><h3 class="h4">Dark mode</h3><p>The app follows the phone’s setting. Each colour above has a dark partner. Switch this page to dark with the moon at the top to see them.</p></div>
-      <div class="card"><h3 class="h4">For developers</h3><p>The full token list, with names, lives in the handoff file 2026_H20_APP_Dev, page 01_Foundations.</p></div>
+      <div class="card"><h3 class="h4">For developers</h3><p>The full token list, with names, is in the design handoff file, on the Foundations page.</p></div>
     </div>
   </section>
 
@@ -816,7 +805,7 @@ main{padding-bottom:48px}
   <section class="sec" id="in-use" aria-labelledby="h-use">
     <div class="sec-hd">
       <h2 class="h2" id="h-use"><span>Same app,</span> <span class="dim">wherever it shows up.</span></h2>
-      <p class="lead">A pastel ground, a two-tone line, the app’s own screen. These examples come from the store images, the launch videos and social posts in progress.</p>
+      <p class="lead">A pastel ground, a two-tone line, the app’s own screen. These examples come from the store images, the launch videos and social posts.</p>
     </div>
     <div class="uses" data-keep>
       <figure class="fig"><div class="store" style="background:var(--art-butter)"><p class="cap"><span>Tap off.</span> <span class="dim">Sound on.</span></p><div class="ph"><img src="assets/screens/playing-light.webp" width="900" height="2000" alt="The H2O Home screen with Café noise playing" loading="lazy" decoding="async"></div></div><figcaption data-tr>Store screenshot</figcaption></figure>
@@ -837,42 +826,30 @@ main{padding-bottom:48px}
         <figcaption data-tr>Video end card, 16:9</figcaption>
       </figure>
     </div>
-    <p class="note"><span class="tag" style="margin-right:8px">Proposal</span>Captions, screens and backgrounds of these examples are not approved yet.</p>
   </section>
 
-  <!-- Status -->
-  <section class="sec" id="status" aria-labelledby="h-status">
+  <!-- In short -->
+  <section class="sec" id="in-short" aria-labelledby="h-short">
     <div class="sec-hd">
-      <h2 class="h2" id="h-status"><span>Settled,</span> <span class="dim">and still open.</span></h2>
-      <p class="lead">What this guide treats as decided, and what still needs a yes.</p>
+      <h2 class="h2" id="h-short"><span>The whole guide,</span> <span class="dim">on one card.</span></h2>
+      <p class="lead">For when there’s no time to scroll back up.</p>
     </div>
-    <div class="status">
-      <div class="card">
-        <h3 class="h3">Decided</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Colours.</b> The app’s colours, kept by the client on 16 November.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Logo and app icon.</b> The H2O wordmark, also used as the app icon.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Type.</b> Inter for everything.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Light and Dark.</b> The app follows the phone.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Motion.</b> Only the splash water tone moves on its own.</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 class="h3">Still open</h3>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>App icon colour.</b> A · Ink is recommended, B · Water is the alternative.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>Clear space and smallest size.</b> Proposed on this page.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>Store captions and screens.</b> Proposed.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-dot"/></svg><span><b>French wording.</b> Translated by the design team, not reviewed yet.</span></li>
-        </ul>
-      </div>
+    <div class="card short">
+      <ul>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Logo and app icon.</b> The drawn H2O wordmark. On the app icon, white on an ink tile.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Colours.</b> Ink, white, paper and six soft pastels.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Type.</b> Inter for everything.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Voice.</b> Clean, friendly, a little witty.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Light and Dark.</b> The app follows the phone.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Motion.</b> Only the splash water tone moves on its own.</span></li>
+      </ul>
     </div>
   </section>
 
   <footer class="foot">
     <svg role="img" aria-label="H2O"><use href="#wm"/></svg>
     <div class="foot-end">
-      <p>H2O brand guide, November 2026. Built from the handoff file 2026_H20_APP_Dev.</p>
+      <p>H2O brand guide, December 2026.</p>
       <a href="../landing/index.html">H2O website</a>
     </div>
   </footer>
@@ -911,7 +888,7 @@ main{padding-bottom:48px}
     "Icons": "Icônes",
     "Motion": "Animation",
     "In use": "En situation",
-    "November 2026": "Novembre 2026",
+    "December 2026": "Décembre 2026",
     "Tap off.": "Coupez l’eau.",
     "Sound on.": "Montez le son.",
     "How H2O looks, sounds and moves. For everyone who makes something for it: the team, partners and agencies.": "L’allure, le ton et le mouvement de H2O. Pour toutes celles et ceux qui créent pour la marque : l’équipe, les partenaires et les agences.",
@@ -962,15 +939,10 @@ main{padding-bottom:48px}
     "Put it on a busy pattern": "Le poser sur un motif chargé",
     "App icon": "Icône de l’app",
     "The same wordmark on a square tile. iOS and Android round the corners themselves.": "Le même logotype sur un carré. iOS et Android arrondissent eux-mêmes les coins.",
-    "A · Ink": "A · Encre",
-    "Recommended": "Recommandée",
     "App Store": "App Store",
     "Home screen": "Écran d’accueil",
     "Android": "Android",
     "White wordmark on ink. Reads at every size and matches the app's primary buttons.": "Logotype blanc sur encre. Lisible à toutes les tailles, assorti aux boutons principaux de l’app.",
-    "B · Water": "B · Eau",
-    "Alternative": "Variante",
-    "Ink wordmark on the splash screen's water tone. Softer, but quieter next to other apps.": "Logotype encre sur le dégradé d’eau de l’écran de lancement. Plus doux, mais plus discret à côté des autres apps.",
     "Mostly white.": "Surtout du blanc.",
     "One pastel at a time.": "Un pastel à la fois.",
     "Ink for words and the main button, white and paper for space, and six soft pastels for cards and covers. Every colour has a dark-mode partner. Tap a swatch to copy its value.": "L’encre pour les mots et le bouton principal, le blanc et le papier pour l’espace, et six pastels doux pour les cartes et les pochettes. Chaque couleur a son équivalent en mode sombre. Touchez une pastille pour copier sa valeur.",
@@ -995,7 +967,7 @@ main{padding-bottom:48px}
     "Dark mode": "Mode sombre",
     "The app follows the phone's setting. Each colour above has a dark partner. Switch this page to dark with the moon at the top to see them.": "L’app suit le réglage du téléphone. Chaque couleur ci-dessus a son équivalent sombre. Passez cette page en sombre avec la lune, en haut, pour les voir.",
     "For developers": "Pour les développeurs",
-    "The full token list, with names, lives in the handoff file 2026_H20_APP_Dev, page 01_Foundations.": "La liste complète des tokens, avec leurs noms, se trouve dans le fichier de livraison 2026_H20_APP_Dev, page 01_Foundations.",
+    "The full token list, with names, is in the design handoff file, on the Foundations page.": "La liste complète des tokens, avec leurs noms, se trouve dans le fichier de livraison du design, page Foundations.",
     "Light": "Clair",
     "Dark": "Sombre",
     "Ink on it": "Encre dessus",
@@ -1097,39 +1069,29 @@ main{padding-bottom:48px}
     "When the phone asks for less motion, the splash shows its first frame and nothing moves.": "Quand le téléphone demande moins d’animations, l’écran de lancement affiche sa première image et rien ne bouge.",
     "Same app,": "La même app,",
     "wherever it shows up.": "partout où elle apparaît.",
-    "A pastel ground, a two-tone line, the app's own screen. These examples come from the store images, the launch videos and social posts in progress.": "Un fond pastel, une phrase en deux tons, l’écran de l’app. Ces exemples viennent des images pour les stores, des vidéos de lancement et des publications en préparation.",
+    "A pastel ground, a two-tone line, the app's own screen. These examples come from the store images, the launch videos and social posts.": "Un fond pastel, une phrase en deux tons, l’écran de l’app. Ces exemples viennent des images pour les stores, des vidéos de lancement et des publications.",
     "Store screenshot": "Capture pour les stores",
     "Social post, 4:5": "Publication, 4:5",
     "Video end card, 16:9": "Écran de fin de vidéo, 16:9",
-    "Proposal": "Proposition",
-    "Captions, screens and backgrounds of these examples are not approved yet.": "Les phrases, écrans et fonds de ces exemples ne sont pas encore validés.",
     "The H2O Home screen with Café noise playing": "L’écran d’accueil de H2O avec Café noise en lecture",
     "The bathtub sheet: two bathtubs filled, a third at 86 of 150 litres": "Le panneau des baignoires : deux baignoires remplies, une troisième à 86 litres sur 150",
     "The auto-off sheet with 3, 5 and 10 minutes or Off": "Le panneau d’arrêt automatique : 3, 5 ou 10 minutes, ou Off",
-    "Settled,": "Décidé,",
-    "and still open.": "et encore ouvert.",
-    "What this guide treats as decided, and what still needs a yes.": "Ce que ce guide considère comme décidé, et ce qui attend encore un oui.",
-    "Decided": "Décidé",
+    "The whole guide,": "Tout le guide,",
+    "on one card.": "sur une seule carte.",
+    "For when there's no time to scroll back up.": "Pour les jours où l’on n’a pas le temps de tout relire.",
+    "The drawn H2O wordmark. On the app icon, white on an ink tile.": "Le logotype H2O dessiné. Sur l’icône de l’app, en blanc sur un carré encre.",
     "Colours.": "Couleurs.",
-    "The app's colours, kept by the client on 16 November.": "Les couleurs de l’app, conservées par le client le 16 novembre.",
+    "Ink, white, paper and six soft pastels.": "L’encre, le blanc, le papier et six pastels doux.",
+    "Voice.": "Ton.",
+    "Clean, friendly, a little witty.": "Net, sympathique, un brin malicieux.",
     "Logo and app icon.": "Logo et icône de l’app.",
-    "The H2O wordmark, also used as the app icon.": "Le logotype H2O, utilisé aussi comme icône de l’app.",
     "Type.": "Typographie.",
     "Inter for everything.": "Inter pour tout.",
     "Light and Dark.": "Clair et sombre.",
     "The app follows the phone.": "L’app suit le téléphone.",
     "Motion.": "Animation.",
     "Only the splash water tone moves on its own.": "Seul le dégradé d’eau du lancement bouge tout seul.",
-    "Still open": "Encore ouvert",
-    "App icon colour.": "Couleur de l’icône.",
-    "A · Ink is recommended, B · Water is the alternative.": "A · Encre est recommandée, B · Eau est la variante.",
-    "Clear space and smallest size.": "Zone de protection et taille minimale.",
-    "Proposed on this page.": "Proposées sur cette page.",
-    "Store captions and screens.": "Phrases et écrans des stores.",
-    "Proposed.": "Proposés.",
-    "French wording.": "Textes en français.",
-    "Translated by the design team, not reviewed yet.": "Traduits par l’équipe design, pas encore relus.",
-    "H2O brand guide, November 2026. Built from the handoff file 2026_H20_APP_Dev.": "Guide de marque H2O, novembre 2026. Établi à partir du fichier de livraison 2026_H20_APP_Dev.",
+    "H2O brand guide, December 2026.": "Guide de marque H2O, décembre 2026.",
     "SVG copied. Paste it into a design tool or an .svg file.": "SVG copié. Collez-le dans un outil de design ou un fichier .svg.",
     "H2O website": "Site H2O",
     "Page theme": "Thème de la page",

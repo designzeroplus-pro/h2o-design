@@ -167,7 +167,7 @@ html[data-os="ios"] .badge[data-store="android"],html[data-os="android"] .badge[
 .crop{--w:min(var(--max,420px),100cqw);position:relative;width:100%;max-width:var(--max,420px);aspect-ratio:21/20;align-self:center;justify-self:end;border-radius:28px;overflow:hidden;background:var(--base);container-type:inline-size}
 .crop img{position:absolute;left:50%;top:0;width:var(--w);max-width:none;height:auto;aspect-ratio:360/800;transform:translate(-50%,calc(var(--w) * -2.2222 * var(--y0)))}
 /* the row of preset cards, drawn once more on its own so only that row moves with the swipe */
-.band{--y0:.4435;position:absolute;z-index:1;left:0;right:0;top:calc(var(--w)*.0111);height:calc(var(--w)*.65);overflow:hidden;background:var(--ground)}
+.band{--y0:.4575;position:absolute;z-index:1;left:0;right:0;top:calc(var(--w)*.0111);height:calc(var(--w)*.65);overflow:hidden;background:var(--ground)}
 
 /* ───────── Water: the page's own counter ───────── */
 .tally{margin-top:24px;max-width:31em;background:var(--base);border-radius:24px;padding:16px 22px 16px 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center}
@@ -195,6 +195,29 @@ html[data-os="ios"] .badge[data-store="android"],html[data-os="android"] .badge[
 .theme-seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
 
 /* ───────── Later, Questions ───────── */
+/* Create, Community, Soundbook */
+.make-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+.make-head .lead{color:var(--ink2)}
+.tiles{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tile{border-radius:40px;background:var(--tint);padding:24px 24px 32px;display:flex;flex-direction:column;gap:28px;min-width:0}
+.shot{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--base);container-type:inline-size}
+.shot img{position:absolute;left:0;top:0;width:100%;max-width:none;height:auto;aspect-ratio:360/800;transform:translateY(calc(-222.22cqw * var(--y0,.0625)))}
+.tile-tx{padding:0 8px}
+.tile h3{font-size:clamp(28px,2.6vw,36px);line-height:1.05;letter-spacing:-.035em;font-weight:500}
+.tile p{margin-top:10px;color:var(--toc);font-size:17px;line-height:1.5;max-width:26em}
+.make-note{margin-top:24px;display:flex;align-items:center;gap:14px;color:var(--ink2);font-size:16px;line-height:1.5}
+.make-note .ichip{flex:none;background:var(--base);border:1px solid var(--line)}
+@media (max-width:1100px){.tiles{gap:14px}.tile{padding:18px 18px 26px;border-radius:32px}}
+@media (max-width:900px){
+  .make-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .tiles{grid-template-columns:minmax(0,1fr);gap:16px}
+  .tile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:24px}
+  .tile-tx{padding:0}
+}
+@media (max-width:560px){
+  .tile{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 16px 24px}
+  .tile-tx{padding:0 6px}
+}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,104px);align-items:start}
 .split .h2{font-size:clamp(32px,3.5vw,46px);line-height:1.06;letter-spacing:-.035em}
 .split .lead{margin-top:20px}
@@ -258,8 +281,8 @@ html[data-os="ios"] .qr,html[data-os="android"] .qr{display:none}
 .phone .hb::after{content:"";position:absolute;inset:-11px}
 .phone .metric{display:flex;justify-content:space-between;align-items:flex-end}
 .phone .metric .val{display:flex;align-items:baseline;gap:2px}
-.phone .metric .meta{text-align:right;padding-bottom:13px;display:flex;flex-direction:column;gap:2px}
-.phone .track{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:-7px;position:relative}
+.phone .metric .meta{text-align:right;padding-bottom:2px;display:flex;flex-direction:column;gap:2px}
+.phone .track{height:4px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:4px}
 .phone .track>i{display:block;height:100%;width:0;border-radius:999px;background:var(--act);transition:width .4s linear}
 .phone .caprow{display:flex;justify-content:space-between;padding-top:6px}
 .phone .pbody{flex:1;min-height:0;background:var(--ground);padding-top:24px}
@@ -304,16 +327,21 @@ html[data-os="ios"] .qr,html[data-os="android"] .qr{display:none}
 .phone .ctl[data-st="playing"] .i-play{opacity:0;transform:scale(.6)}
 .phone .ctl[data-st="playing"] .i-pause{opacity:1;transform:none}
 .phone .hi{position:absolute;left:120px;bottom:9px;width:120px;height:4px;border-radius:999px;background:var(--ink);z-index:8}
-.phone .ptoast{position:absolute;left:50%;top:722px;z-index:9;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-weight:500;font-size:13px;line-height:18px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:opacity .16s,transform .16s}
+.phone .tabs{position:absolute;left:16px;top:712px;width:328px;height:64px;border-radius:999px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 3px;z-index:6}
+.phone .tabs button{flex:1;height:56px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 0;color:var(--ink2);font-weight:500;font-size:10px;line-height:12px}
+.phone .tabs .ni{height:30px;display:grid;place-items:center;color:var(--ink3)}
+.phone .tabs button.on{color:var(--ink);font-weight:600}
+.phone .tabs button.on .ni{color:var(--ink)}
+.phone .ptoast{position:absolute;left:50%;top:652px;z-index:9;transform:translate(-50%,8px);opacity:0;pointer-events:none;background:var(--act);color:var(--on-act);font-weight:500;font-size:13px;line-height:18px;padding:9px 14px;border-radius:999px;white-space:nowrap;transition:opacity .16s,transform .16s}
 .phone .ptoast.on{opacity:1;transform:translate(-50%,0)}
 .phone button:focus-visible,.phone .pc:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
 /* ───────── Motion ─────────
    Each block rises in once as it enters the view. The cards of the pile do not: sliding over each other is their motion.
    The windows on the first three cards replay the app's own interactions. */
-html.rv :is(.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.faq details,.cta .stores,.qr){opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+html.rv :is(.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.tiles .tile,.make-note,.faq details,.cta .stores,.qr){opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
 html.rv .demo{transform:translateY(40px)}
-html.rv :is(.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.faq details,.cta .stores,.qr).in{opacity:1;transform:none}
+html.rv :is(.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.tiles .tile,.make-note,.faq details,.cta .stores,.qr).in{opacity:1;transform:none}
 .crop .fx-b{z-index:1;animation:fx-tap 7s infinite both}
 .crop .fx-b.late{animation-name:fx-sheet;animation-duration:8s}
 @keyframes fx-tap{0%,24%{opacity:1}30%,90%{opacity:0}97%,100%{opacity:1}}
@@ -437,7 +465,7 @@ html{scroll-padding-top:100px}
     <nav class="bar-nav" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#water">Water saved</a>
-      <a href="#later">Coming later</a>
+      <a href="#make">Create &amp; share</a>
       <a href="#faq">Questions</a>
     </nav>
     <div class="bar-end">
@@ -468,7 +496,7 @@ html{scroll-padding-top:100px}
           <span><small>Get it on</small><b>Google Play</b></span>
         </a>
       </div>
-      <p class="fine">No account needed. Works without a signal.</p>
+      <p class="fine">No account needed to listen. Saved sounds play offline.</p>
     </div>
 
     <div class="demo">
@@ -481,6 +509,7 @@ html{scroll-padding-top:100px}
                 <span style="display:block;height:25px"><svg width="51" height="25" viewBox="0 0 51 25" fill="none" role="img" aria-label="H2O"><path d="M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z" fill="currentColor"></path></svg></span>
                 <div class="acts">
                   <button type="button" class="hb" data-more aria-label="Settings, in the app"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-settings-linear"/></svg></button>
+                  <button type="button" class="hb" data-more aria-label="Profile, in the app"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-user-rounded-linear"/></svg></button>
                 </div>
               </div>
               <div class="pad b13 c2" style="padding-top:14px" data-l="date">Tue, Nov 10</div>
@@ -496,6 +525,7 @@ html{scroll-padding-top:100px}
                   </div>
                   <div class="meta">
                     <span class="b13 tn" data-l="totalIn">0 L in total</span>
+                    <span class="l12r c2 tn" data-l="worth">worth €0.00</span>
                   </div>
                 </div>
                 <div class="track"><i data-l="bar"></i></div>
@@ -539,6 +569,12 @@ html{scroll-padding-top:100px}
                 </div>
               </div>
             </div>
+            <div class="tabs" aria-hidden="true">
+              <button type="button" class="on" tabindex="-1"><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-home-2-bold"/></svg></span>Home</button>
+              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-users-group-rounded-linear"/></svg></span>Community</button>
+              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-microphone-3-linear"/></svg></span>Create</button>
+              <button type="button" tabindex="-1" data-more><span class="ni"><svg class="ic" width="20" height="20"><use href="#i-notebook-linear"/></svg></span>Soundbook</button>
+            </div>
             <div class="ptoast" id="ptoast" role="status"></div>
             <div class="hi" aria-hidden="true"></div>
           </div>
@@ -567,7 +603,7 @@ html{scroll-padding-top:100px}
             <p class="card-p"><span class="step-n" aria-hidden="true">1</span><span>Date, office, a trip, a quiet night in. Each one has its own sound, and you can swap any of them.</span></p>
           </div>
         </div>
-        <div class="crop" style="--y0:.4385" aria-hidden="true">
+        <div class="crop" style="--y0:.4525" aria-hidden="true">
           <img class="only-light" src="assets/screens/idle-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-dark" src="assets/screens/idle-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <span class="band">
@@ -589,7 +625,7 @@ html{scroll-padding-top:100px}
             <p class="card-p"><span class="step-n" aria-hidden="true">2</span><span>The sound starts at once. Or hold the button, and it plays only while you hold.</span></p>
           </div>
         </div>
-        <div class="crop" style="--y0:.4385" aria-hidden="true">
+        <div class="crop" style="--y0:.4525" aria-hidden="true">
           <img class="only-light" src="assets/screens/playing-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-dark" src="assets/screens/playing-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-light fx-b" src="assets/screens/idle-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
@@ -625,7 +661,7 @@ html{scroll-padding-top:100px}
         <div class="card-tx">
           <h3 class="card-h" id="h-water"><span>Count it</span> <span class="dim">in bathtubs.</span></h3>
           <div>
-            <p class="card-p plain">A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today’s litres, your total, and the bathtubs they fill.</p>
+            <p class="card-p plain">A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today’s litres, your total, and what it’s worth.</p>
             <div class="tally">
               <button type="button" class="tally-play" data-play aria-pressed="false" aria-label="Play the sound">
                 <svg class="i-play" width="22" height="22" aria-hidden="true"><use href="#i-play-bold"/></svg>
@@ -642,7 +678,7 @@ html{scroll-padding-top:100px}
             </div>
           </div>
         </div>
-        <div class="crop" style="--y0:.4" role="img" aria-label="The app’s bathtub sheet: two bathtubs filled, a third at 86 of 150 litres, 386 litres saved in total.">
+        <div class="crop" style="--y0:.3225" role="img" aria-label="The app’s bathtub sheet: two bathtubs filled, a third at 86 of 150 litres, 386 litres saved in total.">
           <img class="only-light" src="assets/screens/bathtubs-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
           <img class="only-dark" src="assets/screens/bathtubs-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
         </div>
@@ -656,15 +692,15 @@ html{scroll-padding-top:100px}
           <ul class="facts">
             <li class="fact">
               <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-lock"/></svg></span>
-              <div><h4>On the lock screen</h4><p>Pause it, stop it or check the timer without unlocking your phone.</p></div>
+              <div><h4>On the lock screen</h4><p>Pause it, stop it or check the timer without unlocking. A widget starts a preset in one tap.</p></div>
             </li>
             <li class="fact">
               <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-wifi-off"/></svg></span>
-              <div><h4>No signal needed</h4><p>The sounds are stored on your phone. Basements included.</p></div>
+              <div><h4>No signal needed</h4><p>Saved sounds stay on your phone. Basements included.</p></div>
             </li>
             <li class="fact">
               <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-user-rounded-linear"/></svg></span>
-              <div><h4>No account</h4><p>Open the app and press play. That’s the whole sign-up.</p></div>
+              <div><h4>No account to start</h4><p>Open the app and press play. You sign in only to post or follow.</p></div>
             </li>
             <li class="fact">
               <span class="ichip"><svg width="22" height="22" aria-hidden="true"><use href="#i-contrast"/></svg></span>
@@ -690,26 +726,45 @@ html{scroll-padding-top:100px}
     </div>
   </section>
 
-  <!-- Coming later -->
-  <section class="sec split" id="later" aria-labelledby="h-later">
-    <div>
-      <h2 class="h2" id="h-later"><span>Next, make your own.</span> <span class="dim">And hear everyone else’s.</span></h2>
-      <p class="lead" style="color:var(--ink2)">The first version does one thing. These arrive in later updates.</p>
+  <!-- Create, Community, Soundbook -->
+  <section class="sec" id="make" aria-labelledby="h-make">
+    <div class="make-head">
+      <h2 class="h2" id="h-make"><span>Make your own.</span> <span class="dim">And hear everyone else’s.</span></h2>
+      <p class="lead">Past the tap, H2O is a small place for sounds. Record one, borrow a layer, or just keep the ones you like.</p>
     </div>
-    <ul class="rows">
-      <li>
-        <span class="ichip"><svg width="20" height="20" aria-hidden="true"><use href="#i-microphone-3-linear"/></svg></span>
-        <div><h3>Create</h3><p>Record a sound, layer a few together and give it a cover.</p></div>
+    <ul class="tiles">
+      <li class="tile" style="--tint:var(--mint)">
+        <div class="shot" role="img" aria-label="The app’s Studio: a 42-second mix with your recording and Rain on window as two layers.">
+          <img class="only-light" src="assets/screens/create-mix-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/create-mix-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="tile-tx">
+          <h3>Create</h3>
+          <p>Record up to three minutes or import a file. Mix up to three layers, add a square cover and publish.</p>
+        </div>
       </li>
-      <li>
-        <span class="ichip"><svg width="20" height="20" aria-hidden="true"><use href="#i-users-group-rounded-linear"/></svg></span>
-        <div><h3>Community</h3><p>Hear what other people made. Share yours if you feel like it.</p></div>
+      <li class="tile" style="--tint:var(--lilac)">
+        <div class="shot" role="img" aria-label="The app’s Community feed: the Sound of the Month vote and a post by @noah.field.">
+          <img class="only-light" src="assets/screens/community-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/community-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="tile-tx">
+          <h3>Community</h3>
+          <p>Hear what other people made, follow the ones you like and vote for the Sound of the Month.</p>
+        </div>
       </li>
-      <li>
-        <span class="ichip"><svg width="20" height="20" aria-hidden="true"><use href="#i-notebook-linear"/></svg></span>
-        <div><h3>Soundbook</h3><p>Keep the good ones in folders, and put any of them on your Home screen.</p></div>
+      <li class="tile" style="--tint:var(--rose)">
+        <div class="shot" style="--y0:.206" role="img" aria-label="The app’s Soundbook: folders such as Weekends, and saved sounds with Café noise playing.">
+          <img class="only-light" src="assets/screens/soundbook-light.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+          <img class="only-dark" src="assets/screens/soundbook-dark.webp" width="900" height="2000" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="tile-tx">
+          <h3>Soundbook</h3>
+          <p>Keep the good ones in folders, save them for offline and set any of them as a Home preset.</p>
+        </div>
       </li>
     </ul>
+    <p class="make-note"><span class="ichip"><svg width="20" height="20" aria-hidden="true"><use href="#i-user-rounded-linear"/></svg></span><span>Listening needs no account. Sign in with Apple or Google when you want to post, follow or send a message.</span></p>
   </section>
 
   <!-- Questions -->
@@ -718,19 +773,23 @@ html{scroll-padding-top:100px}
     <div class="faq">
       <details>
         <summary>What does H2O actually do?</summary>
-        <p>It plays a sound from your phone when you want some cover in the bathroom, turns it off after a few minutes, and keeps count of the tap water you didn’t run.</p>
+        <p>It plays a sound from your phone when you want some cover in the bathroom, turns it off after a few minutes, and keeps count of the tap water you didn’t run. You can also make your own sounds and hear what others made.</p>
       </details>
       <details>
         <summary>How is the water counted?</summary>
-        <p>Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres.</p>
+        <p>Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres. The value in euros uses an average water price.</p>
       </details>
       <details>
         <summary>Do I need an account?</summary>
-        <p>No. Open the app and press play.</p>
+        <p>Not to listen. Open the app and press play. You sign in with Apple or Google to post, comment, follow or send messages.</p>
       </details>
       <details>
         <summary>Does it work without a connection?</summary>
-        <p>Yes. The sounds are stored on your phone, so it plays with no signal at all.</p>
+        <p>Yes, for the sounds saved on your phone. The community feed needs a connection.</p>
+      </details>
+      <details>
+        <summary>Can I share my own sounds?</summary>
+        <p>Yes. Record or import one in Create, add a cover and publish it. You choose whether others may use it in their mixes, and the app credits you when they do.</p>
       </details>
     </div>
   </section>
@@ -763,6 +822,8 @@ html{scroll-padding-top:100px}
       <nav class="foot-nav" aria-label="Legal, contact and brand">
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+        <a href="delete-account.html">Delete account</a>
         <a href="../brand-guide/index.html">Brand guide</a>
       </nav>
     </div>
@@ -801,7 +862,7 @@ html{scroll-padding-top:100px}
     'Language': 'Langue',
     'How it works': 'Comment ça marche',
     'Water saved': 'Eau économisée',
-    'Coming later': 'À venir',
+    'Create & share': 'Créer et partager',
     'Questions': 'Questions',
     'Get the app': 'Télécharger',
     'Tap off.': 'Coupez l’eau.',
@@ -811,7 +872,7 @@ html{scroll-padding-top:100px}
     'Get it on Google Play': 'Disponible sur Google Play',
     'Download on the': 'Télécharger dans l’',
     'Get it on': 'Disponible sur',
-    'No account needed. Works without a signal.': 'Sans compte. Fonctionne sans réseau.',
+    'No account needed to listen. Saved sounds play offline.': 'Sans compte pour écouter. Les sons enregistrés fonctionnent sans réseau.',
     'Live demo of the H2O Home screen': 'Démo en direct de l’écran d’accueil de H2O',
     'This phone works.': 'Ce téléphone fonctionne.',
     'Press play. It makes a sound.': 'Appuyez sur lecture. Il y a du son.',
@@ -833,7 +894,7 @@ html{scroll-padding-top:100px}
     'It fades out after 3, 5 or 10 minutes. Or set it to Off and stop it yourself.': 'Il s’éteint en douceur après 3, 5 ou 10 minutes. Ou réglez-le sur Off et arrêtez-le vous-même.',
     'Count it': 'Comptez',
     'in bathtubs.': 'en baignoires.',
-    "A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today's litres, your total, and the bathtubs they fill.": 'Un robinet ouvert consomme environ 6 litres par minute. Chaque fois que le son joue à sa place, H2O l’ajoute à votre compteur : les litres du jour, votre total et les baignoires qu’ils remplissent.',
+    "A running tap uses about 6 litres a minute. Each time the sound plays instead, H2O adds that to your count: today's litres, your total, and what it's worth.": 'Un robinet ouvert consomme environ 6 litres par minute. Chaque fois que le son joue à sa place, H2O l’ajoute à votre compteur : les litres du jour, votre total et ce que cela représente en euros.',
     'Saved on this page': 'Économisé sur cette page',
     'Press play to start counting': 'Appuyez sur lecture pour commencer',
     'Counting': 'Comptage en cours',
@@ -847,31 +908,37 @@ html{scroll-padding-top:100px}
     'For the moment': 'Pour ce moment',
     "you'd rather not explain.": 'qu’on préfère ne pas expliquer.',
     'On the lock screen': 'Sur l’écran verrouillé',
-    'Pause it, stop it or check the timer without unlocking your phone.': 'Mettez en pause, arrêtez ou vérifiez le minuteur sans déverrouiller votre téléphone.',
+    'Pause it, stop it or check the timer without unlocking. A widget starts a preset in one tap.': 'Mettez en pause, arrêtez ou vérifiez le minuteur sans déverrouiller. Un widget lance un préréglage d’un seul geste.',
     'No signal needed': 'Sans réseau',
-    'The sounds are stored on your phone. Basements included.': 'Les sons sont enregistrés sur votre téléphone. Même au sous-sol.',
-    'No account': 'Sans compte',
-    "Open the app and press play. That's the whole sign-up.": 'Ouvrez l’app et appuyez sur lecture. L’inscription s’arrête là.',
+    'Saved sounds stay on your phone. Basements included.': 'Les sons enregistrés restent sur votre téléphone. Même au sous-sol.',
+    'No account to start': 'Sans compte pour commencer',
+    'Open the app and press play. You sign in only to post or follow.': 'Ouvrez l’app et appuyez sur lecture. Vous ne vous connectez que pour publier ou suivre.',
     'Dark when your phone is': 'Sombre quand votre téléphone l’est',
     "H2O follows your phone's setting. So does this page:": 'H2O suit le réglage de votre téléphone. Cette page aussi :',
     'Page theme': 'Thème de la page',
     'Light': 'Clair',
     'Dark': 'Sombre',
-    'Next, make your own.': 'Bientôt, créez les vôtres.',
+    'Make your own.': 'Créez les vôtres.',
     "And hear everyone else's.": 'Et écoutez ceux des autres.',
-    'The first version does one thing. These arrive in later updates.': 'La première version fait une seule chose. Le reste arrive dans de prochaines mises à jour.',
-    'Record a sound, layer a few together and give it a cover.': 'Enregistrez un son, superposez-en plusieurs et donnez-lui une pochette.',
-    'Hear what other people made. Share yours if you feel like it.': 'Écoutez ce que les autres ont créé. Partagez les vôtres si le cœur vous en dit.',
-    'Keep the good ones in folders, and put any of them on your Home screen.': 'Rangez les meilleurs dans des dossiers, et placez ceux que vous voulez sur votre écran d’accueil.',
+    'Past the tap, H2O is a small place for sounds. Record one, borrow a layer, or just keep the ones you like.': 'Au-delà du robinet, H2O est un petit lieu pour les sons. Enregistrez-en un, empruntez une piste, ou gardez simplement ceux qui vous plaisent.',
+    'Record up to three minutes or import a file. Mix up to three layers, add a square cover and publish.': 'Enregistrez jusqu’à trois minutes ou importez un fichier. Mixez jusqu’à trois pistes, ajoutez une pochette carrée et publiez.',
+    'Hear what other people made, follow the ones you like and vote for the Sound of the Month.': 'Écoutez ce que les autres ont créé, suivez ceux qui vous plaisent et votez pour le Sound of the Month.',
+    'Keep the good ones in folders, save them for offline and set any of them as a Home preset.': 'Rangez les meilleurs dans des dossiers, gardez-les pour l’écoute sans réseau et faites de n’importe lequel un préréglage d’accueil.',
+    'Listening needs no account. Sign in with Apple or Google when you want to post, follow or send a message.': 'Écouter ne demande aucun compte. Connectez-vous avec Apple ou Google pour publier, suivre ou envoyer un message.',
+    "The app's Studio: a 42-second mix with your recording and Rain on window as two layers.": 'Le Studio de l’app : un mix de 42 secondes avec votre enregistrement et Rain on window en deux pistes.',
+    "The app's Community feed: the Sound of the Month vote and a post by @noah.field.": 'Le fil Community de l’app : le vote du Sound of the Month et une publication de @noah.field.',
+    "The app's Soundbook: folders such as Weekends, and saved sounds with Café noise playing.": 'Le Soundbook de l’app : des dossiers comme Weekends, et des sons enregistrés avec Café noise en lecture.',
     'Fair questions.': 'Questions légitimes.',
     'What does H2O actually do?': 'Que fait H2O, concrètement ?',
-    "It plays a sound from your phone when you want some cover in the bathroom, turns it off after a few minutes, and keeps count of the tap water you didn't run.": 'L’app joue un son depuis votre téléphone quand vous voulez un peu de discrétion aux toilettes, l’éteint au bout de quelques minutes et tient le compte de l’eau que vous n’avez pas fait couler.',
+    "It plays a sound from your phone when you want some cover in the bathroom, turns it off after a few minutes, and keeps count of the tap water you didn't run. You can also make your own sounds and hear what others made.": 'L’app joue un son depuis votre téléphone quand vous voulez un peu de discrétion aux toilettes, l’éteint au bout de quelques minutes et tient le compte de l’eau que vous n’avez pas fait couler. Vous pouvez aussi créer vos propres sons et écouter ceux des autres.',
     'How is the water counted?': 'Comment l’eau est-elle comptée ?',
-    'Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres.': 'Chaque lecture compte jusqu’à une minute de robinet ouvert, soit environ 6 litres. Une baignoire contient 150 litres.',
+    'Each play counts up to one minute of running tap, about 6 litres. A bathtub holds 150 litres. The value in euros uses an average water price.': 'Chaque lecture compte jusqu’à une minute de robinet ouvert, soit environ 6 litres. Une baignoire contient 150 litres. La valeur en euros repose sur un prix moyen de l’eau.',
     'Do I need an account?': 'Faut-il un compte ?',
-    'No. Open the app and press play.': 'Non. Ouvrez l’app et appuyez sur lecture.',
+    'Not to listen. Open the app and press play. You sign in with Apple or Google to post, comment, follow or send messages.': 'Pas pour écouter. Ouvrez l’app et appuyez sur lecture. Vous vous connectez avec Apple ou Google pour publier, commenter, suivre ou envoyer des messages.',
     'Does it work without a connection?': 'Ça marche sans connexion ?',
-    'Yes. The sounds are stored on your phone, so it plays with no signal at all.': 'Oui. Les sons sont enregistrés sur votre téléphone : l’app fonctionne sans aucun réseau.',
+    'Yes, for the sounds saved on your phone. The community feed needs a connection.': 'Oui, pour les sons enregistrés sur votre téléphone. Le fil de la communauté a besoin d’une connexion.',
+    'Can I share my own sounds?': 'Puis-je partager mes propres sons ?',
+    'Yes. Record or import one in Create, add a cover and publish it. You choose whether others may use it in their mixes, and the app credits you when they do.': 'Oui. Enregistrez-en un ou importez-le dans Create, ajoutez une pochette et publiez-le. Vous choisissez si d’autres peuvent l’utiliser dans leurs mixes, et l’app vous crédite quand ils le font.',
     'Leave the tap alone.': 'Laissez le robinet tranquille.',
     'Get H2O.': 'Téléchargez H2O.',
     'For iPhone and Android.': 'Pour iPhone et Android.',
@@ -881,6 +948,8 @@ html{scroll-padding-top:100px}
     'Brand guide': 'Guide de marque',
     'Privacy': 'Confidentialité',
     'Terms': 'Conditions',
+    'Contact': 'Contact',
+    'Delete account': 'Supprimer le compte',
     '© 2026 H2O. Apple and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.': '© 2026 H2O. Apple et App Store sont des marques d’Apple Inc. Google Play et le logo Google Play sont des marques de Google LLC.',
     'H2O is not on the App Store yet. Coming soon.': 'H2O n’est pas encore sur l’App Store. Bientôt disponible.',
     'H2O is not on Google Play yet. Coming soon.': 'H2O n’est pas encore sur Google Play. Bientôt disponible.',
@@ -971,7 +1040,7 @@ html{scroll-padding-top:100px}
 
   /* ══════════ 3b. Entrance motion ══════════ */
   if (root.classList.contains('rv')) {
-    const RV = '.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.faq details,.cta .stores,.qr';
+    const RV = '.hero-tx>*,.demo,.sec .h2,.sec .lead,.rows li,.tiles .tile,.make-note,.faq details,.cta .stores,.qr';
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px', threshold: .1 });
@@ -1136,7 +1205,7 @@ html{scroll-padding-top:100px}
     { len: '1:30', kind: 'fan' },
     { len: '4:05', kind: 'slowrain' },
   ];
-  const AUTO_OFF = 300, COUNT_CAP = 60, L_PER_S = .1, TUB = 150, RING = 232.5;
+  const AUTO_OFF = 300, COUNT_CAP = 60, L_PER_S = .1, EUR_PER_L = 1.52 / 386, TUB = 150, RING = 232.5;
   const phone = $('#phone'), cards = $$('.pc', phone), dots = $$('#dots i'), ctl = $('#ctl'), chip = $('#tchip'), ring = $('#ringp');
   const L = k => $('[data-l="' + k + '"]', phone);
   const live = k => $('[data-live="' + k + '"]');
@@ -1162,6 +1231,7 @@ html{scroll-padding-top:100px}
     const whole = Math.floor(litres) + ' / ' + TUB + ' L', pct = (litres % TUB) / TUB * 100 + '%';
     L('today').textContent = litres.toFixed(1);
     L('totalIn').textContent = Math.floor(litres) + ' L in total';
+    L('worth').textContent = 'worth €' + (litres * EUR_PER_L).toFixed(2);
     L('bar').style.width = pct; L('tubval').textContent = whole;
     live('today').textContent = num(litres.toFixed(1)); live('bar').style.width = pct; live('val').textContent = whole;
     live('cap').textContent = tr(playing ? (counted < COUNT_CAP ? 'Counting' : 'One minute counted. Still playing') : litres > 0 ? 'First bathtub' : 'Press play to start counting');

@@ -1,5 +1,6 @@
 /* H2O legal pages (Privacy, Terms, Contact, Delete account).
-   Same tokens, header and footer as index.html; one column of readable text. */
+   Same tokens, header and footer as index.html; one column of readable text.
+   The two forms only check their fields on this preview: nothing is sent. */
 
 /* ───────── Tokens: the app's Semantic colours, Light and Dark (same as index.html) ───────── */
 :root{
@@ -72,47 +73,58 @@ main{padding-bottom:8px}
 .dim{color:var(--ink2)}
 .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--toc);text-wrap:pretty}
 .updated{font-size:14px;color:var(--ink2)}
-.draft{border-radius:24px;background:var(--butter);padding:18px 22px;font-size:15px;line-height:22px;display:grid;gap:6px}
-.draft b{font-weight:600}
-.toc{border-radius:24px;background:var(--base);padding:20px 24px}
-.toc h2{font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:8px}
-.toc ol{padding-left:22px;display:grid;gap:4px;font-size:15px}
-.toc a{text-decoration:none}
-.toc a:hover{text-decoration:underline}
 .sec{display:grid;gap:14px}
 .sec h2{font-size:26px;line-height:32px;letter-spacing:-.02em;font-weight:500}
 .sec h3{font-size:18px;line-height:26px;font-weight:600;margin-top:6px}
 .sec p,.sec li{color:var(--toc)}
 .sec ul{padding-left:22px;display:grid;gap:6px}
 .sec strong{color:var(--ink);font-weight:600}
-/* a fact the client must supply */
-.ph{background:color-mix(in srgb,var(--butter) 80%,transparent);color:var(--ink);border-radius:6px;padding:1px 6px;font-weight:500;border-bottom:1.5px dashed var(--ink3);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-/* a rule the design team proposed and the client has not confirmed */
-.prop{background:var(--mist);color:var(--ink);border-radius:6px;padding:1px 6px;font-weight:500;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--toc)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{border-radius:24px;background:var(--base);padding:22px;display:grid;gap:8px;align-content:start;min-width:0}
 .card h3{font-size:17px;font-weight:600;margin:0}
 .card p{font-size:15px;line-height:22px;color:var(--toc)}
-.card .addr{font-size:17px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.card ul{padding-left:20px;display:grid;gap:4px;font-size:15px;line-height:22px;color:var(--toc)}
 .steps{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:10px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li>span{padding-top:2px;min-width:0}
 .steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--act);color:var(--on-act);display:grid;place-items:center;font-size:14px;font-weight:600}
-.form{border-radius:28px;background:var(--base);padding:clamp(20px,3vw,32px);display:grid;gap:18px}
-.field{display:grid;gap:6px}
-.field label{font-size:14px;font-weight:600}
-.field input{font:inherit;font-size:16px;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:14px;height:52px;padding:0 16px;width:100%}
-.field input:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.field small{font-size:13px;color:var(--ink2)}
-.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;line-height:22px;color:var(--toc)}
-.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--act)}
-.form-note{font-size:14px;line-height:20px;border-radius:16px;padding:12px 16px;background:var(--mist);color:var(--ink)}
+.sec a,.card a,.lead a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.sec a:hover,.card a:hover{text-decoration-thickness:2px}
+.sec .note{font-size:15px;line-height:23px}
+
+/* ───────── Forms (Contact, Delete account) ───────── */
+.form{border-radius:28px;background:var(--base);padding:clamp(20px,3vw,32px);display:grid;gap:20px;min-width:0}
+.field{display:grid;gap:8px;min-width:0}
+.field label,.field .lbl{font-size:15px;line-height:20px;font-weight:600;color:var(--ink)}
+.opt{font-weight:400;color:var(--ink2)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;line-height:24px;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:14px;width:100%;min-width:0;margin:0}
+.field input,.field select{height:52px;padding:0 16px}
+.field textarea{min-height:168px;padding:13px 16px;resize:vertical;display:block}
+.select{position:relative}
+.field select{appearance:none;-webkit-appearance:none;padding-right:48px;cursor:pointer}
+.select::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);pointer-events:none}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--inactive)}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--focus);border-radius:14px}
+.field small{font-size:14px;line-height:20px;color:var(--ink2)}
+.field [aria-invalid="true"],.field [aria-invalid="true"]:hover{border-color:var(--neg);border-width:2px}
+.form .err{font-size:14px;line-height:20px;font-weight:500;color:var(--neg);display:flex;gap:8px;align-items:flex-start}
+.form .err::before{content:"!";content:"!"/"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--neg);color:var(--base);font-size:12px;line-height:18px;font-weight:700;text-align:center}
+.check{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;min-height:44px;padding:10px 0;font-size:15px;line-height:22px;color:var(--toc);cursor:pointer}
+.field .check{font-size:15px;line-height:22px;font-weight:400;color:var(--toc)}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--act);cursor:pointer}
+.check input[aria-invalid="true"]{outline:2px solid var(--neg);outline-offset:2px;border-radius:4px}
+.form-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.form-end .btn{height:52px;min-width:160px}
+.form-end small{font-size:14px;line-height:20px;color:var(--ink2);flex:1 1 220px}
+.form .notice{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:22px;border-radius:16px;padding:14px 16px;background:var(--mist);color:var(--ink)}
+.form .notice::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--ink)}
+.form .notice b{font-weight:600}
 
 /* ───────── Footer (same as index.html) ───────── */
 .foot{margin-top:clamp(64px,8vw,112px);padding:32px 0 44px;border-top:1px solid var(--line);display:grid;gap:22px;font-size:14px;line-height:20px;color:var(--ink2)}
 .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
-.foot-nav{display:flex;flex-wrap:wrap;gap:8px 26px}
-.foot-nav a{text-decoration:none;color:var(--ink2);padding:6px 0}
+.foot-nav{display:flex;flex-wrap:wrap;gap:0 26px}
+.foot-nav a{text-decoration:none;color:var(--ink2);min-height:44px;display:inline-flex;align-items:center}
 .foot-nav a:hover,.foot-nav a[aria-current="page"]{color:var(--ink)}
 .foot-nav a[aria-current="page"]{font-weight:600}
 .legal{font-size:12px;line-height:18px;max-width:72em}
@@ -124,7 +136,10 @@ main{padding-bottom:8px}
   .bar-in{height:60px;padding:6px 6px 6px 20px;border-radius:20px;gap:10px;justify-content:space-between}
   .btn{padding:0 20px}
 }
-@media (max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .form-end .btn{width:100%}
+}
 @media (max-width:389px){
   .bar-in{padding-left:16px}
   .lang-seg button{min-width:36px;padding:0 6px}

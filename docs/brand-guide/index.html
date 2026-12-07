@@ -141,7 +141,6 @@ main{padding-bottom:48px}
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 
 /* ───────── Logo ───────── */
-.studies-link{width:fit-content;font-size:15px;font-weight:600;text-underline-offset:4px}.studies-link:hover{text-decoration-thickness:2px}
 .logo-stage{position:relative;display:grid;place-items:center;min-height:clamp(360px,40vw,500px);border-radius:40px;background:var(--base);padding-bottom:56px}
 .logo-stage .big{position:relative;width:min(46%,360px)}
 .logo-stage .big svg{width:100%;height:auto;color:var(--ink)}
@@ -498,7 +497,6 @@ main{padding-bottom:48px}
     <div class="sec-hd">
       <h2 class="h2" id="h-logo"><span>The name is the logo.</span> <span class="dim">The 2 sits low.</span></h2>
       <p class="lead">The logo is the name, set as a wordmark. The small 2 drops below the line, as in the formula. It is also the app icon.</p>
-      <a class="studies-link" href="logo-studies/"><span>Explore 18 logo studies</span> <span aria-hidden="true">↗</span></a>
     </div>
 
     <div class="logo-stage" id="logoStage">
@@ -877,7 +875,6 @@ main{padding-bottom:48px}
 
   /* ═════ Languages: English is the page text, French the list below (matched by the English sentence) ═════ */
   const FR = {
-    "Explore 18 logo studies": "Découvrir les 18 études de logo",
     "H2O Brand Guide": "Guide de marque H2O",
     "How H2O looks, sounds and moves: logo, colour, type, voice, icons, motion and examples.": "L’allure, le ton et le mouvement de H2O : logo, couleurs, typographie, ton, icônes, animation et exemples.",
     "Skip to content": "Aller au contenu",
@@ -1126,7 +1123,6 @@ main{padding-bottom:48px}
     $$('img[alt]').forEach(el => { if (el.dataset.en === undefined) { if (!FRN[norm(el.alt)]) return; el.dataset.en = el.alt; } el.alt = tr(el.dataset.en); });
     document.title = tr(META.title); if (META.desc) $('meta[name="description"]').content = tr(META.desc);
     $$('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
-    $('.studies-link').href = 'logo-studies/?lang=' + lang;
     paintSwatches(); syncButtons();
     if (lang === 'fr' && miss.length) console.info('[guide] no French yet for:', [...new Set(miss)]);
   }

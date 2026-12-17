@@ -1,0 +1,48 @@
+# Deploys the website (docs/landing) to the client's Vercel team (h2o8) whenever it changes on main.
+# GitHub Pages keeps serving the same files at /h2o-design/landing/ until the company domain moves to Vercel.
+# Needs: repository variables VERCEL_ORG_ID and VERCEL_PROJECT_ID, and the secret VERCEL_TOKEN.
+name: Website to Vercel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/landing/**'
+      - '.github/workflows/landing-vercel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: landing-vercel
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Until launch the site stays out of search results, as on GitHub Pages (the pages also carry <meta name="robots" content="noindex">).
+      - name: Add Vercel settings
+        run: |
+          cat > docs/landing/vercel.json <<'JSON'
+          { "headers": [ { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] } ] }
+          JSON
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Deploy to production
+        working-directory: docs/landing
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          # Without the token (not set yet, or removed) the run says so and ends without failing.
+          if [ -z "$VERCEL_TOKEN" ]; then echo "::notice::VERCEL_TOKEN is not set: nothing was deployed."; exit 0; fi
+          npx --yes vercel@64 deploy --prod --yes --token "$VERCEL_TOKEN"

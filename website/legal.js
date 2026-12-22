@@ -50,7 +50,7 @@
 
   $$('form[data-preview]').forEach(form => {
     const fields = $$('[required]', form);
-    const notice = form.querySelector('.notice');
+    const notice = form.querySelector('.notice[role=status]');
     fields.forEach(el => {
       const recheck = () => { if (el.getAttribute('aria-invalid') === 'true') show(el, problem(el)); };
       el.addEventListener('input', recheck);

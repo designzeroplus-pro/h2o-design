@@ -42,7 +42,8 @@ try{var l=localStorage.getItem('h2o-lang');if(l!=='en'&&l!=='fr')l=/^fr\b/i.test
       
     </header>
     <section class="sec" id="write"><h2 data-l="en">Write to us</h2><h2 data-l="fr" lang="fr">Écrivez-nous</h2>
-      <form class="form" data-preview novalidate>
+      <form class="form" method="dialog" data-preview novalidate>
+        <p class="notice" role="note"><span data-l="en"><b>This form opens when H2O launches.</b> Until then, nothing you write here is sent.</span><span data-l="fr" lang="fr"><b>Ce formulaire ouvrira au lancement de H2O.</b> D’ici là, rien de ce que vous écrivez ici n’est envoyé.</span></p>
         <div class="field">
           <label for="c-topic"><span data-l="en">What is it about?</span><span data-l="fr" lang="fr">De quoi s’agit-il ?</span></label>
           <div class="select"><select id="c-topic" name="topic" required aria-describedby="c-topic-err">

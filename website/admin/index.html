@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>H2O Admin</title>
+<meta name="description" content="The way into the H2O dashboard, for the H2O team.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2322201d%22/%3E%3Cg transform=%22translate%289.5 20.5%29 scale%28.882%29%22%3E%3Cpath fill=%22%23fff%22 d=%22M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* The way into the dashboard. The dashboard's own address is closed as a whole by the Vercel sign-in of the H2O team,
+   so nothing can be shown there first; this page stands in front of it and has no secrets and no data.
+   Same tokens as ../legal.css. The background is the app's opening screen: mist and mint on white. */
+:root{--base:#fff;--ink:#22201d;--ink2:#5e5952;--act:#22201d;--on-act:#fff;--line:#e4dfd7;--mist:#dce2e6;--mint:#cce3e3;--seg:rgba(255,255,255,.7);--focus:#3f74aa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--base:#161514;--ink:#f2f0ec;--ink2:#b5b0a8;--act:#f2f0ec;--on-act:#1a1917;--line:#4a4641;--mist:#3a4247;--mint:#33474a;--seg:rgba(22,21,20,.6);--focus:#7faedd;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 17px/1.6 "Inter","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(75vmax 60vmax at 8% -8%,var(--mist),transparent 72%),radial-gradient(60vmax 60vmax at 108% 46%,var(--mint),transparent 72%),radial-gradient(60vmax 45vmax at 16% 112%,var(--mist),transparent 72%),var(--base);background-attachment:fixed}
+h1,p{margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+.logo{display:inline-flex;align-items:baseline;gap:10px;color:var(--ink);font-size:15px;font-weight:500}
+.logo svg{display:block;width:57px;height:28px}
+.seg{display:inline-flex;border-radius:14px;padding:4px;gap:2px;background:var(--seg)}
+.seg button{font:inherit;font-size:13px;line-height:18px;font-weight:600;color:var(--ink2);background:none;border:0;border-radius:10px;min-width:44px;height:40px;padding:0 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
+main{flex:1;display:grid;place-items:center;padding:40px max(24px,env(safe-area-inset-right)) max(72px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+.in{width:100%;max-width:560px;display:grid;justify-items:center;gap:20px;text-align:center}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.08;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
+.lead{color:var(--ink2);max-width:28em;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:240px;padding:12px 28px;margin-top:12px;border-radius:999px;background:var(--act);color:var(--on-act);font-size:16px;line-height:22px;font-weight:600;text-decoration:none}
+.btn:hover{opacity:.88}
+.note{font-size:14px;line-height:21px;color:var(--ink2);max-width:30em;text-wrap:pretty}
+.note a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+:lang(ko) h1{letter-spacing:-.045em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo"><svg width="51" height="25" viewBox="0 0 51 25" fill="none" role="img" aria-label="H2O"><path d="M0.210449 21.4105V0.357895H4.90519V21.4105H0.210449ZM13.2631 21.4105V0.357895H17.9578V21.4105H13.2631ZM3.01045 12.6105V8.56842H14.7999V12.6105H3.01045ZM19.3262 22.2947L23.6841 17.8947C23.8666 17.7263 24.0069 17.5649 24.1052 17.4105C24.2175 17.2561 24.2947 17.1158 24.3368 16.9895C24.3929 16.8491 24.421 16.7088 24.421 16.5684C24.421 16.2175 24.3017 15.9368 24.0631 15.7263C23.8385 15.5158 23.5297 15.4105 23.1368 15.4105C22.7859 15.4105 22.4631 15.5158 22.1683 15.7263C21.8736 15.9368 21.5578 16.2877 21.221 16.7789L19.221 14.9895C19.6701 14.2737 20.2526 13.7333 20.9683 13.3684C21.6701 12.9895 22.4771 12.8 23.3894 12.8C24.2315 12.8 24.9473 12.9474 25.5368 13.2421C26.1403 13.5368 26.6034 13.9579 26.9262 14.5053C27.249 15.0386 27.4104 15.6842 27.4104 16.4421C27.4104 16.8632 27.3543 17.2561 27.242 17.6211C27.1297 17.986 26.9473 18.3439 26.6947 18.6947C26.4561 19.0596 26.1403 19.4246 25.7473 19.7895L22.9894 22.4L19.3262 22.2947ZM19.3262 23.9368V22.2947L21.8736 21.4105H27.642V23.9368H19.3262ZM39.3894 21.7684C37.8175 21.7684 36.3578 21.4877 35.0104 20.9263C33.6631 20.3789 32.4841 19.607 31.4736 18.6105C30.4631 17.6281 29.6771 16.4702 29.1157 15.1368C28.5543 13.8175 28.2736 12.393 28.2736 10.8632C28.2736 9.3193 28.5543 7.88772 29.1157 6.56842C29.6631 5.26316 30.435 4.11228 31.4315 3.11579C32.442 2.13333 33.614 1.36842 34.9473 0.821053C36.2947 0.273684 37.7543 0 39.3262 0C40.9122 0 42.3789 0.273684 43.7262 0.821053C45.0596 1.36842 46.2315 2.13333 47.242 3.11579C48.2385 4.11228 49.0175 5.27018 49.5789 6.58947C50.1403 7.90877 50.421 9.34035 50.421 10.8842C50.421 12.414 50.1403 13.8386 49.5789 15.1579C49.0175 16.4772 48.2385 17.6351 47.242 18.6316C46.2455 19.614 45.0806 20.386 43.7473 20.9474C42.414 21.4947 40.9613 21.7684 39.3894 21.7684ZM39.3262 17.4947C40.5894 17.4947 41.6912 17.2211 42.6315 16.6737C43.5719 16.1123 44.3017 15.3333 44.821 14.3368C45.3543 13.3404 45.621 12.1825 45.621 10.8632C45.621 9.86667 45.4666 8.96842 45.1578 8.16842C44.8631 7.36842 44.442 6.67368 43.8947 6.08421C43.3333 5.49474 42.6666 5.04561 41.8947 4.73684C41.1368 4.42807 40.2806 4.27368 39.3262 4.27368C38.0771 4.27368 36.9824 4.54737 36.042 5.09474C35.1017 5.62807 34.3719 6.39298 33.8526 7.38947C33.3333 8.37193 33.0736 9.52983 33.0736 10.8632C33.0736 11.8456 33.221 12.7509 33.5157 13.5789C33.8245 14.393 34.2526 15.0947 34.7999 15.6842C35.3473 16.2596 36.0069 16.7088 36.7789 17.0316C37.5508 17.3403 38.3999 17.4947 39.3262 17.4947Z" fill="currentColor"></path></svg><span>Admin</span></span>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+    <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+    <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
+  </div>
+</header>
+<main>
+  <div class="in">
+    <h1 data-t="title">Behind every sound</h1>
+    <p class="lead" data-t="lead">Where the H2O team looks after the sounds in the app and sees how it is used.</p>
+    <a class="btn" id="go" href="https://h2o-admin-beta.vercel.app/" data-t="go">Log in with Vercel</a>
+    <p class="note" data-t="note">Only people invited to the H2O team in Vercel can enter.</p>
+  </div>
+</main>
+<script>
+(() => {
+  const HOME = 'https://h2o-admin-beta.vercel.app/', KEY = 'h2o-admin-lang';
+  // out*: after "Log out" in the dashboard (?out=1). The Vercel account stays signed in, so the page says how to end that too.
+  const leave = (a, b) => a + ' <a href="https://vercel.com/dashboard" rel="noopener">' + b + '</a>';
+  const T = {
+    en: { title: 'Behind every sound', lead: 'Where the H2O team looks after the sounds in the app and sees how it is used.', go: 'Log in with Vercel', note: 'Only people invited to the H2O team in Vercel can enter.',
+      outTitle: 'You are logged out', outLead: 'Your name is also gone from this browser.', outGo: 'Log in again', outNote: leave('On a shared computer, log out of Vercel too. While you are signed in there, the dashboard opens again without asking.', 'Open Vercel') },
+    fr: { title: 'Derrière chaque son', lead: 'L’équipe H2O s’occupe ici des sons de l’app et voit comment elle est utilisée.', go: 'Se connecter avec Vercel', note: 'Accès réservé aux personnes invitées dans l’équipe H2O sur Vercel.',
+      outTitle: 'Vous êtes déconnecté', outLead: 'Votre nom est aussi effacé de ce navigateur.', outGo: 'Se reconnecter', outNote: leave('Sur un ordinateur partagé, déconnectez-vous aussi de Vercel. Tant que vous y êtes connecté, le tableau de bord se rouvre sans rien demander.', 'Ouvrir Vercel') },
+    ko: { title: '소리의 뒤편', lead: 'H2O 팀이 앱의 소리를 관리하고, 앱이 어떻게 쓰이는지 보는 곳이에요.', go: 'Vercel로 로그인', note: 'Vercel의 H2O 팀에 초대된 사람만 들어갈 수 있어요.',
+      outTitle: '로그아웃했어요', outLead: '이 브라우저에 저장된 이름도 지웠어요.', outGo: '다시 로그인', outNote: leave('다른 사람과 함께 쓰는 컴퓨터라면 Vercel에서도 로그아웃하세요. Vercel에 로그인되어 있는 동안에는 어드민이 묻지 않고 다시 열려요.', 'Vercel 열기') },
+  };
+  const q = new URLSearchParams(location.search), out = q.has('out'), known = (l) => Object.keys(T).includes(l);
+  let lang = q.get('lang');
+  if (!known(lang)) try { lang = localStorage.getItem(KEY); } catch (e) { /* storage may be off */ }
+  if (!known(lang)) lang = (/^(fr|ko)\b/i.exec(navigator.language || '') || ['en'])[0].toLowerCase();
+  const show = () => {
+    document.documentElement.lang = lang;
+    for (const e of document.querySelectorAll('[data-t]')) { const k = e.dataset.t; e.innerHTML = T[lang][out ? 'out' + k[0].toUpperCase() + k.slice(1) : k]; }
+    document.getElementById('go').href = HOME + '?lang=' + lang;
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* kept for this visit */ }
+  };
+  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => { lang = b.dataset.lang; show(); });
+  show();
+  if (location.search) history.replaceState(null, '', location.pathname); // a reload shows the ordinary page
+})();
+</script>
+</body>
+</html>

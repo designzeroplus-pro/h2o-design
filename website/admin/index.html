@@ -15,32 +15,43 @@
 <style>
 /* The way into the dashboard. The dashboard's own address is closed as a whole by the Vercel sign-in of the H2O team,
    so nothing can be shown there first; this page stands in front of it and has no secrets and no data.
-   Same tokens as ../legal.css. The background is the app's opening screen: mist and mint on white. */
-:root{--base:#fff;--ink:#22201d;--ink2:#5e5952;--act:#22201d;--on-act:#fff;--line:#e4dfd7;--mist:#dce2e6;--mint:#cce3e3;--seg:rgba(255,255,255,.7);--focus:#3f74aa;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--base:#161514;--ink:#f2f0ec;--ink2:#b5b0a8;--act:#f2f0ec;--on-act:#1a1917;--line:#4a4641;--mist:#3a4247;--mint:#33474a;--seg:rgba(22,21,20,.6);--focus:#7faedd;color-scheme:dark}}
+   Same tokens and type as ../index.html, straight on a white page; beside the words, the app's Soundbook with its example sounds. */
+:root{--ground:#f7f7f6;--base:#fff;--ink:#22201d;--ink2:#6c675f;--toc:#5e5952;--act:#22201d;--on-act:#fff;--focus:#3f74aa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ground:#1e1d1b;--base:#161514;--ink:#f2f0ec;--ink2:#b5b0a8;--toc:#b5b0a8;--act:#f2f0ec;--on-act:#1a1917;--focus:#7faedd;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 17px/1.6 "Inter","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(75vmax 60vmax at 8% -8%,var(--mist),transparent 72%),radial-gradient(60vmax 60vmax at 108% 46%,var(--mint),transparent 72%),radial-gradient(60vmax 45vmax at 16% 112%,var(--mist),transparent 72%),var(--base);background-attachment:fixed}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--base);color:var(--ink);font:400 17px/1.55 "Inter","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 h1,p{margin:0}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:12px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+header,main{width:100%;max-width:1240px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{display:inline-flex;align-items:baseline;gap:10px;color:var(--ink);font-size:15px;font-weight:500}
 .logo svg{display:block;width:57px;height:28px}
-.seg{display:inline-flex;border-radius:14px;padding:4px;gap:2px;background:var(--seg)}
-.seg button{font:inherit;font-size:13px;line-height:18px;font-weight:600;color:var(--ink2);background:none;border:0;border-radius:10px;min-width:44px;height:40px;padding:0 10px;cursor:pointer}
+.seg{display:inline-flex;border-radius:14px;padding:4px;gap:2px;background:color-mix(in srgb,var(--ink) 7%,var(--base))}
+.seg button{font:inherit;font-size:13px;line-height:18px;font-weight:600;color:var(--ink2);background:none;border:0;border-radius:10px;min-width:42px;height:40px;padding:0 10px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
-main{flex:1;display:grid;place-items:center;padding:40px max(24px,env(safe-area-inset-right)) max(72px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
-.in{width:100%;max-width:560px;display:grid;justify-items:center;gap:20px;text-align:center}
-h1{font-size:clamp(38px,7vw,64px);line-height:1.08;letter-spacing:-.04em;font-weight:500;text-wrap:balance}
-.lead{color:var(--ink2);max-width:28em;text-wrap:pretty}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:240px;padding:12px 28px;margin-top:12px;border-radius:999px;background:var(--act);color:var(--on-act);font-size:16px;line-height:22px;font-weight:600;text-decoration:none}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,96px);align-items:center;padding:24px 0 40px}
+.in{display:grid;gap:clamp(24px,2.6vw,36px);min-width:0}
+h1{font-size:clamp(44px,6.2vw,88px);line-height:1;letter-spacing:-.042em;font-weight:500;text-wrap:balance}
+h1 span{display:block} .dim{color:var(--toc)}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--toc);max-width:28em;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;min-width:220px;padding:12px 28px;margin-top:28px;border-radius:999px;background:var(--act);color:var(--on-act);font-size:16px;line-height:22px;font-weight:600;text-decoration:none}
 .btn:hover{opacity:.88}
-.note{font-size:14px;line-height:21px;color:var(--ink2);max-width:30em;text-wrap:pretty}
+.note{margin-top:16px;font-size:14px;line-height:21px;color:var(--toc);max-width:34em;text-wrap:pretty}
 .note a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+/* a window onto the screen, like the cards of the homepage */
+.win{position:relative;height:min(680px,calc(100vh - 144px));min-height:420px;border-radius:40px;overflow:hidden;background:var(--ground)}
+.win img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(-11.4%)}
 :lang(ko){word-break:keep-all;overflow-wrap:anywhere}
-:lang(ko) h1{letter-spacing:-.045em}
 [hidden]{display:none!important}
+@media (max-width:900px){
+  main{grid-template-columns:minmax(0,1fr);gap:40px;align-content:start;padding:32px 0 24px}
+  .win{height:auto;min-height:0;aspect-ratio:1/1.21;width:100%;max-width:440px;border-radius:32px}
+}
+@media (max-width:560px){h1{font-size:clamp(44px,14vw,64px)} .btn{width:100%}}
+@media (max-width:389px){.seg button{min-width:36px;padding:0 6px}}
 </style>
 </head>
 <body>
@@ -54,24 +65,28 @@ h1{font-size:clamp(38px,7vw,64px);line-height:1.08;letter-spacing:-.04em;font-we
 </header>
 <main>
   <div class="in">
-    <h1 data-t="title">Behind every sound</h1>
-    <p class="lead" data-t="lead">Where the H2O team looks after the sounds in the app and sees how it is used.</p>
-    <a class="btn" id="go" href="https://h2o-admin-beta.vercel.app/" data-t="go">Log in with Vercel</a>
-    <p class="note" data-t="note">Only people invited to the H2O team in Vercel can enter.</p>
+    <h1 data-t="title"><span>Behind</span> <span class="dim">every sound.</span></h1>
+    <div>
+      <p class="lead" data-t="lead">Where the H2O team looks after the sounds in the app and sees how it is used.</p>
+      <a class="btn" id="go" href="https://h2o-admin-beta.vercel.app/" data-t="go">Log in with Vercel</a>
+      <p class="note" data-t="note">Only people invited to the H2O team in Vercel can enter.</p>
+    </div>
   </div>
+  <div class="win" aria-hidden="true"><picture><source srcset="../assets/screens/soundbook-dark.webp" media="(prefers-color-scheme:dark)"><img src="../assets/screens/soundbook-light.webp" width="900" height="2000" alt=""></picture></div>
 </main>
 <script>
 (() => {
   const HOME = 'https://h2o-admin-beta.vercel.app/', KEY = 'h2o-admin-lang';
   // out*: after "Log out" in the dashboard (?out=1). The Vercel account stays signed in, so the page says how to end that too.
   const leave = (a, b) => a + ' <a href="https://vercel.com/dashboard" rel="noopener">' + b + '</a>';
+  const two = (a, b) => '<span>' + a + '</span> <span class="dim">' + b + '</span>';
   const T = {
-    en: { title: 'Behind every sound', lead: 'Where the H2O team looks after the sounds in the app and sees how it is used.', go: 'Log in with Vercel', note: 'Only people invited to the H2O team in Vercel can enter.',
-      outTitle: 'You are logged out', outLead: 'Your name is also gone from this browser.', outGo: 'Log in again', outNote: leave('On a shared computer, log out of Vercel too. While you are signed in there, the dashboard opens again without asking.', 'Open Vercel') },
-    fr: { title: 'Derrière chaque son', lead: 'L’équipe H2O s’occupe ici des sons de l’app et voit comment elle est utilisée.', go: 'Se connecter avec Vercel', note: 'Accès réservé aux personnes invitées dans l’équipe H2O sur Vercel.',
-      outTitle: 'Vous êtes déconnecté', outLead: 'Votre nom est aussi effacé de ce navigateur.', outGo: 'Se reconnecter', outNote: leave('Sur un ordinateur partagé, déconnectez-vous aussi de Vercel. Tant que vous y êtes connecté, le tableau de bord se rouvre sans rien demander.', 'Ouvrir Vercel') },
-    ko: { title: '소리의 뒤편', lead: 'H2O 팀이 앱의 소리를 관리하고, 앱이 어떻게 쓰이는지 보는 곳이에요.', go: 'Vercel로 로그인', note: 'Vercel의 H2O 팀에 초대된 사람만 들어갈 수 있어요.',
-      outTitle: '로그아웃했어요', outLead: '이 브라우저에 저장된 이름도 지웠어요.', outGo: '다시 로그인', outNote: leave('다른 사람과 함께 쓰는 컴퓨터라면 Vercel에서도 로그아웃하세요. Vercel에 로그인되어 있는 동안에는 어드민이 묻지 않고 다시 열려요.', 'Vercel 열기') },
+    en: { title: two('Behind', 'every sound.'), lead: 'Where the H2O team looks after the sounds in the app and sees how it is used.', go: 'Log in with Vercel', note: 'Only people invited to the H2O team in Vercel can enter.',
+      outTitle: two('You are', 'logged out.'), outLead: 'Your name is also gone from this browser.', outGo: 'Log in again', outNote: leave('On a shared computer, log out of Vercel too. While you are signed in there, the dashboard opens again without asking.', 'Open Vercel') },
+    fr: { title: two('Derrière', 'chaque son.'), lead: 'L’équipe H2O s’occupe ici des sons de l’app et voit comment elle est utilisée.', go: 'Se connecter avec Vercel', note: 'Accès réservé aux personnes invitées dans l’équipe H2O sur Vercel.',
+      outTitle: two('Vous êtes', 'déconnecté.'), outLead: 'Votre nom est aussi effacé de ce navigateur.', outGo: 'Se reconnecter', outNote: leave('Sur un ordinateur partagé, déconnectez-vous aussi de Vercel. Tant que vous y êtes connecté, le tableau de bord se rouvre sans rien demander.', 'Ouvrir Vercel') },
+    ko: { title: two('소리의', '뒤편.'), lead: 'H2O 팀이 앱의 소리를 관리하고, 앱이 어떻게 쓰이는지 보는 곳이에요.', go: 'Vercel로 로그인', note: 'Vercel의 H2O 팀에 초대된 사람만 들어갈 수 있어요.',
+      outTitle: '로그아웃했어요.', outLead: '이 브라우저에 저장된 이름도 지웠어요.', outGo: '다시 로그인', outNote: leave('다른 사람과 함께 쓰는 컴퓨터라면 Vercel에서도 로그아웃하세요. Vercel에 로그인되어 있는 동안에는 어드민이 묻지 않고 다시 열려요.', 'Vercel 열기') },
   };
   const q = new URLSearchParams(location.search), out = q.has('out'), known = (l) => Object.keys(T).includes(l);
   let lang = q.get('lang');
